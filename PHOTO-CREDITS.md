@@ -10,7 +10,8 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `gums.webp` | Caroline LM | https://images.unsplash.com/photo-1606811971618-4486d14f3f99 |
 | `screen.webp` | Caroline LM | https://images.unsplash.com/photo-1606811841689-23dfddce3e95 |
 | `braces.webp` | Katarzyna Zygnerska | https://images.unsplash.com/photo-1720685193964-4529228a33c1 |
-| `implant.webp` | Katarzyna Zygnerska | https://images.unsplash.com/photo-1771442873035-474765b40ac6 |
+| `implant.webp` | Harold Hisona | https://images.unsplash.com/photo-1777444270707-850bfe730c10 |
+| `open/aligner.webp` | Harold Hisona | https://images.unsplash.com/photo-1777793636393-a0fec488f3fb |
 | `ortho.webp` | Atikah Akhtar | https://images.unsplash.com/photo-1598256989809-394fa4f6cd26 |
 | `jaw.webp` | Harold Hisona | https://images.unsplash.com/photo-1777445374290-eedda5be8e5b |
 | `denture.webp` | TDG Philippines | https://images.unsplash.com/photo-1777445826358-f95518f49b44 |
@@ -30,4 +31,4 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `laugh.webp` | Subhra Jyoti Paul | https://images.unsplash.com/photo-1793261133252-78d83916b921 |
 | `curl.webp` | Mieke Campbell | https://images.unsplash.com/photo-1647919711877-b0dfffb336c6 |
 
-`grin`, `implant`, `crown`, `braces` and `room` in that folder are crops of `grin`, `implant`, `crown`, `braces` and `screen` above.
+`grin`, `crown`, `braces` and `room` in that folder are crops of `grin`, `crown`, `braces` and `screen` above.

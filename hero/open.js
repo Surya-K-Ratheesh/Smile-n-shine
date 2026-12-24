@@ -81,16 +81,16 @@ function pic(t, x, y, w, h, a, z = 0, lift = 0, windowed = true) { const m = [w,
 const MAN = [1011, 105, 5277, 4000], FACE = [1950, 900, 3400, 2850], MOUTH = [2690, 1985], HEADTOP = 150;
 // ---- the mosaic: corners on a 0..1 frame, [picture, corners, focus x, focus y, zoom]
 const WIDE = [
-  ['scarf', [0, 0, .238, 0, .226, .5, 0, .468], .5, .42, 1.02], ['implant', [0, .468, .226, .5, .214, 1, 0, 1], .5, .36, 1.25],
+  ['scarf', [0, 0, .238, 0, .226, .5, 0, .468], .5, .42, 1.02], ['aligner', [0, .468, .226, .5, .214, 1, 0, 1], .5, .36, 1.25],
   ['room', [.238, 0, .508, 0, .5, .52, .226, .556], .66, .42, 1.5], ['laugh', [.226, .556, .5, .52, .49, 1, .214, 1], .42, .36, 1.35],
   ['crown', [.508, 0, .764, 0, .776, .49, .5, .45], .56, .5, 1.2], ['curl', [.5, .45, .776, .49, .788, 1, .49, 1], .56, .5, 1.12],
   ['grin', [.764, 0, 1, 0, 1, .52, .776, .56], .5, .33, 1.3], ['braces', [.776, .56, 1, .52, 1, 1, .788, 1], .5, .48, 1.1]];
 const TALL = [
   ['scarf', [0, 0, .5, 0, .515, .25, 0, .232], .5, .36, 1.05], ['crown', [.5, 0, 1, 0, 1, .225, .515, .25], .5, .5, 1.1],
   ['curl', [0, .232, .515, .25, .5, .5, 0, .515], .44, .46, 1.05], ['room', [.515, .25, 1, .225, 1, .49, .5, .5], .6, .4, 1.25],
-  ['implant', [0, .515, .5, .5, .488, .755, 0, .735], .38, .32, 1.1], ['laugh', [.5, .5, 1, .49, 1, .765, .488, .755], .6, .34, 1.05],
+  ['aligner', [0, .515, .5, .5, .488, .755, 0, .735], .38, .32, 1.1], ['laugh', [.5, .5, 1, .49, 1, .765, .488, .755], .6, .34, 1.05],
   ['braces', [0, .735, .488, .755, .5, 1, 0, 1], .5, .48, 1], ['grin', [.488, .755, 1, .765, 1, 1, .5, 1], .5, .36, 1.05]];
-const order = ['laugh', 'crown', 'scarf', 'braces', 'curl', 'implant', 'grin', 'room'];
+const order = ['laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin', 'room'];
 
 let L = {}, type = [];
 function layout() {
@@ -196,6 +196,6 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classLi
 (async () => {
   await Promise.all([load('man'), shape(), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
   ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; if (now > .05) intro = 0; stage.classList.add('live'); wake();
-  await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'implant', 'grin'].map(n => load(n)));
+  await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin'].map(n => load(n)));
   window.__hero = { set(p, q = 0) { now = want = p; end = wantEnd = q; intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
 })().catch(e => { console.error(e); stage.classList.add('flat'); });
