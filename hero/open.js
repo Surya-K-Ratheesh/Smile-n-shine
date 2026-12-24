@@ -207,7 +207,7 @@ function draw() {
     const drawn = [soft(span(p, .2, .345)), soft(span(p, .235, .335)), out(span(p, .175, .29)), span(p, .31, .35)];
     if (drawn[2] > 0) { const u = use('logo', I, full(), T.logo.t, false); g.uniform3f(u.pos, open ? hole[0] : hx, open ? hole[1] : hy, size * Z * UNITS / DISC); g.uniform4f(u.k, ...(calm ? [1, 1, 1, 1] : drawn)); go(); }
   }
-  top.classList.toggle('glass', p > .1 || end > 0);
+  top.classList.toggle('glass', p > (tall ? .035 : .1) || end > 0);
   // words
   const when = [[-1, -1, .035, .1], [.52, .57, .675, .71], [.885, .9, 2, 3]];
   caps.forEach((c, i) => { const [a, b, d, f] = when[i], o = Math.min(i ? span(p, a, b) : 1, 1 - span(p, d, f)) * (i ? 1 : clamp(e * 2 - .8)); c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden'; c.style.setProperty('--y', `${((p < d ? 1 - o : o - 1) * 36).toFixed(1)}px`); });
