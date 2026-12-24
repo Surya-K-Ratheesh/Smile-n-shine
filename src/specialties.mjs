@@ -32,7 +32,11 @@ export const specialties = [
 export const x = {
   en: {
     nav: ['Treatments', 'Specialists', 'Visit'], menu: 'Main', home: 'Home',
-    h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', drag: 'Drag to turn the tooth',
+    h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll to sit back', film: [
+      ['Take your seat', 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.'],
+      ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
+      ['The right specialist looks at it', 'India trains nine kinds of dental specialist. Seven of them see patients here.', 'See what each one does']],
+    stock: 'The photos are stock images. The people in them are not our doctors or patients.',
     findH: 'What is bothering you?', docH: 'The people who will treat you',
     nineH: ['India trains nine kinds of dental specialist.', 'Seven of them see patients here.'], nineA: 'See what each one does',
     tH1: 'Nine treatments, explained simply', tLead: 'What each one is for, and who does it here.', tTitle: 'Treatments',
@@ -40,11 +44,15 @@ export const x = {
     pathH: 'How a dentist becomes a specialist', path: [['BDS', 'Bachelor of Dental Surgery. The basic degree for dentists in India.'], ['NEET MDS', 'The national entrance exam for postgraduate dental seats.'], ['MDS', 'Master of Dental Surgery. Three years of full-time training in one of the nine branches.'], ['Registration', 'Every dentist must be registered to practise. Our doctors’ registration numbers are on this site.']],
     src: 'This page is general information. The nine branches and the three-year course come from the MDS course regulations of the Dental Council of India. The National Dental Commission took over the council’s role in March 2026.', srcA: 'Read the government notice',
     vH1: 'Open six days a week', vLead: 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.', vTitle: 'Visit and book', callUs: 'Call',
-    alt: { home: 'A white porcelain molar standing inside a brass ring on deep blue', arch: 'Fourteen porcelain teeth standing in the curve of a jaw on deep blue', smile: 'A close view of front teeth and gums', mirror: 'A molar and its reflection in a brass dental mirror' },
+    alt: { home: 'A white dental chair with an operating light and instruments, in front of a glowing ring', tray: 'Dental handpieces standing in their tray', smile: 'A close view of a smile', seat: 'A white dental chair and operating light' },
   },
   ml: {
     nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'സന്ദർശനം'], menu: 'പ്രധാന മെനു', home: 'ഹോം',
-    h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', drag: 'പല്ല് തിരിക്കാൻ വലിക്കുക',
+    h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കിയാൽ കസേര ചായും', film: [
+      ['ഇവിടെ ഇരിക്കാം', 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.'],
+      ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],
+      ['ശരിയായ സ്പെഷ്യലിസ്റ്റ് പരിശോധിക്കും', 'ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്. അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.', 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം']],
+    stock: 'ചിത്രങ്ങൾ മാതൃകയ്ക്ക് മാത്രമാണ്. അവയിലുള്ളവർ ഞങ്ങളുടെ ഡോക്ടർമാരോ രോഗികളോ അല്ല.',
     findH: 'എന്താണ് നിങ്ങളുടെ ബുദ്ധിമുട്ട്?', docH: 'നിങ്ങളെ ചികിത്സിക്കുന്നവർ',
     nineH: ['ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്.', 'അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.'], nineA: 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം',
     tH1: 'ഒമ്പത് ചികിത്സകൾ, ലളിതമായി', tLead: 'ഓരോന്നും എന്തിനാണെന്നും ഇവിടെ ആരാണ് ചെയ്യുന്നതെന്നും അറിയാം.', tTitle: 'ചികിത്സകൾ',
@@ -52,7 +60,11 @@ export const x = {
     pathH: 'ഒരു ദന്തഡോക്ടർ സ്പെഷ്യലിസ്റ്റ് ആകുന്നത് എങ്ങനെ', path: [['ബി.ഡി.എസ്', 'ബാച്ചിലർ ഓഫ് ഡെന്റൽ സർജറി. ഇന്ത്യയിൽ ദന്തഡോക്ടറാകാനുള്ള അടിസ്ഥാന ബിരുദം.'], ['നീറ്റ് എം.ഡി.എസ്', 'ബിരുദാനന്തര ദന്തപഠനത്തിനുള്ള ദേശീയ പ്രവേശന പരീക്ഷ.'], ['എം.ഡി.എസ്', 'മാസ്റ്റർ ഓഫ് ഡെന്റൽ സർജറി. ഒമ്പത് ശാഖകളിൽ ഒന്നിൽ മൂന്ന് വർഷത്തെ മുഴുവൻ സമയ പരിശീലനം.'], ['രജിസ്ട്രേഷൻ', 'ചികിത്സിക്കാൻ എല്ലാ ദന്തഡോക്ടർമാർക്കും രജിസ്ട്രേഷൻ വേണം. ഞങ്ങളുടെ ഡോക്ടർമാരുടെ നമ്പർ ഈ സൈറ്റിലുണ്ട്.']],
     src: 'ഈ പേജിലുള്ളത് പൊതുവായ വിവരങ്ങളാണ്. ഒമ്പത് ശാഖകളും മൂന്ന് വർഷത്തെ കോഴ്സും ഡെന്റൽ കൗൺസിൽ ഓഫ് ഇന്ത്യയുടെ എം.ഡി.എസ് ചട്ടങ്ങൾ പ്രകാരമാണ്. 2026 മാർച്ചിൽ നാഷണൽ ഡെന്റൽ കമ്മീഷൻ കൗൺസിലിന്റെ ചുമതല ഏറ്റെടുത്തു.', srcA: 'സർക്കാർ അറിയിപ്പ് വായിക്കാം',
     vH1: 'ആഴ്ചയിൽ ആറ് ദിവസവും തുറക്കും', vLead: 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.', vTitle: 'സന്ദർശനവും ബുക്കിംഗും', callUs: 'വിളിക്കാം',
-    alt: { home: 'നീല പശ്ചാത്തലത്തിൽ പിച്ചള വളയത്തിനുള്ളിൽ നിൽക്കുന്ന വെളുത്ത അണപ്പല്ല്', arch: 'താടിയെല്ലിന്റെ വളവിൽ നിരന്ന പതിനാല് പല്ലുകൾ', smile: 'മുൻപല്ലുകളുടെയും മോണയുടെയും അടുത്ത കാഴ്ച', mirror: 'അണപ്പല്ലും ദന്തക്കണ്ണാടിയിലെ പ്രതിബിംബവും' },
+    alt: { home: 'തിളങ്ങുന്ന വളയത്തിന് മുന്നിൽ ലൈറ്റും ഉപകരണങ്ങളുമുള്ള വെളുത്ത ഡെന്റൽ ചെയർ', tray: 'ട്രേയിൽ നിരത്തിയ ദന്തചികിത്സാ ഉപകരണങ്ങൾ', smile: 'ഒരു പുഞ്ചിരിയുടെ അടുത്ത കാഴ്ച', seat: 'വെളുത്ത ഡെന്റൽ ചെയറും ലൈറ്റും' },
   },
 };
-export const imageFor = { medicine: 'omr', rootcanal: 'endo', braces: 'ortho', gums: 'perio', extraction: 'omfs', implant: 'implant', bridge: 'pros', children: 'pedo', habit: 'habit' };
+// photo for each treatment, and for each of the nine branches
+export const imageFor = { medicine: 'xray', rootcanal: 'endo', braces: 'braces', gums: 'gums', extraction: 'jaw', implant: 'implant', bridge: 'crown', children: 'child', habit: 'grin' };
+export const branchImage = { omr: 'screen', endo: 'endo', perio: 'gums', pros: 'denture', omfs: 'surgery', ortho: 'ortho', pedo: 'child', path: 'lab', phd: 'camp' };
+// the treatment a branch's Book button picks
+export const needFor = { omr: 'medicine', endo: 'rootcanal', perio: 'gums', pros: 'bridge', omfs: 'extraction', ortho: 'braces', pedo: 'children' };

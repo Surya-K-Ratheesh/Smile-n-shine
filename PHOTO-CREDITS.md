@@ -1,0 +1,22 @@
+# Photo credits
+
+All photos are from Unsplash, under the Unsplash License (https://unsplash.com/license): free for commercial use, credit not required.
+
+| File | Photographer | Original |
+|---|---|---|
+| `xray.webp` | Jonathan Borba | https://images.unsplash.com/photo-1588776814546-1ffcf47267a5 |
+| `surgery.webp` | Jonathan Borba | https://images.unsplash.com/photo-1588776813941-dcf9c55e84d2 |
+| `endo.webp` | Ozkan Guner | https://images.unsplash.com/photo-1657470179447-0f5aa16daa91 |
+| `gums.webp` | Caroline LM | https://images.unsplash.com/photo-1606811971618-4486d14f3f99 |
+| `screen.webp` | Caroline LM | https://images.unsplash.com/photo-1606811841689-23dfddce3e95 |
+| `braces.webp` | Katarzyna Zygnerska | https://images.unsplash.com/photo-1720685193964-4529228a33c1 |
+| `implant.webp` | Katarzyna Zygnerska | https://images.unsplash.com/photo-1771442873035-474765b40ac6 |
+| `ortho.webp` | Atikah Akhtar | https://images.unsplash.com/photo-1598256989809-394fa4f6cd26 |
+| `jaw.webp` | Harold Hisona | https://images.unsplash.com/photo-1777445374290-eedda5be8e5b |
+| `denture.webp` | TDG Philippines | https://images.unsplash.com/photo-1777445826358-f95518f49b44 |
+| `crown.webp` | Elena Mozhvilo | https://images.unsplash.com/photo-1590424693420-634a0b0b782c |
+| `child.webp` | Nate Johnston | https://images.unsplash.com/photo-1631051103633-24959376b92d |
+| `grin.webp` | Nandu Vasudevan | https://images.unsplash.com/photo-1634364120933-83f88b2d2e04 |
+| `camp.webp` | Navy Medicine | https://images.unsplash.com/photo-1758205308172-fc864545dcf7 |
+| `lab.webp` | Chidera Faustina Okeke | https://images.unsplash.com/photo-1766297246931-7b861269dab0 |
+| `smile.webp` | Kamal Hoseinianzade | https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed |
