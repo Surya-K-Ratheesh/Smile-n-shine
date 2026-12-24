@@ -1,54 +1,44 @@
 {
   // Treatments, Specialists and Contact Us open under the same morning sky as the home page, and move with the scroll.
   const film = document.querySelector('#film'), sky = film.querySelector('.sky'), word = sky.querySelector('.giant'), sun = sky.querySelector('.sun');
-  const prints = [...sky.querySelectorAll('.print')], arts = [...film.querySelectorAll('article')], says = arts.map(a => a.lastElementChild);
+  const acts = [...sky.querySelectorAll('.act')].map(el => ({ el, word: el.querySelector('.giant'), port: el.querySelector('.port'), img: el.querySelector('img'), tag: el.querySelector('.tag'), pic: el.dataset.pic, fit: el.dataset.fit.split(',').map(Number) }));
+  const arts = [...film.querySelectorAll('article')], says = arts.map(a => a.lastElementChild);
   const first = film.querySelector('.first'), then = film.querySelector('.then'), noon = sky.querySelector('.noon'), dusk = sky.querySelector('.dusk');
   const less = matchMedia('(prefers-reduced-motion:reduce)');
-  const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3;
-  const TILT = [-2.6, 2.2, -1.6, 2.8, -2.4, 1.6, -2, 2.4, -1.4, 1.8];
-  let W, H, tall, still, base, tops = [], span = 1;
+  const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  let W, H, tall, still, tops = [], stops = [], span = 1, sx, sy, r;
 
-  const place = (el, q) => {
-    const on = q.o === undefined || q.o > .01; el.style.visibility = on ? '' : 'hidden'; if (!on) return;
-    el.style.opacity = q.o ?? 1; el.style.transform = `translate3d(${q.x - base[0] / 2}px,${q.y - base[1] / 2}px,0) rotate(${q.r}deg) scale(${q.s})`;
-  };
-  const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), r: mix(a.r, b.r, t), s: mix(a.s, b.s, t), o: mix(a.o ?? 1, b.o ?? 1, t) });
   const shine = (x, y, r) => { sun.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${r / 300})`; };
   const show = (el, o, y) => { el.style.opacity = o; el.style.visibility = o > .01 ? 'visible' : 'hidden'; el.style.transform = `translate3d(0,${y}px,0)`; };
 
-  // Treatments: nine photos stand in the curve of a smile, gather into a pile, and leave it one by one.
-  const smile = i => { const u = (i - 4) / 4; return tall
-    ? { x: W * (.5 + u * .4), y: H * .55 - H * .13 * u * u, r: -u * 20, s: .47 - .14 * u * u }
-    : { x: W * (.575 + u * .385), y: H * .735 - H * .2 * u * u, r: -u * 17, s: .5 - .14 * u * u }; };
-  const pile = (i, e) => {
-    const x = W * (tall ? .5 : .73), y = tall ? base[1] / 2 + 130 : H * .54;
-    if (e >= 0) return { x: x + e * (tall ? 0 : 7), y: y - e * base[1] * .034, r: TILT[i], s: 1 - .045 * e, o: clamp(4 - e) };
-    const t = -e; return tall ? { x: x - t * W * 1.15, y: y - t * H * .06, r: TILT[i] - t * 16, s: 1 } : { x: x + t * W * .12, y: y - t * H * 1.2, r: TILT[i] + t * 14, s: 1 };
-  };
-  const deal = y => {
-    const h = clamp(y / tops[0]); let c = 0, i = arts.length - 1; while (i > 0 && y < tops[i]) i--;
-    if (y > tops[0]) c = i === arts.length - 1 ? i : i + ease(clamp(((y - tops[i]) / H - .22) / ((tops[i + 1] - tops[i]) / H - .3)));
-    prints.forEach((el, n) => { place(el, h < 1 ? between(smile(n), pile(n, n), ease(clamp(h * 1.5 - .5 * n / 8))) : pile(n, n - c)); el.style.pointerEvents = h < .4 ? '' : 'none'; el.tabIndex = h < .4 ? 0 : -1; });
-    show(first, clamp(1 - h * 2.6), 0); word.style.opacity = clamp(1 - h * 1.7); word.style.transform = `translate3d(-50%,${-h * H * .35}px,0)`;
-    if (!still) says.forEach((el, n) => { const r = (y - tops[n]) / H, last = n === arts.length - 1; el.style.opacity = r < 0 ? clamp((r + .42) / .3) : last ? 1 : clamp((.44 - r) / .24); });
-    const k = c / 8, t = ease(h), up = Math.sin(Math.PI * k);
-    shine(mix(W * .5, W * (tall ? .92 - .84 * k : .93 - .42 * k), t), mix(H * (tall ? .5 : .55), H * (tall ? .4 - .2 * up : .74 - .5 * up), t), mix(H * (tall ? .17 : .3), H * (tall ? .15 : .24), t));
-    noon.style.opacity = up; dusk.style.opacity = k * k;
-  };
-
-  // Specialists: portraits crowd in, then settle into one wall with everyone's name.
-  const seatOf = i => { if (tall) { const row = i < 3 ? 0 : i < 7 ? 1 : 2, n = [3, 4, 3][row], j = i - [0, 3, 7][row]; return [j - (n - 1) / 2, row - 1]; } return [[2, 0], [1, 1], [3, 1], [0, 0], [4, 0], [1, 0], [3, 0], [0, 1], [4, 1], [2, 1]][i].map((v, k) => v - (k ? .5 : 2)); };
-  const crew = p => {
-    const t = ease(clamp(p * 1.15));
-    prints.forEach((el, i) => {
-      const [a, b] = seatOf(i), wob = TILT[i];
-      const far = tall ? { x: W * .5 + a * W * .27, y: H * .49 + b * H * .135 + wob * 2, r: wob * 2, s: i === 0 ? .92 : .8 } : { x: W * .69 + a * W * .16, y: H * .92 + b * H * .52 + (i === 0 ? -.03 : wob * .012) * H, r: wob * 1.8, s: i === 0 ? 1.12 : 1 };
-      const near = tall ? { x: W * .5 + a * W * .235, y: H * .66 + b * Math.min(H * .185, W * .31), r: wob * .5, s: W * .215 / base[0] } : { x: W * .66 + a * W * .122, y: H * .5 + b * H * .41, r: wob * .32, s: Math.min(W * .112 / base[0], H * .34 / base[1]) };
-      place(el, between(far, near, t)); el.style.setProperty('--name', clamp(p * 4 - 2.6));
+  // Treatments and Specialists: one sun, and one picture at a time. Each rises out of the sun, stays while its text is read,
+  // and sinks back before the next one comes up. The word behind it travels sideways, and the light in the sky changes.
+  const STEP = .9;
+  const play = y => {
+    let k = stops.length - 1; while (k > 0 && y < stops[k]) k--;
+    const gap = (stops[k + 1] - stops[k]) || 1, t = k === stops.length - 1 ? 0 : clamp(((y - stops[k]) / gap - .26) / .7), slide = ease(t), down = clamp(t / .46) ** 2, up = 1 - (1 - clamp((t - .4) / .6)) ** 3;
+    acts.forEach((a, i) => {
+      const near = i === k || (i === k + 1 && t > 0); a.el.style.visibility = near ? 'visible' : 'hidden'; if (!near) return;
+      const twin = acts[i === k ? k + 1 : k]?.pic === a.pic, q = twin ? 1 : i === k ? 1 - down : up; // how far it has come out of the sun
+      a.port.style.visibility = twin && i > k && t < 1 ? 'hidden' : '';
+      a.img.style.transform = `translate3d(0,${((1 - q) * a.drop).toFixed(1)}px,0)`; if (a.free) a.img.style.opacity = q;
+      a.word.style.transform = `translate3d(${((i === k ? -slide : 1 - slide) * W * 1.04).toFixed(1)}px,0,0)`;
+      if (a.tag) a.tag.style.opacity = i === k ? clamp(1 - t * 5) : clamp(t * 5 - 4);
     });
-    show(first, clamp(1 - p * 2.6), -p * 60); show(then, clamp(p * 3 - 1.4), (1 - clamp(p * 3 - 1.4)) * 40);
-    word.style.opacity = clamp(1 - p * 1.8); word.style.transform = `translate3d(-50%,${-p * H * .3}px,0)`;
-    shine(mix(W * (tall ? .5 : .68), W * (tall ? .84 : .3), t), mix(H * .5, H * (tall ? .2 : .86), t), H * (tall ? .2 : .36));
+    if (still) return;
+    show(first, clamp(1 - y / H * 3), 0);
+    says.forEach((el, n) => { const v = (y - tops[n]) / H, end = (n === arts.length - 1 ? 9 : (tops[n + 1] - tops[n]) / H) - 1; el.style.opacity = v < 0 ? clamp((v + .34) / .26) : clamp((end + .36 - v) / .22); });
+    const c = (k + slide) % 3; noon.style.opacity = clamp(1 - Math.abs(c - 1)); dusk.style.opacity = clamp(1 - Math.abs(c - 2));
+  };
+  const frame = () => {
+    r = tall ? Math.min(W * .37, H * (H < 700 ? .163 : .185)) : Math.min(H * .345, W * .2); sx = tall ? W * .5 : W * .635; sy = tall ? 176 + r * 1.12 : H * .57; shine(sx, sy, r);
+    const f = v => v.toFixed(1), far = r * 1.9;
+    sky.style.setProperty('--pop', `path("M${f(sx - r)} ${f(sy)}A${f(r)} ${f(r)} 0 0 0 ${f(sx + r)} ${f(sy)}L${f(sx + far)} ${f(sy)}L${f(sx + far)} -99L${f(sx - far)} -99L${f(sx - far)} ${f(sy)}Z")`);
+    sky.style.setProperty('--round', `circle(${f(r)}px at ${f(sx)}px ${f(sy)}px)`);
+    ['sx', 'sy', 'r'].forEach((n, i) => film.style.setProperty('--' + n, [sx, sy, r][i].toFixed(1) + 'px'));
+    acts.forEach(a => { const [w, x, b] = a.fit, m = a.img, wide = w * r, high = wide * m.height0 / m.width0; a.free = a.el.classList.contains('free');
+      Object.assign(m.style, { width: wide + 'px', left: sx + x * r - wide / 2 + 'px', top: sy + b * r - high + 'px' }); a.drop = a.free ? r * .7 : high + (1.05 - b) * r; });
+    stops = [0]; arts.forEach((a, n) => { for (let j = 0; j < (+a.dataset.acts || 1); j++) stops.push(tops[n] + j * STEP * H); });
   };
 
   // Contact Us: the chair turns (hero.js) while the sun crosses the sky.
@@ -60,32 +50,24 @@
 
   const draw = () => {
     const y = still ? 0 : Math.max(0, -film.getBoundingClientRect().top);
-    if (arts.length) deal(y); else (prints.length ? crew : seat)(still ? 0 : clamp(y / span));
+    if (acts.length) play(y); else seat(still ? 0 : clamp(y / span));
   };
   const size = () => {
     still = less.matches || innerHeight < 480; film.classList.toggle('go', !still); film.classList.toggle('still', still);
     W = sky.clientWidth; H = sky.clientHeight; tall = W / H < .9;
-    if (arts.length) base = tall ? [Math.min(W * .64, H * .34), Math.min(W * .7, H * (H < 700 ? .26 : .345))] : [Math.min(W * .36, H * .6), Math.min(W * .45, H * .72)];
-    else if (prints.length) base = tall ? [W * .34, W * .425] : [W * .165, W * .206];
-    film.style.setProperty('--pile', (base ? base[1] : 0) + 'px');
-    prints.forEach((el, i) => { if (arts.length) el.style.zIndex = 9 - i; el.style.width = base[0] + 'px'; el.style.height = base[1] + 'px'; });
-    word.style.fontSize = '100px'; word.style.fontSize = Math.min(W * .93 / word.offsetWidth * 100, H * (tall ? .3 : .46)) + 'px';
-    const t0 = film.getBoundingClientRect().top; tops = arts.map(a => a.getBoundingClientRect().top - t0); span = film.offsetHeight - 2 * H;
-    says.forEach(el => { if (still) el.removeAttribute('style'); }); draw(); film.classList.add('set'); dispatchEvent(new Event('scroll')); // the menu bar reads the new height
+    sky.querySelectorAll('.giant').forEach(g => { g.style.fontSize = '100px'; g.style.fontSize = Math.min(W * .93 / g.offsetWidth * 100, H * (tall ? .16 : .44)) + 'px'; });
+    // on a wide screen each word stops above the text it belongs to
+    if (acts.length && !still && !tall) { let i = 1; says.forEach((el, n) => { const top = el.firstElementChild.offsetTop; for (let j = 0; j < (+arts[n].dataset.acts || 1); j++, i++) { const g = acts[i]?.el.querySelector('.giant'); if (g) g.style.fontSize = Math.min(parseFloat(g.style.fontSize), Math.max(H * .2, (top - g.offsetTop) / (g.offsetHeight / parseFloat(g.style.fontSize) * .93))) + 'px'; } }); }
+    const t0 = film.getBoundingClientRect().top; tops = arts.map(a => a.getBoundingClientRect().top - t0); span = film.offsetHeight - 2 * H; if (acts.length) frame();
+    [first, ...says].forEach(el => { if (still) el?.removeAttribute('style'); }); draw(); film.classList.add('set'); dispatchEvent(new Event('scroll')); // the menu bar reads the new height
   };
   let due = 0; const ask = () => { if (!due) due = requestAnimationFrame(() => { due = 0; draw(); }); };
+  acts.forEach(({ img }) => { img.width0 = +img.getAttribute('width'); img.height0 = +img.getAttribute('height'); });
   size(); document.fonts?.ready.then(size); new ResizeObserver(size).observe(sky); less.addEventListener('change', size); addEventListener('scroll', ask, { passive: true });
 
-  // Specialists: every specialty is a sheet that slides over the one before. Sheets taller than the screen scroll to their end first.
-  const roles = [...document.querySelectorAll('.role')];
-  if (roles.length) {
-    const fit = () => roles.forEach(r => { r.style.top = Math.min(0, innerHeight - r.offsetHeight) + 'px'; });
-    const ro = new ResizeObserver(fit); roles.forEach(r => ro.observe(r)); addEventListener('resize', fit); fit();
-    // with the keyboard, going back to a covered sheet brings it forward again
-    roles.forEach((r, i) => r.addEventListener('focusin', () => { const next = roles[i + 1]; if (next && next.getBoundingClientRect().top < innerHeight * .6) r.previousElementSibling.scrollIntoView(); }));
-  }
   // a link from another page lands on its treatment or specialty at once instead of flying past all the others
-  const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView({ behavior: 'instant' }); };
+  arts.forEach((a, n) => a.addEventListener('focusin', e => { if (!still && e.target.matches(':focus-visible')) scrollTo({ top: film.getBoundingClientRect().top + scrollY + tops[n], behavior: 'instant' }); }));
+  const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!to) return; if (to.matches('details') && !to.open) to.firstElementChild.click(); to.scrollIntoView({ behavior: 'instant' }); };
   let moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(k => addEventListener(k, () => { moved = true; }, { once: true, passive: true }));
   land(); addEventListener('load', () => { if (!moved) land(); }); document.fonts?.ready.then(() => requestAnimationFrame(() => { if (!moved) land(); }));
 }

@@ -32,3 +32,8 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `curl.webp` | Mieke Campbell | https://images.unsplash.com/photo-1647919711877-b0dfffb336c6 |
 
 `grin`, `crown`, `braces` and `room` in that folder are crops of `grin`, `crown`, `braces` and `screen` above.
+
+## Cut-outs on Treatments and Specialists (`site/assets/acts/`)
+
+`hand`: Katarzyna Zygnerska, https://images.unsplash.com/photo-1771442873035-474765b40ac6. `mirror`: Unsplash, photographer's name still to look up, https://images.unsplash.com/photo-1771442873038-dda05b6ca447.
+`dentist`, `braces`, `lips`, `bridge`, `child`, `grin`, `block` and `film` are cut out of `endo`, `braces`, `smile`, `denture`, `child`, `grin`, `implant` and `jaw` above. The doctors are cut out of their own photos.

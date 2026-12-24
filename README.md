@@ -13,3 +13,7 @@
 - **Other photos:** stock photos from Unsplash, listed in `PHOTO-CREDITS.md`. They do not show this clinic, its doctors or its patients, and the footer says so. Replace them with real clinic photos of the same name when they are available.
 - **Vercel:** `vercel.json` serves the `site/` folder as it is, with no build step. Run the build and commit `site/` after any change.
 - **Search engines:** `vercel.json` asks search engines not to list the site while the clinic checks the details. Remove the `headers` block when it is ready to go live.
+
+## Real team photo
+
+Save one wide photo of the whole team, taken at the clinic (2400 px wide or more), as `site/assets/people/team.webp` and run `node src/build.mjs`. The Specialists page then shows it across the full width.
