@@ -239,7 +239,7 @@ if (!calm && matchMedia('(pointer:fine)').matches) stage.addEventListener('point
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.add('flat'); });
 
 (async () => {
-  await Promise.all([load('man'), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
+  await Promise.all([load('man', matchMedia('(max-width:600px)').matches ? 'man-s.webp' : 'man.webp'), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
   logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; if (now > .05) intro = 0; stage.classList.add('live'); wake();
   await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin'].map(n => load(n)));
   window.__hero = { set(p, q = 0) { now = want = p; end = wantEnd = q; intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
