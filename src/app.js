@@ -19,7 +19,7 @@
   };
   status(); setInterval(status, 30000);
 
-  const top = $('.top'), reel = $('#film'), solid = () => top.classList.toggle('on', reel ? reel.getBoundingClientRect().bottom < 90 : scrollY > 24);
+  const top = $('.top'), reel = $('#film'), sheet = $('.show + .over'), solid = () => top.classList.toggle('on', sheet ? (reel.classList.contains('still') ? reel.firstElementChild.getBoundingClientRect().bottom : sheet.getBoundingClientRect().top) < 60 : reel ? reel.getBoundingClientRect().bottom < 90 : scrollY > 24);
   solid(); addEventListener('scroll', solid, { passive: true });
 
   // "What is bothering you?" On wide screens one answer always stays open beside the list.

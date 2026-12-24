@@ -2,10 +2,8 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-const cv = document.querySelector('#chair'), stage = cv.parentElement, film = document.querySelector('.film'), view = cv.dataset.view; // film (home), tools (specialists), seat (visit)
+const cv = document.querySelector('#chair'), stage = cv.parentElement, film = document.querySelector('#film'); // the chair on the Contact page turns as the page scrolls
 const at = f => new URL('./3d/' + f, import.meta.url).href;
-const caps = [...document.querySelectorAll('.cap')], hint = document.querySelector('.hint');
-if (film && matchMedia('(prefers-reduced-motion:reduce)').matches) film.classList.add('still');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const B = (x, y, z) => new T.Vector3(x, z, -y); // model space is z-up
 const rad = d => d * Math.PI / 180, clamp = v => Math.max(0, Math.min(1, v));
@@ -23,22 +21,9 @@ function key(p, k) {
   return arr ? out : out[0];
 }
 
-let gl; try { gl = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (e) { stage.classList.add('flat'); throw e; }
+let gl; try { gl = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { stage.classList.add('flat'); throw e; }
 gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.shadowMap.autoUpdate = false;
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .05, 60);
-// a quiet plaster wall with morning light falling through a tall window
-const wall = new T.Mesh(new T.SphereGeometry(8, 64, 48), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}', fragmentShader: `varying vec3 w;
-float bx(vec2 p,vec2 c,vec2 h,float s){vec2 d=smoothstep(h+s,h-s,abs(p-c));return d.x*d.y;}
-float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-void main(){vec3 d=normalize(w);float a=atan(d.x,-d.z);float y=w.y;
-vec3 lo=vec3(.735,.765,.80),hi=vec3(.60,.645,.70);vec3 c=mix(lo,hi,smoothstep(-.6,4.6,y));
-c*=1.-.13*smoothstep(.4,1.9,abs(a+.35));
-vec2 p=vec2(a*8.+y*.42,y);float l=0.;for(int i=0;i<3;i++)for(int j=0;j<3;j++)l+=bx(p,vec2(-6.9+float(i)*1.34,.95+float(j)*1.42),vec2(.60,.64),.035+.02*float(j));
-c=mix(c,vec3(1.0,.965,.905),l*.62);
-c+=(hs(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);
-#include <colorspace_fragment>
-}` })); wall.renderOrder = -2; scene.add(wall);
-
 // the light the chair reflects: a white studio with large soft panels and dark edges for contrast
 function studio() {
   const s = new T.Scene(), box = (w, h, x, y, z, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, .8, 0); s.add(m); };
@@ -93,45 +78,34 @@ const M = {
 const G = {}, UP = new T.Vector3(0, 1, 0), v = new T.Vector3(), tgt = new T.Vector3(); let ready = false, W = 1, H = 1;
 const lampGlow = new T.SpotLight('#fff3df', 0, 4, rad(24), .55, 2); scene.add(lampGlow, lampGlow.target);
 
-// where the camera stands [x, y, z], what it looks at, lens angle, picture offset; model space
+// where the camera stands [x, y, z], what it looks at, lens angle, picture offset; model space, keyed by scroll
 const WIDE = {
-  pos: [[0, [3.5, -4.1, 1.35]], [.33, [.3, -5.4, 1.0]], [.66, [-1.55, -1.25, 1.25]], [1, [-2.3, -2.9, 2.75]]],
-  at: [[0, [-.1, .0, .86]], [.33, [-.05, 0, .82]], [.66, [-.62, -.02, .78]], [1, [-.12, .12, .72]]],
-  fov: [[0, 27.5], [.33, 26], [.66, 24], [1, 32]], off: [[0, [.2, .035]], [.33, [.06, .06]], [.66, [.17, 0]], [1, [.18, 0]]]
+  pos: [[0, [-3.2, -4.2, 1.5]], [.5, [-1.6, -5.2, 1.25]], [1, [.5, -5.4, 1.1]]], at: [[0, [-.1, 0, .9]], [1, [-.05, 0, .84]]],
+  fov: [[0, 26.5], [1, 26.5]], off: [[0, [.075, .03]], [1, [.19, .03]]]
 };
 const TALL = {
-  pos: [[0, [4.5, -5.4, 1.7]], [.33, [.5, -8.4, 1.5]], [.66, [.75, -2.0, 1.95]], [1, [-3.2, -4.0, 4.0]]],
-  at: [[0, [.12, .1, .9]], [.33, [-.12, 0, .85]], [.66, [-.8, 0, .74]], [1, [-.15, .15, .8]]],
-  fov: [[0, 30], [.33, 30], [.66, 32], [1, 38]], off: [[0, [0, .2]], [.33, [0, .1]], [.66, [0, .19]], [1, [0, .21]]]
+  pos: [[0, [-3.9, -5.2, 1.75]], [.5, [-2, -6.6, 1.6]], [1, [.6, -7, 1.5]]], at: [[0, [-.1, .1, .95]], [1, [-.12, 0, .86]]],
+  fov: [[0, 47], [1, 41]], off: [[0, [0, -.06]], [1, [0, .15]]]
 };
-// the other pages hold one still view each
-const STILL = {
-  tools: { p: .3, wide: { pos: [.1, 2.5, 1.5], at: [.75, .65, 1.03], fov: 25.5, off: [.18, .03] }, tall: { pos: [.35, 2.7, 1.75], at: [.72, .62, .98], fov: 33, off: [0, .15] } },
-  seat: { p: 0, wide: { pos: [-3.2, -4.2, 1.5], at: [-.1, 0, .9], fov: 25.5, off: [.2, .045] }, tall: { pos: [-3.9, -5.2, 1.75], at: [-.1, .1, .95], fov: 29.5, off: [0, .195] } }
-}[view];
 let intro = calm ? 0 : 1, mx = 0, my = 0, sx = 0, sy = 0;
 function pose(p) {
-  G.back.rotation.z = -rad(key(p, [[0, 60], [.33, 26], [.66, 9], [1, 9]])); G.head.rotation.z = -rad(key(p, [[0, -10], [.4, 2], [1, 4]]));
+  G.back.rotation.z = -rad(key(p, [[0, 60], [1, 30]])); G.head.rotation.z = -rad(key(p, [[0, -10], [.4, 2], [1, 4]]));
   G.tilt.rotation.z = -rad(key(p, [[0, 0], [.4, -8], [1, -8]])); G.lift.position.y = key(p, [[0, 0], [.4, .07], [1, .07]]);
   G.da.rotation.y = rad(key(p, [[0, 10], [.33, 6], [.66, 4], [1, 2]])); G.tb.rotation.y = rad(key(p, [[0, -12], [1, -20]]));
   G.la.rotation.y = rad(key(p, [[0, -96], [.4, -112], [1, -122]])); G.lb.rotation.y = rad(key(p, [[0, -14], [1, -24]]));
-  const st = key(p, [[0, [-1.25, -.55, 0]], [.33, [-1.3, -.5, 40]], [.62, [-2.7, 1.3, 160]], [1, [-1.5, .06, 260]]]); G.stool.position.copy(B(st[0], st[1], 0)); G.stool.rotation.y = rad(st[2]); blob.position.x = st[0]; blob.position.z = -st[1];
+  const st = key(p, [[0, [-1.25, -.55, 0]], [1, [-1.3, -.5, 40]]]); G.stool.visible = blob.visible = W / H >= .9; G.stool.position.copy(B(st[0], st[1], 0)); G.stool.rotation.y = rad(st[2]); blob.position.x = st[0]; blob.position.z = -st[1];
   scene.updateMatrixWorld(); v.copy(B(.5, 0, -.2)); G.lb.localToWorld(v); G.hd.position.copy(v).y -= .09;
   tgt.copy(B(...key(p, [[0, [-.4, 0, .9]], [.5, [-.95, 0, .85]], [1, [-1, 0, .82]]])));
   G.hd.quaternion.setFromUnitVectors(UP, v.copy(G.hd.position).sub(tgt).normalize());
-  const on = key(p, [[0, 0], [.62, 0], [.8, 1], [1, 1]]); M.led.color.setScalar(.62 + .9 * on); lampGlow.intensity = 9 * on; lampGlow.position.copy(G.hd.position); lampGlow.target.position.copy(tgt);
-  const tall = W / H < .9, R = tall ? TALL : WIDE, S = STILL && STILL[tall ? 'tall' : 'wide'], a = S ? S.pos : key(p, R.pos), o = S ? S.off : key(p, R.off), fit = !tall ? Math.max(1, 1.62 / (W / H)) : Math.max(1, .5 / (W / H));
-  cam.position.copy(B(...a)); tgt.copy(B(...(S ? S.at : key(p, R.at)))); v.copy(cam.position).sub(tgt).multiplyScalar(fit).applyAxisAngle(UP, -sx * .09 - intro * .5).multiplyScalar(1 + intro * .16); v.y += sy * .12 + intro * .35; cam.position.copy(tgt).add(v); cam.lookAt(tgt);
-  const f = S ? S.fov : key(p, R.fov), z = room ? key(p, room) : 1, oy = z < 1 ? foot - .5 - z * (foot - .5 - o[1]) : o[1];
-  cam.fov = 2 * Math.atan(Math.tan(rad(f) / 2) / z) / rad(1); cam.aspect = W / H; cam.setViewOffset(W, H, -o[0] * W * Math.min(1, 1.78 * H / W), -oy * H, W, H);
+  const on = key(p, [[0, 0], [.5, 0], [1, 1]]); M.led.color.setScalar(.62 + .9 * on); lampGlow.intensity = 9 * on; lampGlow.position.copy(G.hd.position); lampGlow.target.position.copy(tgt);
+  const tall = W / H < .9, R = tall ? TALL : WIDE, a = key(p, R.pos), o = key(p, R.off), fit = !tall ? Math.max(1, 1.62 / (W / H)) : Math.max(1, .5 / (W / H));
+  cam.position.copy(B(...a)); tgt.copy(B(...(key(p, R.at)))); v.copy(cam.position).sub(tgt).multiplyScalar(fit).applyAxisAngle(UP, -sx * .09 - intro * .5).multiplyScalar(1 + intro * .16); v.y += sy * .12 + intro * .35; cam.position.copy(tgt).add(v); cam.lookAt(tgt);
+  cam.fov = key(p, R.fov); cam.aspect = W / H; cam.setViewOffset(W, H, -o[0] * W * Math.min(1, 1.78 * H / W), -o[1] * H, W, H);
 }
 let now = 0, want = 0, busy = false;
-const when = [[-1, -1, .1, .2], [.26, .33, .42, .5], [.58, .65, .74, .82], [.88, .96, 2, 3]];
 let posed = -1;
 function draw() {
   if (!ready) return; pose(now); if (posed !== now) { gl.shadowMap.needsUpdate = true; posed = now; } gl.render(scene, cam);
-  caps.forEach((c, i) => { const [a, b, d, e] = when[i], o = Math.min(i ? clamp((now - a) / (b - a)) : 1, clamp((e - now) / (e - d))); c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden'; c.style.setProperty('--y', `${((now < d ? 1 - o : o - 1) * 40).toFixed(1)}px`); });
-  if (hint) hint.style.opacity = clamp(1 - now / .06);
 }
 // full sharpness whenever the picture is still; a slower machine drops resolution only while it moves
 let t0 = 0, ratio = 1, full = 1, slow = 0, frames = 0;
@@ -151,21 +125,12 @@ function step(t) {
   if (rest) busy = false; else requestAnimationFrame(step);
 }
 const wake = () => { if (!busy && ready) { busy = true; frames = trial = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } };
-const read = () => { const w = STILL ? STILL.p : calm ? 0 : clamp(-film.getBoundingClientRect().top / (film.offsetHeight - stage.offsetHeight)); if (w === want && w === now && !intro) return; want = w; wake(); };
-// on phones the chair shrinks just enough to stand clear of the words above it
-let room = null, foot = 1;
-function measure() {
-  room = null; if (W / H >= .9 || innerWidth > 900) return;
-  const base = Math.min(H, innerHeight) - 64, z = (text, top) => Math.min(1, Math.max(.5, (base - text - 16) / (base - top * H))); foot = base / H;
-  if (STILL) { const y = stage.getBoundingClientRect().top, els = [...stage.closest('section').querySelectorAll('.copy > *, .status')].filter(e => e.offsetHeight); room = [[0, z(Math.max(...els.map(e => e.getBoundingClientRect().bottom - y)), view === 'tools' ? .5 : .41)], [1, 1]]; if (view === 'tools') room[1][1] = room[0][1]; }
-  else { const end = i => caps[i].offsetTop + caps[i].offsetHeight; room = [[0, z(end(0), .42)], [.33, z(end(1), .36)], [.66, 1], [1, z(end(3), .42)]]; }
-}
-document.fonts?.ready.then(() => ready && size());
-function size() { W = stage.clientWidth; H = stage.clientHeight; posed = -1; full = ratio = Math.min(Math.max(devicePixelRatio, 2), 2.5); gl.setPixelRatio(full); gl.setSize(W, H, false); measure(); read(); draw(); }
+const read = () => { const w = calm ? 0 : clamp(-film.getBoundingClientRect().top / (film.offsetHeight - 2 * stage.offsetHeight)); if (w === want && w === now && !intro) return; want = w; wake(); };
+function size() { W = stage.clientWidth; H = stage.clientHeight; posed = -1; full = ratio = Math.min(Math.max(devicePixelRatio, 2), 2.5); gl.setPixelRatio(full); gl.setSize(W, H, false); read(); draw(); }
 addEventListener('scroll', read, { passive: true }); new ResizeObserver(size).observe(stage);
 if (!calm && matchMedia('(pointer:fine)').matches) stage.addEventListener('pointermove', e => { mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; wake(); });
 
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(at('chair.glb')).then(g => {
   g.scene.traverse(o => { G[o.name] = o; if (o.isMesh) { o.material = M[o.material.name] || M.shell; o.castShadow = o.material !== M.glass; o.receiveShadow = true; o.frustumCulled = false; } });
-  scene.add(g.scene); if (view === 'tools') G.stool.visible = blob.visible = false; ready = true; size(); read(); now = want; draw(); wake(); stage.classList.add('live'); window.__hero = { STILL,  set(p) { now = want = p; sx = sy = mx = my = intro = 0; res(full); draw(); }, gl, G };
+  scene.add(g.scene); ready = true; size(); read(); now = want; draw(); wake(); stage.classList.add('live'); window.__hero = { set(p) { now = want = p; sx = sy = mx = my = intro = 0; res(full); draw(); }, gl, G };
 }).catch(() => stage.classList.add('flat'));
