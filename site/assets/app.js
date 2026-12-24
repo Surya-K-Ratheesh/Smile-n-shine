@@ -60,6 +60,64 @@
   };
   rows.forEach(d => d.firstElementChild.addEventListener('click', e => { e.preventDefault(); pick(d); }));
 
+  // The specialties glide past without end. The row is followed by copies of itself and quietly jumps back by one full
+  // length, so there is no start or finish. It slows to a stop under the mouse, follows a finger or a drag with its own
+  // momentum, and rests while it is off screen. People who ask their device for less motion keep a plain row to scroll.
+  const reelBox = $('#reel');
+  if (reelBox && !calm.matches) {
+    const row = reelBox.firstElementChild, own = [...row.children], rest = $('#rest'), labels = [rest.getAttribute('aria-label'), rest.dataset.start];
+    let len = 0, wide = 0, cards = [], x = 0, v = 0, goal = null, wait = 0, over = false, held = false, focus = false, seen = false, paused = false, frame = 0, last = 0;
+    const grow = () => {
+      wide = reelBox.clientWidth; const step = own[1].offsetLeft - own[0].offsetLeft, need = Math.ceil(wide / (step * own.length)) + 1;
+      while (row.children.length < need * own.length) own.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.tabIndex = -1; row.append(c); });
+      const was = len; len = step * own.length; if (was) { x *= len / was; goal = null; }
+      cards = [...row.children].map(li => ({ at: li.offsetLeft, w: li.offsetWidth, img: li.querySelector('img') }));
+    };
+    const paint = () => {
+      const w = ((x % len) + len) % len; row.style.transform = `translate3d(${-w}px,0,0)`;
+      // each picture drifts a little inside its frame, like a view through a window
+      for (const c of cards) { const p = (c.at - w + c.w / 2) / wide; if (p > -.3 && p < 1.3) c.img.style.transform = `translate3d(${((p - .5) * -11).toFixed(2)}%,0,0)`; }
+    };
+    const tick = t => {
+      const dt = Math.min(50, t - last); last = t;
+      if (!held) {
+        if (goal !== null) { const d = (goal - x) * (1 - Math.exp(-dt / 170)); x += d; v = 0; if (Math.abs(goal - x) < .3) { x = goal; goal = null; wait = 1800; } }
+        else {
+          wait = Math.max(0, wait - dt); const still = over || focus || paused || wait > 0, aim = still ? 0 : innerWidth > 900 ? 42 : 30;
+          v += (aim - v) * (1 - Math.exp(-dt / (Math.abs(v) > 80 ? 420 : still ? 260 : 650))); if (still && Math.abs(v) < .4) v = 0; x += v * dt / 1000;
+        }
+      }
+      paint();
+      frame = seen && (held || goal !== null || v || wait || !(over || focus || paused)) ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { if (!frame && seen) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+    const turn = n => { const step = len / own.length, from = goal ?? x; goal = (n > 0 ? Math.floor(from / step + .02) + 1 : Math.ceil(from / step - .02) - 1) * step; go(); };
+
+    reelBox.classList.add('loop'); row.removeAttribute('tabindex'); $('#turn').hidden = false; grow(); paint();
+    new ResizeObserver(() => { if (reelBox.clientWidth !== wide) { grow(); paint(); } }).observe(reelBox);
+    new IntersectionObserver(([i]) => { seen = i.isIntersecting; if (seen) { row.querySelectorAll('img').forEach(m => { m.loading = 'eager'; }); go(); } }, { rootMargin: '120px 0px' }).observe(reelBox);
+    reelBox.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = true; });
+    reelBox.addEventListener('pointerleave', () => { over = false; go(); });
+
+    let px = 0, moved = 0, trail = [];
+    reelBox.addEventListener('dragstart', e => e.preventDefault());
+    reelBox.addEventListener('pointerdown', e => { if (e.button) return; held = true; goal = null; v = wait = moved = 0; px = e.clientX; trail = [[e.timeStamp, px]]; go(); });
+    addEventListener('pointermove', e => {
+      if (!held) return; const d = e.clientX - px; px = e.clientX; moved += Math.abs(d); x -= d; trail.push([e.timeStamp, px]); trail = trail.filter(q => e.timeStamp - q[0] < 90);
+      if (moved > 6 && !reelBox.hasPointerCapture(e.pointerId)) { reelBox.setPointerCapture(e.pointerId); reelBox.classList.add('drag'); }
+    });
+    const drop = e => {
+      if (!held) return; held = false; reelBox.classList.remove('drag'); const a = trail[0], b = trail.at(-1);
+      if (e.type === 'pointerup' && moved > 6 && b[0] > a[0] && e.timeStamp - b[0] < 60) v = Math.max(-2600, Math.min(2600, (a[1] - b[1]) / (b[0] - a[0]) * 1000)); go();
+    };
+    addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+    reelBox.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    reelBox.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); goal = null; v = 0; wait = 900; x += e.deltaX; go(); }, { passive: false });
+    row.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; focus = true; const i = own.indexOf(e.target.closest('li')), to = i * len / own.length; goal = to + Math.round((x - to) / len) * len; go(); });
+    row.addEventListener('focusout', () => { focus = false; go(); });
+    $('#turn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b !== rest) return turn(+b.dataset.turn); paused = !paused; rest.classList.toggle('off', paused); rest.setAttribute('aria-label', labels[+paused]); go(); });
+  }
+
   // pictures that are still on their way shimmer until they arrive
   document.querySelectorAll('img[loading=lazy]').forEach(i => { if (i.complete) return; i.classList.add('wait'); ['load', 'error'].forEach(k => i.addEventListener(k, () => i.classList.remove('wait'), { once: true })); });
 
