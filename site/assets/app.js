@@ -68,13 +68,16 @@
     const row = reelBox.firstElementChild, own = [...row.children], rest = $('#rest'), labels = [rest.getAttribute('aria-label'), rest.dataset.start];
     let len = 0, wide = 0, cards = [], x = 0, v = 0, goal = null, wait = 0, over = false, held = false, focus = false, seen = false, paused = false, frame = 0, last = 0;
     const grow = () => {
-      wide = reelBox.clientWidth; const step = own[1].offsetLeft - own[0].offsetLeft, need = Math.ceil(wide / (step * own.length)) + 1;
-      while (row.children.length < need * own.length) own.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.tabIndex = -1; row.append(c); });
+      wide = reelBox.clientWidth; const step = own[1].offsetLeft - own[0].offsetLeft, need = Math.ceil(wide / (step * own.length)) + 2;
+      const copy = () => own.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.tabIndex = -1; return c; });
+      if (row.firstElementChild === own[0]) row.prepend(...copy());
+      while (row.children.length < need * own.length) row.append(...copy());
       const was = len; len = step * own.length; if (was) { x *= len / was; goal = null; }
       cards = [...row.children].map(li => ({ at: li.offsetLeft, w: li.offsetWidth, img: li.querySelector('img') }));
     };
     const paint = () => {
-      const w = ((x % len) + len) % len; row.style.transform = `translate3d(${-w}px,0,0)`;
+      const w = ((x % len) + len) % len + len; // one full length in, so there are always cards to the left as well
+      row.style.transform = `translate3d(${-w}px,0,0)`;
       // each picture drifts a little inside its frame, like a view through a window
       for (const c of cards) { const p = (c.at - w + c.w / 2) / wide; if (p > -.3 && p < 1.3) c.img.style.transform = `translate3d(${((p - .5) * -11).toFixed(2)}%,0,0)`; }
     };
@@ -115,7 +118,7 @@
     reelBox.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); goal = null; v = 0; wait = 900; x += e.deltaX; go(); }, { passive: false });
     row.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; focus = true; const i = own.indexOf(e.target.closest('li')), to = i * len / own.length; goal = to + Math.round((x - to) / len) * len; go(); });
     row.addEventListener('focusout', () => { focus = false; go(); });
-    $('#turn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b !== rest) return turn(+b.dataset.turn); paused = !paused; rest.classList.toggle('off', paused); rest.setAttribute('aria-label', labels[+paused]); go(); });
+    $('#turn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b !== rest) return turn(+b.dataset.turn); paused = !paused; rest.classList.toggle('halted', paused); rest.setAttribute('aria-label', labels[+paused]); go(); });
   }
 
   // pictures that are still on their way shimmer until they arrive
