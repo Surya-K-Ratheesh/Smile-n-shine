@@ -136,14 +136,21 @@ function draw() {
 // full sharpness whenever the picture is still; a slower machine drops resolution only while it moves
 let t0 = 0, ratio = 1, full = 1, slow = 0, frames = 0;
 const res = r => { if (r !== ratio) { ratio = r; gl.setPixelRatio(r); gl.setSize(W, H, false); } };
+// a 30 frames a second screen is not a slow machine: keep a lower resolution only if it makes frames come faster
+let trial = 0, before = 0, keep = false;
+function pace(raw) {
+  if (++frames < 5 || keep) return; slow += (raw - slow) * .12;
+  if (trial) { if (++trial > 24) { if (slow > before * .85) { keep = true; res(full); } trial = 0; } }
+  else if (slow > 27 && ratio > 1) { before = slow; trial = 1; res(Math.max(1, ratio * .7)); }
+}
 function step(t) {
-  const raw = t - t0 || 16, dt = Math.min(50, raw); t0 = t; if (++frames > 3) { slow += (raw - slow) * .12; if (slow > 26 && ratio > 1) { res(Math.max(1, ratio * .8)); slow = 17; } } const k = 1 - Math.exp(-dt / 110), k2 = 1 - Math.exp(-dt / 260);
+  const raw = t - t0 || 16, dt = Math.min(50, raw); t0 = t; pace(raw); const k = 1 - Math.exp(-dt / 110), k2 = 1 - Math.exp(-dt / 260);
   now += (want - now) * k; sx += (mx - sx) * k2; sy += (my - sy) * k2;
   intro *= 1 - (1 - Math.exp(-dt / 420)); if (intro < .002) intro = 0;
   const rest = !intro && Math.abs(want - now) < 1e-5 && Math.abs(mx - sx) + Math.abs(my - sy) < 1e-3; if (rest) { now = want; res(full); } draw();
   if (rest) busy = false; else requestAnimationFrame(step);
 }
-const wake = () => { if (!busy && ready) { busy = true; frames = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } };
+const wake = () => { if (!busy && ready) { busy = true; frames = trial = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } };
 const read = () => { const w = STILL ? STILL.p : calm ? 0 : clamp(-film.getBoundingClientRect().top / (film.offsetHeight - stage.offsetHeight)); if (w === want && w === now && !intro) return; want = w; wake(); };
 // on phones the chair shrinks just enough to stand clear of the words above it
 let room = null, foot = 1;

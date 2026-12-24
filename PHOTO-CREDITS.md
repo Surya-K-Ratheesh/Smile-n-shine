@@ -20,3 +20,14 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `camp.webp` | Navy Medicine | https://images.unsplash.com/photo-1758205308172-fc864545dcf7 |
 | `lab.webp` | Chidera Faustina Okeke | https://images.unsplash.com/photo-1766297246931-7b861269dab0 |
 | `smile.webp` | Kamal Hoseinianzade | https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed |
+
+## Home page opening (`site/assets/open/`)
+
+| File | Photographer | Original |
+|---|---|---|
+| `man.webp`, `face.webp`, `still.webp` | Josias Garibay (background removed) | https://images.unsplash.com/photo-1757744705465-ea08b0ddc38a |
+| `scarf.webp` | Oriol Casas | https://images.unsplash.com/photo-1463335361701-e90f4c5045d0 |
+| `laugh.webp` | Subhra Jyoti Paul | https://images.unsplash.com/photo-1793261133252-78d83916b921 |
+| `curl.webp` | Mieke Campbell | https://images.unsplash.com/photo-1647919711877-b0dfffb336c6 |
+
+`grin`, `implant`, `crown`, `braces` and `room` in that folder are crops of `grin`, `implant`, `crown`, `braces` and `screen` above.

@@ -14,6 +14,7 @@ const page = (lang, key) => {
   const to = (k, l = lang) => (root + (l === 'ml' ? 'ml/' : '') + PAGES[k]);
   const photo = (n, alt, w, h, sizes, eager) => `<img src="${root}assets/img/${n}-s.webp" srcset="${root}assets/img/${n}-s.webp 1100w, ${root}assets/img/${n}.webp 2200w" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   const scene = (view, alt) => `<div class="scene"><img class="flatpic" src="${root}assets/3d/${view}.webp" alt="" loading="lazy" width="2400" height="1350"><canvas id="chair" data-view="${view}" role="img" aria-label="${esc(alt)}"></canvas></div>`;
+  const light = h => h.replace(/<br>/g, ' ').split(' ').map(w => `<span>${w}</span>`).join(' ');
   const who = s => s.who.length ? s.who.map(n => byReg(n)[lang][0]).join(', ') : t.anyDoc;
   const bookA = (need, cls = 'btn gold', label = t.bookWa) => `<a class="${cls}" href="${key === 'home' || key === 'visit' ? '' : to('visit')}#book"${need ? ` data-need="${need}"` : ''}>${icon.wa}${label}</a>`;
   const callA = `<a class="btn line" href="tel:+91${c.phone}">${icon.tel}${t.callNo}</a>`;
@@ -38,12 +39,13 @@ const page = (lang, key) => {
 <dl><dt>${t.wa}</dt><dd><a href="tel:+91${c.phone}">98956 36317</a></dd><dt>${t.land}</dt><dd><a href="tel:${c.landlineIntl}">${c.landline}</a></dd><dt>${t.mail}</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd></dl></div></div></section>`;
 
   const body = {
-    home: () => `<section class="film" id="film"><div class="stage">${scene('film', x.alt.home)}
+    home: () => `<section class="film" id="film"><div class="stage"><div class="scene"><img class="flatpic" src="${root}assets/open/still.webp" alt="" loading="lazy" width="2400" height="1350"><canvas id="open" data-words="${esc(JSON.stringify(x.words))}" role="img" aria-label="${esc(x.alt.home)}"></canvas></div>
 <div class="cap c0"><h1>${x.h1}</h1><p>${x.lead}</p><div class="cta">${bookA()}${callA}</div><p class="status"><b id="status" hidden></b></p></div>
-${x.film.map(([a, b, l], i) => `<div class="cap c${i + 1}"><h2>${a}</h2><p>${b}</p>${l ? `<a class="btn line" href="${to(['', 'treatments', 'specialists'][i])}">${l}</a>` : ''}</div>`).join('\n')}
+<div class="cap c1"><div><h2>${x.film[0][0].replace(/<br>/g, ' ')}</h2><p>${x.film[0][1]}</p></div><a class="btn solid" href="${to('treatments')}">${x.film[0][2]}</a></div>
+<div class="cap c2"><h2 class="lit">${light(x.film[1][0])}</h2><p class="lit">${light(x.film[1][1])}</p><a class="btn pale" href="${to('specialists')}">${x.film[1][2]}</a></div>
 <p class="hint">${x.hint}</p></div></section>
 
-<section class="band" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary>${esc(s[lang][2])}</summary><div class="ans">${photo(imageFor[s.id], '', 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><p class="who">${esc(who(s))}</p>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
+<section class="band over" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary>${esc(s[lang][2])}</summary><div class="ans">${photo(imageFor[s.id], '', 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><p class="who">${esc(who(s))}</p>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
 
 <section class="band blue" id="doctors"><div class="wrap"><h2>${x.docH}</h2><div class="board"><div class="chief"><h3>${t.chief}</h3><p class="big">${chief[lang][0]}</p><p>${chief[lang][1]}<br>${esc(chief[lang][2])}</p><p class="reg">${t.reg} ${chief.reg}</p></div>
 <div><h3>${t.cons}</h3><ul>${consultants.map(d => { const s = specialties.find(q => q.who.includes(d.reg)); return `<li><a href="${to('specialists')}#${s.id}"><b>${d[lang][0]} <i>${t.mds}</i></b><span>${esc(d[lang][1])}${d[lang][2] ? `<em>${d[lang][2]}</em>` : ''}</span><small>${t.reg} ${d.reg}</small></a></li>`; }).join('')}</ul><p class="note">${t.docNote}</p></div></div></div></section>
@@ -70,7 +72,7 @@ ${booking}${contact}`,
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#dde2e7">
 <link rel="alternate" hreflang="${other}" href="${to(key, other)}"><link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/anek-malayalam-${lang === 'ml' ? 'malayalam' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
- ${key === 'treatments' ? '' : `<link rel="preload" href="${root}assets/3d/chair.glb" as="fetch" crossorigin>`}<link rel="stylesheet" href="${root}assets/style.css"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
+ ${key === 'treatments' ? '' : key === 'home' ? `<link rel="preload" href="${root}assets/open/man.webp" as="image" type="image/webp" fetchpriority="high">` : `<link rel="preload" href="${root}assets/3d/chair.glb" as="fetch" crossorigin>`}<link rel="stylesheet" href="${root}assets/style.css"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body class="p-${key}"><a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="brand" href="${to('home')}" aria-label="${esc(t.name)}, ${x.home}">${emblem(t, 'h')}<b>${t.name}</b></a>
 <nav aria-label="${x.menu}">${nav.map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}</nav>
@@ -79,7 +81,7 @@ ${booking}${contact}`,
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}</p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav>${key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
 <div class="dock">${bookA('', 'gold', t.bookWa)}</div>
-<script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${key === 'treatments' ? '' : `<script type="module" src="${root}assets/hero.js"></script>`}</body></html>`;
+<script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${key === 'treatments' ? '' : `<script type="module" src="${root}assets/${key === 'home' ? 'open' : 'hero'}.js"></script>`}</body></html>`;
 };
 for (const lang of ['en', 'ml']) for (const k in PAGES) {
   const dir = new URL((lang === 'ml' ? 'ml/' : '') + PAGES[k], out);
