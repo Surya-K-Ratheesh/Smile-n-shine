@@ -1,4 +1,5 @@
 // The home page opening: one camera move, drawn with WebGL2 and driven by the scroll.
+import LOGO from './logo.mjs';
 const film = document.querySelector('.film'), stage = film.querySelector('.stage'), cv = document.querySelector('#open'), next = film.nextElementSibling;
 const top = document.querySelector('.top'), caps = [...film.querySelectorAll('.cap')], hint = film.querySelector('.hint'), words = JSON.parse(cv.dataset.words);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (calm) film.classList.add('still');
@@ -12,11 +13,11 @@ const compile = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g
 const VS = `#version 300 es
 in vec2 q;uniform vec4 box;uniform mat4 m;uniform vec3 view;out vec2 l;
 void main(){l=mix(box.xy,box.zw,q);vec4 w=m*vec4(l,0,1);gl_Position=vec4(w.x*2./view.x,-w.y*2./view.y,0,(view.z-w.z)/view.z);}`;
-// hole: tooth-shaped window. xy centre in screen px, z tile size, w tilt; z=0 means no window
+// hole: the round window that becomes the logo's disc. xy centre in screen px, z diameter; z=0 means no window
 const HEAD = `#version 300 es
-precision highp float;in vec2 l;out vec4 o;uniform vec3 view;uniform float dpr;uniform vec4 hole;uniform sampler2D tooth;
+precision highp float;in vec2 l;out vec4 o;uniform vec3 view;uniform float dpr;uniform vec4 hole;
 vec2 at(){return vec2(gl_FragCoord.x/dpr-view.x*.5,view.y*.5-gl_FragCoord.y/dpr);}
-float sd(){vec2 d=at()-hole.xy;float c=cos(hole.w),s=sin(hole.w);d=vec2(c*d.x+s*d.y,c*d.y-s*d.x)/hole.z;return (texture(tooth,d+vec2(.5,.493)).r-.5)*.5*hole.z;}
+float sd(){return hole.z*.5-length(at()-hole.xy);}
 float cut(){return hole.z<=0.?1.:clamp(sd()*dpr+.5,0.,1.);}
 float grain(){return fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;}`;
 const FS = {
@@ -35,9 +36,22 @@ if(k.z<0.){float s=smoothstep(-k.y,k.y*.55,d);o=vec4(.05,.09,.22,1.)*s*-k.z;retu
 float w=max(fwidth(d),1e-4);float inside=clamp(d/w+.5,0.,1.);float white=k.y<=0.?0.:1.-clamp((d-k.y)/w+.5,0.,1.);
 vec3 t=mix(vec3(.80,.86,.93),texture(tex,(l-uv.xy)*uv.zw+.5).rgb,ready);float lum=dot(t,vec3(.3,.59,.11));t=mix(t,mix(vec3(.035,.06,.17),vec3(.30,.44,.80),lum*.72),k.w);
 o=vec4(mix(t,vec3(1.),white),1.)*inside*k.z;}`,
-  ring: `uniform vec3 k;
-void main(){float d=sd();float w=1./dpr;float a=clamp((d+k.x)/w+.5,0.,1.);float n=clamp((d+k.x+k.y)/w+.5,0.,1.);
-float s=smoothstep(-k.z,0.,d+k.x+k.y)*.34;vec3 c=mix(vec3(.071,.114,.267),vec3(1.),a);o=mix(vec4(.05,.09,.22,1.)*s,vec4(c,1.),n);}`
+  // the disc's white rim and its shadow
+  ring: `uniform vec2 k;
+void main(){float d=sd();float n=clamp((d+k.x)*dpr+.5,0.,1.);float s=smoothstep(-k.y,0.,d+k.x);o=mix(vec4(.05,.09,.22,1.)*s*s*.42,vec4(1.),n);}`,
+  // one direction of a gaussian blur on the small copy
+  blur: `uniform sampler2D tex;uniform vec3 k;
+void main(){vec2 u=gl_FragCoord.xy/(view.xy*dpr);vec4 c=vec4(0.);float t=0.;for(int i=-14;i<=14;i++){float f=float(i)/14.*2.6,w=exp(-.5*f*f);c+=texture(tex,u+k.xy*f*k.z)*w;t+=w;}o=c/t;}`,
+  // the blurred photo as frosted glass: k.x how much of it covers the sharp one, k.y how white it is
+  fog: `uniform sampler2D tex;uniform vec2 k;
+void main(){vec3 c=texture(tex,gl_FragCoord.xy/(view.xy*dpr)).rgb;o=vec4(mix(c,vec3(1.),k.y)+grain()/200.,1.)*k.x*cut();}`,
+  // the clinic logo: red holds lines and round lettering, green the name and the year, blue the tooth. k: how far each is drawn (round, name, tooth, year)
+  logo: `uniform sampler2D tex;uniform vec3 pos;uniform vec4 k;
+void main(){vec2 v=(at()-pos.xy)/pos.z;if(max(abs(v.x),abs(v.y))>.5)discard;
+float turn=abs(atan(v.x,-v.y))/3.14159,round_=smoothstep(0.,.1,k.x*1.1-turn),name=smoothstep(0.,.14,k.y*1.14-abs(v.x)*2.);if(v.y>.15)name=k.w;
+vec2 u=v+.5;vec3 c=texture(tex,u,-.6).rgb;float ink=max(c.r*round_,c.g*name);
+float tooth=texture(tex,(v-vec2(0.,.02*(1.-k.z)))/mix(.86,1.,k.z)+.5,-.6).b*min(k.z*1.6,1.);
+o=vec4(.702,.761,.906,1.)*tooth;o=mix(o,vec4(.071,.114,.267,1.),ink);}`
 };
 const P = {}; for (const n in FS) {
   const p = g.createProgram(); g.attachShader(p, compile(g.VERTEX_SHADER, VS)); g.attachShader(p, compile(g.FRAGMENT_SHADER, HEAD + FS[n])); g.bindAttribLocation(p, 0, 'q'); g.linkProgram(p);
@@ -55,12 +69,22 @@ function texture(src, mips = true) {
 const T = {};
 const load = async (n, f = n + '.webp', mips) => { const i = new Image(); i.src = url(f); await i.decode(); T[n] = { t: texture(i, mips), w: i.naturalWidth, h: i.naturalHeight }; wake(); };
 
-// the tooth outline is stored as distances, 16 bits split over red and green, so its edge stays clean at any size
-async function shape() {
-  const i = new Image(); i.src = url('tooth.png'); await i.decode(); const c = document.createElement('canvas'), n = c.width = c.height = i.naturalWidth, x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0);
-  const d = x.getImageData(0, 0, n, n).data, f = new Float32Array(n * n); for (let k = 0; k < f.length; k++) f[k] = (d[k * 4] * 256 + d[k * 4 + 1]) / 65535;
-  const t = g.createTexture(); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.R16F, n, n, 0, g.RED, g.FLOAT, f); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  for (const k of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, k, g.CLAMP_TO_EDGE); for (const k of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, k, g.LINEAR); T.tooth = { t };
+// the logo as a picture: 440 units across, one colour channel for each part that moves on its own
+const UNITS = 440, DISC = 446;
+function logo() {
+  const n = Math.max(screen.width, screen.height) * devicePixelRatio > 2600 && innerWidth > 900 ? 2048 : 1440, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = n;
+  x.fillStyle = '#000'; x.fillRect(0, 0, n, n); x.globalCompositeOperation = 'lighter'; x.scale(n / UNITS, n / UNITS); x.translate(UNITS / 2 - 200, UNITS / 2 - 200);
+  x.strokeStyle = x.fillStyle = '#f00'; x.lineWidth = 4; x.stroke(new Path2D(LOGO.lines)); x.fill(new Path2D(LOGO.ring)); x.fillStyle = '#0f0'; x.fill(new Path2D(LOGO.word)); x.fill(new Path2D(LOGO.est)); x.fillStyle = '#00f'; x.fill(new Path2D(LOGO.tooth));
+  T.logo = { t: texture(c) };
+}
+// two small off-screen copies for the blur
+let small = [];
+function copies() {
+  small.forEach(s => { g.deleteTexture(s.t); g.deleteFramebuffer(s.f); }); const k = 440 / Math.max(W, H), w = Math.round(W * k), h = Math.round(H * k);
+  small = [0, 1].map(() => { const t = g.createTexture(), f = g.createFramebuffer(); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+    for (const e of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, e, g.CLAMP_TO_EDGE); for (const e of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, e, g.LINEAR);
+    g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); return { t, f, w, h }; });
+  g.bindFramebuffer(g.FRAMEBUFFER, null);
 }
 
 // ---- drawing helpers; lengths are CSS pixels measured from the middle of the screen, y down, z towards the viewer
@@ -69,7 +93,7 @@ const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 const place = (x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => { const [a, b, c, d, e, f] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)]; return [s * c * e, s * (a * f + b * d * e), s * (b * f - a * d * e), 0, -s * c * f, s * (a * e - b * d * f), s * (b * e + a * d * f), 0, d, -b * c, a * c, 0, x, y, z, 1]; };
 function use(n, m, box, tex, windowed) {
   const { p, u } = P[n]; g.useProgram(p); g.uniform3f(u.view, W, H, D); g.uniformMatrix4fv(u.m, false, m); g.uniform4f(u.box, ...box); if (u.dpr) g.uniform1f(u.dpr, R); if (u.hole) g.uniform4f(u.hole, ...(windowed ? hole : [0, 0, 0, 0]));
-  if (u.tooth) { g.uniform1i(u.tooth, 1); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, T.tooth?.t || null); } if (u.tex) { g.uniform1i(u.tex, 0); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex); } return u;
+  if (u.tex) { g.uniform1i(u.tex, 0); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex); } return u;
 }
 const go = () => g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
 const full = () => [-W / 2, -H / 2, W / 2, H / 2];
@@ -90,7 +114,7 @@ const TALL = [
   ['curl', [0, .232, .515, .25, .5, .5, 0, .515], .44, .46, 1.05], ['room', [.515, .25, 1, .225, 1, .49, .5, .5], .6, .4, 1.25],
   ['aligner', [0, .515, .5, .5, .488, .755, 0, .735], .38, .32, 1.1], ['laugh', [.5, .5, 1, .49, 1, .765, .488, .755], .6, .34, 1.05],
   ['braces', [0, .735, .488, .755, .5, 1, 0, 1], .5, .48, 1], ['grin', [.488, .755, 1, .765, 1, 1, .5, 1], .5, .36, 1.05]];
-// phones: the same tall arrangement, framed so that faces stay whole beside the tooth
+// phones: the same tall arrangement, framed so that faces stay whole beside the logo
 const PHONE_FOCUS = { scarf: [.47, .39, 1], crown: [.5, .5, 1], curl: [.5, .5, 1], room: [.66, .42, 1], aligner: [.5, .385, 1], laugh: [.44, .355, 1.2], braces: [.5, .47, 1], grin: [.5, .42, 1.12] };
 const PHONE = TALL.map(([n, c]) => [n, c, ...PHONE_FOCUS[n]]);
 const order = ['laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin', 'room'];
@@ -103,11 +127,11 @@ function layout() {
   if (tall) { const s = Math.min((H - foot - top) * .73 / 3850, W * 1.02 / 2100); L.s0 = s; L.mx = 0; L.my = Math.max(floor(s), H / 2 - foot - 2015 * s + 14); }
   else { const s = Math.min(H * .84, W * .56) / (4000 - HEADTOP); L.s0 = s; L.mx = 0; L.my = H / 2 - 2015 * s + 14; }
   stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = L.my - (MOUTH[1] - HEADTOP) * L.s0;
-  caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0; const grid = tall && phone; const small = phone || short; L.edge = small ? 1.5 : 5; L.gap = small ? 1.5 : tall ? 2.5 : 4; L.ring = small ? 2.5 : 5; L.shade = small ? [10, .16, 3] : [24, .3, 6];
-  if (grid) { const room = H - (foot - 64) - top - cap - 46; fw = Math.min(W - 20, 640); fh = Math.min(fw * 1.42, room); const y0 = top + 12 + Math.max(0, (room - fh) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .54, fh * .46); caps[1].style.top = y0 + fh + 16 + 'px'; }
-  else if (tall) { fw = W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .74, fh * .56); caps[1].style.top = y0 + fh + 20 + 'px'; }
-  else if (short) { fh = H - foot - top - 26; fw = fh * 1.8; cy = top + 12 + fh / 2 - H / 2; ox = W / 2 - W * .05 - fw / 2; L.tile = fh * .74; caps[1].style.top = top + 30 + 'px'; }
-  else { fh = Math.min(H - top - cap - 74, W * .84 / 1.66); fw = fh * 1.66; cy = top + 8 + fh / 2 - H / 2; L.tile = fh * .7; caps[1].style.top = top + 8 + fh + 26 + 'px'; }
+  caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0; const grid = tall && phone; const tiny = phone || short; L.edge = tiny ? 1.5 : 5; L.gap = tiny ? 1.5 : tall ? 2.5 : 4; L.shade = tiny ? [10, .16, 3] : [24, .3, 6];
+  if (grid) { const room = H - (foot - 64) - top - cap - 46; fw = Math.min(W - 20, 640); fh = Math.min(fw * 1.42, room); const y0 = top + 12 + Math.max(0, (room - fh) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 16 + 'px'; }
+  else if (tall) { fw = W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 20 + 'px'; }
+  else if (short) { fh = H - foot - top - 26; fw = fh * 1.8; cy = top + 12 + fh / 2 - H / 2; ox = W / 2 - W * .05 - fw / 2; L.tile = fh * .54; caps[1].style.top = top + 30 + 'px'; }
+  else { fh = Math.min(H - top - cap - 74, W * .84 / 1.66); fw = fh * 1.66; cy = top + 8 + fh / 2 - H / 2; L.tile = fh * .5; caps[1].style.top = top + 8 + fh + 26 + 'px'; }
   if (!short) caps[1].style.setProperty('--w', (grid ? Math.min(W - 40, fw) : fw) + 'px'); L.ox = ox;
   Object.assign(L, { fw, fh, cy, panels: (grid ? PHONE : tall ? TALL : WIDE).map(([n, c, fx, fy, z]) => {
     const xs = [c[0], c[2], c[4], c[6]].map(v => (v - .5) * fw + ox), ys = [c[1], c[3], c[5], c[7]].map(v => (v - .5) * fh + cy), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -132,12 +156,14 @@ function setType() {
 const lit = caps[2].querySelectorAll('.lit span'); let now = 0, want = 0, end = 0, wantEnd = 0, intro = calm ? 0 : 1, sx = 0, sy = 0, mx = 0, my = 0;
 function draw() {
   const p = now, e = out(1 - intro) , px = sx, py = sy; g.viewport(0, 0, cv.width, cv.height);
-  const dolly = span(p, 0, .3), close = span(p, .2, .43), settle = soft(span(p, .4, .56)), dive = inout(span(p, .69, .85)), dim = soft(span(p, .87, .95));
-  const big = Math.max(W, H), s0 = big * 5.2, s1 = tall ? Math.min(W * 1.02, H * .62) : H * .92; let tile = close <= 0 ? 0 : close < 1 ? glide(s0, s1, out(close)) : glide(s1, L.tile, settle);
-  const midY = tall ? L.cy * .4 : H * .04, hx = L.ox * settle, hy = mix(midY, L.cy, settle) + Math.max(0, tile - s1) * .13; // the window closes around the face, its fork coming up from below
+  const dolly = span(p, 0, .3), close = span(p, .315, .45), settle = soft(span(p, .43, .58)), dive = inout(span(p, .69, .85)), dim = soft(span(p, .87, .95));
+  // the photo goes soft, then white; the logo draws itself over it; then the picture closes to a disc around the logo
+  const haze = span(p, .09, .3), frost = mix(.8 * soft(span(p, .15, .3)), 1, soft(span(p, .33, .46)));
+  const big = Math.max(W, H), s0 = Math.hypot(W, H) * 1.06, s1 = Math.min(W * .92, H * .8); const tile = close <= 0 ? 0 : close < 1 ? glide(s0, s1, inout(close)) : glide(s1, L.tile, settle), size = close < 1 ? s1 * mix(1.1, 1, out(span(p, .17, .45))) : tile;
+  const hx = L.ox * settle, hy = mix(tall ? L.cy * .4 : H * .03, L.cy, settle);
   // diving into the room: everything in the mosaic grows about that panel
   const room = L.panels.find(q => q.n === 'room'), Z = glide(1, Math.max(W / room.w, H / room.h) * 1.02, dive), fx = room.x * (1 - dive), fy = room.y * (1 - dive), gx = x => (x - room.x) * Z + fx, gy = y => (y - room.y) * Z + fy;
-  hole = [gx(hx) + (dive ? 0 : px * -6 * settle), gy(hy) + (dive ? 0 : py * -4 * settle), tile * Z, mix(-.22, 0, soft(close)) * (close > 0 ? 1 : 0)];
+  hole = [gx(hx) + (dive ? 0 : px * -6 * settle), gy(hy) + (dive ? 0 : py * -4 * settle), tile * Z, 0];
   const open = tile > 0;
   // surroundings and the mosaic
   if (open && dive < 1) sky([W * .32, -H * .5, big * .1, .0], 1, false);
@@ -158,15 +184,28 @@ function draw() {
       g.uniform4f(u.k, gap, edge, a, main ? dim * .93 : 0); go();
     }
   }
-  if (open && dive < 1) { const u = use('ring', I, full(), null, true); g.uniform3f(u.k, Math.max(L.ring, tile * .018) * Z, Math.max(L.ring * .3, tile * .005) * Z, tile * .09 * Z); go(); }
-  // the lead photo against the morning sky, later seen through the tooth
-  if (dive < 1) {
-    const z = inout(dolly), face = Math.max(W / 2300, H / 2150), inTooth = tile * .69 / 1980, S = open ? glide(glide(L.s0, face, z), inTooth, soft(close)) * Z : glide(L.s0, face, z);
-    const cx = mix(L.mx, 0, soft(dolly)), cy = Math.max(mix(L.my, H * .06, soft(dolly)), floor(glide(L.s0, face, z))), X = open ? mix(cx, hole[0], soft(close)) : cx, Y = open ? mix(cy, hole[1] - tile * Z * .03, soft(close)) : cy;
-    const up = (1 - e) * H * .12, r = big * mix(.12, .2, e) * mix(1, 1.9, z); sky([mix(L.mx + 1150 * L.s0, X, z * .8) + px * 8, mix(L.head + 500 * L.s0, Y - 500 * S, z) + (1 - e) * H * .3 + py * 6, r, 1], 0, true);
-    type.forEach((t, i) => { const dir = i ? 1 : -1, q = span(p, 0, .24), a = (1 - span(p, .14, .24)) * clamp(e * 1.6 - i * .25); if (a <= 0) return; const s = glide(1, 3.4, q ** 1.35), x = t.x + dir * (W * .62 * q ** 1.5 + (1 - e) * W * .06) + px * -10, y = t.y + (tall ? -H * .25 * q ** 1.4 : -H * .02 * q) + py * -6; pic(t.t, x + t.bx * s, y + t.by * s, t.w * s, t.h * s, a); });
-    const ox = px * 14 * (1 - close), oy = py * 8 * (1 - close) + up; const lay = (n, b) => T[n] && pic(T[n].t, X + (b[0] - MOUTH[0]) * S + ox, Y + (b[1] - MOUTH[1]) * S + oy, (b[2] - b[0]) * S, (b[3] - b[1]) * S, 1);
+  if (open && dive < 1) { const u = use('ring', I, full(), null, true); g.uniform2f(u.k, tile * .006 * Z, tile * .13 * Z); go(); }
+  // the lead photo against the morning sky
+  const lead = () => {
+    const z = inout(dolly), face = Math.max(W / 2300, H / 2150), S = glide(L.s0, face, z);
+    const X = mix(L.mx, 0, soft(dolly)), Y = Math.max(mix(L.my, H * .06, soft(dolly)), floor(S));
+    const up = (1 - e) * H * .12, r = big * mix(.12, .2, e) * mix(1, 1.9, z); sky([mix(L.mx + 1150 * L.s0, X, z * .8) + px * 8, mix(L.head + 500 * L.s0, Y - 500 * S, z) + (1 - e) * H * .3 + py * 6, r, 1], 0, false);
+    type.forEach((t, i) => { const dir = i ? 1 : -1, q = span(p, 0, .24), a = (1 - span(p, .14, .24)) * clamp(e * 1.6 - i * .25); if (a <= 0) return; const s = glide(1, 3.4, q ** 1.35), x = t.x + dir * (W * .62 * q ** 1.5 + (1 - e) * W * .06) + px * -10, y = t.y + (tall ? -H * .25 * q ** 1.4 : -H * .02 * q) + py * -6; pic(t.t, x + t.bx * s, y + t.by * s, t.w * s, t.h * s, a, 0, 0, false); });
+    const ox = px * 14, oy = py * 8 + up; const lay = (n, b) => T[n] && pic(T[n].t, X + (b[0] - MOUTH[0]) * S + ox, Y + (b[1] - MOUTH[1]) * S + oy, (b[2] - b[0]) * S, (b[3] - b[1]) * S, 1, 0, 0, false);
     lay('man', MAN); if (S * R > .5) lay('face', FACE);
+  };
+  if (dive < 1) {
+    const cover = soft(clamp(haze * 6)); if (cover < 1) lead();
+    if (cover > 0) {
+      if (frost < 1) {
+        const r = R, [a, b] = small, amount = big * .021 * haze ** 1.4 + .8 * W / a.w; g.disable(g.BLEND); R = a.w / W; g.viewport(0, 0, a.w, a.h); g.bindFramebuffer(g.FRAMEBUFFER, a.f); g.enable(g.BLEND); lead(); g.disable(g.BLEND);
+        for (const [from, to, kx, ky] of [[a, b, 1 / W, 0], [b, a, 0, 1 / H]]) { g.bindFramebuffer(g.FRAMEBUFFER, to.f); const u = use('blur', I, full(), from.t, false); g.uniform3f(u.k, kx, ky, amount); go(); }
+        g.enable(g.BLEND); R = r; g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, cv.width, cv.height);
+      }
+      const u = use('fog', I, full(), small[0].t, true); g.uniform2f(u.k, cover, frost); go();
+    }
+    const drawn = [soft(span(p, .2, .345)), soft(span(p, .235, .335)), out(span(p, .175, .29)), span(p, .31, .35)];
+    if (drawn[2] > 0) { const u = use('logo', I, full(), T.logo.t, false); g.uniform3f(u.pos, open ? hole[0] : hx, open ? hole[1] : hy, size * Z * UNITS / DISC); g.uniform4f(u.k, ...(calm ? [1, 1, 1, 1] : drawn)); go(); }
   }
   top.classList.toggle('glass', p > .1 || end > 0);
   // words
@@ -194,14 +233,14 @@ function step(t) {
 }
 function wake() { if (!busy && ready) { busy = true; frames = trial = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } }
 function read() { if (calm) return; const y = -film.getBoundingClientRect().top, run = film.offsetHeight - 2 * stage.offsetHeight; const w = clamp(y / run), v = clamp((y - run) / stage.offsetHeight); if (w === want && v === wantEnd) return; want = w; wantEnd = v; wake(); }
-function size() { W = stage.clientWidth; H = stage.clientHeight; fullR = Math.min(Math.max(devicePixelRatio, 2), 2.5, Math.sqrt(9e6 / (W * H))); R = 0; res(fullR); layout(); setType(); read(); if (ready) draw(); }
+function size() { W = stage.clientWidth; H = stage.clientHeight; fullR = Math.min(Math.max(devicePixelRatio, 2), 2.5, Math.sqrt(9e6 / (W * H))); R = 0; res(fullR); copies(); layout(); setType(); read(); if (ready) draw(); }
 addEventListener('scroll', read, { passive: true });
 if (!calm && matchMedia('(pointer:fine)').matches) stage.addEventListener('pointermove', e => { mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; wake(); });
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.add('flat'); });
 
 (async () => {
-  await Promise.all([load('man'), shape(), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
-  ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; if (now > .05) intro = 0; stage.classList.add('live'); wake();
+  await Promise.all([load('man'), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
+  logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; if (now > .05) intro = 0; stage.classList.add('live'); wake();
   await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin'].map(n => load(n)));
   window.__hero = { set(p, q = 0) { now = want = p; end = wantEnd = q; intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
 })().catch(e => { console.error(e); stage.classList.add('flat'); });
