@@ -4,7 +4,7 @@ export const specialties = [
   { id: 'omr', who: [8344],
     en: { official: 'Oral Medicine and Radiology', plain: 'The one who finds out what is wrong', duties: ['Diagnoses ulcers, patches, burning and other diseases of the mouth lining', 'Checks for mouth cancer and the changes that can come before it', 'Treats jaw joint and facial pain with medicines', 'Takes and reads dental X-rays and scans'], when: 'A sore or patch has not healed in two weeks, or you have pain nobody can explain.' },
     ml: { official: 'ഓറൽ മെഡിസിൻ & റേഡിയോളജി', plain: 'രോഗം എന്താണെന്ന് കണ്ടെത്തുന്ന ഡോക്ടർ', duties: ['വായിലെ പുണ്ണ്, പാടുകൾ, പുകച്ചിൽ തുടങ്ങിയ രോഗങ്ങൾ നിർണ്ണയിക്കുന്നു', 'വായിലെ അർബുദവും അതിന് മുമ്പുള്ള മാറ്റങ്ങളും പരിശോധിക്കുന്നു', 'താടിയെല്ലിന്റെ സന്ധിയിലെയും മുഖത്തെയും വേദന മരുന്നുകൊണ്ട് ചികിത്സിക്കുന്നു', 'പല്ലിന്റെ എക്സറേയും സ്കാനും എടുത്ത് വിലയിരുത്തുന്നു'], when: 'വായിലെ പുണ്ണോ പാടോ രണ്ടാഴ്ച കഴിഞ്ഞിട്ടും മാറാത്തപ്പോൾ, അല്ലെങ്കിൽ കാരണമറിയാത്ത വേദനയുള്ളപ്പോൾ.' } },
-  { id: 'endo', who: [15754],
+  { id: 'endo', who: [15754, 14644],
     en: { official: 'Conservative Dentistry and Endodontics', plain: 'The one who saves the tooth you have', duties: ['Removes decay and fills the tooth', 'Does root canal treatment, and redoes ones that failed', 'Rebuilds broken and worn teeth', 'Treats teeth hurt in a fall or accident'], when: 'A tooth aches, reacts to hot or cold, or has broken.' },
     ml: { official: 'കൺസർവേറ്റീവ് ഡെന്റിസ്ട്രി & എൻഡോഡോണ്ടിക്സ്', plain: 'സ്വന്തം പല്ല് നിലനിർത്തിത്തരുന്ന ഡോക്ടർ', duties: ['പല്ലിലെ കേട് നീക്കി അടയ്ക്കുന്നു', 'റൂട്ട് കനാൽ ചികിത്സ ചെയ്യുന്നു, പരാജയപ്പെട്ടവ വീണ്ടും ചെയ്യുന്നു', 'പൊട്ടിയതും തേഞ്ഞതുമായ പല്ലുകൾ പുനർനിർമ്മിക്കുന്നു', 'വീഴ്ചയിലോ അപകടത്തിലോ പരിക്കേറ്റ പല്ലുകൾ ചികിത്സിക്കുന്നു'], when: 'പല്ലുവേദനയോ, ചൂടും തണുപ്പും തട്ടുമ്പോൾ പുളിപ്പോ ഉള്ളപ്പോൾ, അല്ലെങ്കിൽ പല്ല് പൊട്ടിയപ്പോൾ.' } },
   { id: 'perio', who: [11237],
@@ -32,7 +32,7 @@ export const specialties = [
 export const x = {
   en: {
     nav: ['Treatments', 'Specialists', 'Contact Us'], menu: 'Main', home: 'Home', short: {},
-    h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
+    h1: 'Nine dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
       ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
       ['The right specialist looks at it', 'India trains nine kinds of dental specialist. Seven of them see patients here.', 'See what each one does']],
     stock: 'The portraits are our own team, with a matching background. All other photos are stock images, and the people in them are not our doctors or patients.',
@@ -47,7 +47,7 @@ export const x = {
   },
   ml: {
     nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'ബന്ധപ്പെടുക'], menu: 'പ്രധാന മെനു', home: 'ഹോം', short: { treatments: 'ചികിത്സ', specialists: 'ഡോക്ടർമാർ' }, // shorter menu words for phones
-    h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
+    h1: 'ഒമ്പത് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
       ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],
       ['ശരിയായ സ്പെഷ്യലിസ്റ്റ് പരിശോധിക്കും', 'ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്. അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.', 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം']],
     stock: 'ഡോക്ടർമാരുടെ വിഭാഗത്തിലുള്ളത് ഞങ്ങളുടെ ടീമിന്റെ ചിത്രങ്ങളാണ്; പശ്ചാത്തലം ഒരുപോലെയാക്കിയിട്ടുണ്ട്. മറ്റു ചിത്രങ്ങൾ മാതൃകയ്ക്ക് മാത്രമാണ്, അവയിലുള്ളവർ ഞങ്ങളുടെ ഡോക്ടർമാരോ രോഗികളോ അല്ല.',

@@ -7,9 +7,11 @@ export const clinic = {
   sessions: [[600, 780], [840, 1080]],
 };
 export const chief = { en: ['Dr. Rakesh V.K.P.', 'BDS, MDS', 'Oral Medicine & Radiology'], ml: ['ഡോ. രാകേഷ് വി.കെ.പി.', 'ബി.ഡി.എസ്, എം.ഡി.എസ്', 'ഓറൽ മെഡിസിൻ & റേഡിയോളജി'], reg: 8344 };
+// post: true shows the title exactly as given, without adding MDS in front
 export const consultants = [
   { reg: 11773, mono: { en: 'JP', ml: 'ജി' }, en: ['Dr. Jithin P.M.', 'Pedodontist', "Children’s teeth"], ml: ['ഡോ. ജിതിൻ പി.എം.', 'കുട്ടികളുടെ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 15754, photo: 'kavya', en: ['Dr. Kavya Maheeshan', 'Endodontist', 'Root canals'], ml: ['ഡോ. കാവ്യാ മഹീശൻ', 'റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 14644, photo: 'anjali', post: true, en: ['Dr. Anjali C.V.', 'Consultant Endodontist', 'Root canals'], ml: ['ഡോ. അഞ്ജലി സി.വി.', 'കൺസൾട്ടന്റ് റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 11237, photo: 'shabeer', en: ['Dr. Shabeer Ali K.P.', 'Periodontist', 'Gums'], ml: ['ഡോ. ഷബീർ അലി കെ.പി.', 'മോണരോഗ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 10008, photo: 'nadeem', en: ['Dr. Nadeem Abdul Rahman', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നദീം അബ്ദുൾ റഹ്‌മാൻ', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 19025, mono: { en: 'NN', ml: 'നീ' }, en: ['Dr. Neethu N.P.', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നീതു എൻ.പി.', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
@@ -23,7 +25,7 @@ export const allied = [
 ];
 export const services = [
   { id: 'medicine', who: [8344], en: ['Oral medicine & radiology', 'Tests and treatment for mouth cancer risk and other soft tissue conditions of the mouth, with the X-rays they need.', 'A sore or patch in the mouth'], ml: ['ഓറൽ മെഡിസിൻ & റേഡിയോളജി', 'വായിൽ വരുന്ന അർബുദരോഗ സാധ്യതയും, വായിൽ മറ്റ് മൃദുകോശ രോഗങ്ങൾക്കുള്ള ടെസ്റ്റുകളും, ചികിത്സകളും അതുമായി ബന്ധപ്പെട്ട എക്സറേ പരിശോധനയും.', 'വായിലെ പുണ്ണ് / പാട്'] },
-  { id: 'rootcanal', who: [15754], en: ['Root canal treatment', 'Clears the infection from a painful tooth so it can stay in place instead of being pulled out.', 'Toothache'], ml: ['റൂട്ട് കനാൽ ചികിത്സ', 'വേദനയുള്ള പല്ലുകൾ പറിച്ച് മാറ്റാതെ പഴുപ്പ് നീക്കം ചെയ്ത് നിലനിർത്തുന്ന ചികിത്സ.', 'പല്ലുവേദന'] },
+  { id: 'rootcanal', who: [15754, 14644], en: ['Root canal treatment', 'Clears the infection from a painful tooth so it can stay in place instead of being pulled out.', 'Toothache'], ml: ['റൂട്ട് കനാൽ ചികിത്സ', 'വേദനയുള്ള പല്ലുകൾ പറിച്ച് മാറ്റാതെ പഴുപ്പ് നീക്കം ചെയ്ത് നിലനിർത്തുന്ന ചികിത്സ.', 'പല്ലുവേദന'] },
   { id: 'braces', who: [16113], en: ['Fixed orthodontic treatment', 'Braces that bring protruding, crooked and gapped teeth into line.', 'Crooked or gapped teeth'], ml: ['പല്ലിൽ കമ്പിയിടൽ', 'പൊങ്ങിയതും, നിരതെറ്റിയതും, വിടവുള്ളതുമായ പല്ലുകൾ ക്രമീകരിച്ച് സംരക്ഷിക്കുന്ന ചികിത്സ.', 'നിരതെറ്റിയ പല്ലുകൾ'] },
   { id: 'gums', who: [11237], en: ['Periodontal treatment', 'Gum disease care, cleaning and polishing that is safe for enamel, and flap surgery to stitch receding gums back in place.', 'Gum trouble or cleaning'], ml: ['മോണരോഗ ചികിത്സ', 'മോണരോഗ ചികിത്സ, ഇനാമലിന് കേടില്ലാതെയുള്ള ക്ലീനിംഗ് & പോളിഷിംഗ്, താഴേക്കിറങ്ങിയ മോണ തുന്നിപ്പിടിപ്പിക്കൽ / ഫ്ളാപ്പ് സർജറി.', 'മോണരോഗം / ക്ലീനിംഗ്'] },
   { id: 'extraction', who: [15755], en: ['Surgical extraction', 'Surgery to remove teeth that have not come through or are stuck in the jaw.', 'Impacted tooth'], ml: ['സർജറിയിലൂടെ പല്ല് നീക്കൽ', 'പുറത്ത് വരാത്തതും, താടിയെല്ലുകൾക്കിടയിൽ കുടുങ്ങിയതുമായ പല്ലുകൾ സർജറിയിലൂടെ നീക്കം ചെയ്യുന്നു.', 'കുടുങ്ങിയ പല്ല്'] },
@@ -38,7 +40,7 @@ export const t = {
     desc: 'Multispeciality dental clinic in Fathima Complex, Kannadiparamba, Kannur. Root canals, braces, implants, gum care and children’s dentistry. Open Monday to Saturday.',
     name: 'Smile N Shine', kind: 'Multispeciality Dental Clinic', skip: 'Skip to content',
     nav: ['Treatments', 'Doctors', 'Hours & location'], book: 'Book a visit', call: 'Call', other: 'മലയാളം', otherLabel: 'Read this page in Malayalam', current: 'English',
-    h1: 'Eight dental specialists, one clinic in Kannadiparamba', lead: 'Caring for teeth in Kannur since 2011, from children’s dentistry to implants and surgery.',
+    h1: 'Nine dental specialists, one clinic in Kannadiparamba', lead: 'Caring for teeth in Kannur since 2011, from children’s dentistry to implants and surgery.',
     bookWa: 'Book on WhatsApp', chat: 'Chat with the clinic on WhatsApp', callNo: 'Call 98956 36317',
     hoursShort: 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm', address: ['Fathima Complex', 'Kannadiparamba, Kannur'],
     servH: 'Treatments at the clinic', servP: 'Find what you need, and the specialist who does it.', ask: 'Book this', anyDoc: 'Ask the clinic which specialist you will see',
@@ -56,7 +58,7 @@ export const t = {
     desc: 'കണ്ണൂർ കണ്ണാടിപ്പറമ്പ് ഫാത്തിമ കോംപ്ലക്സിലെ മൾട്ടി സ്പെഷ്യാലിറ്റി ഡെന്റൽ ക്ലിനിക്ക്. റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ. തിങ്കൾ മുതൽ ശനി വരെ.',
     name: 'സ്മൈൽ എൻ ഷൈൻ', kind: 'മൾട്ടി സ്പെഷ്യാലിറ്റി ഡെന്റൽ ക്ലിനിക്ക്', skip: 'ഉള്ളടക്കത്തിലേക്ക് പോകുക',
     nav: ['ചികിത്സകൾ', 'ഡോക്ടർമാർ', 'സമയവും സ്ഥലവും'], book: 'ബുക്ക് ചെയ്യാം', call: 'വിളിക്കാം', other: 'English', otherLabel: 'Read this page in English', current: 'മലയാളം',
-    h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, കണ്ണാടിപ്പറമ്പിൽ ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂരിൽ. കുട്ടികളുടെ ദന്തചികിത്സ മുതൽ ഇംപ്ലാന്റും സർജറിയും വരെ.',
+    h1: 'ഒമ്പത് ദന്തരോഗ വിദഗ്ധർ, കണ്ണാടിപ്പറമ്പിൽ ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂരിൽ. കുട്ടികളുടെ ദന്തചികിത്സ മുതൽ ഇംപ്ലാന്റും സർജറിയും വരെ.',
     bookWa: 'വാട്സാപ്പിൽ ബുക്ക് ചെയ്യാം', chat: 'വാട്സാപ്പിൽ ക്ലിനിക്കുമായി സംസാരിക്കാം', callNo: 'വിളിക്കാം 98956 36317',
     hoursShort: 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ', address: ['ഫാത്തിമ കോംപ്ലക്സ്', 'കണ്ണാടിപ്പറമ്പ്, കണ്ണൂർ'],
     servH: 'ഞങ്ങളുടെ സേവനങ്ങൾ', servP: 'നിങ്ങൾക്ക് വേണ്ട ചികിത്സയും അത് ചെയ്യുന്ന സ്പെഷ്യലിസ്റ്റിനെയും കണ്ടെത്താം.', ask: 'ബുക്ക് ചെയ്യാം', anyDoc: 'ഏത് സ്പെഷ്യലിസ്റ്റിനെയാണ് കാണേണ്ടതെന്ന് ക്ലിനിക്കിൽ ചോദിക്കാം',
