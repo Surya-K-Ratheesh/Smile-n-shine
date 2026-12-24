@@ -44,7 +44,7 @@ export const x = {
     pathH: 'How a dentist becomes a specialist', path: [['BDS', 'Bachelor of Dental Surgery. The basic degree for dentists in India.'], ['NEET MDS', 'The national entrance exam for postgraduate dental seats.'], ['MDS', 'Master of Dental Surgery. Three years of full-time training in one of the nine branches.'], ['Registration', 'Every dentist must be registered to practise. Our doctors’ registration numbers are on this site.']],
     src: 'This page is general information. The nine branches and the three-year course come from the MDS course regulations of the Dental Council of India. The National Dental Commission took over the council’s role in March 2026.', srcA: 'Read the government notice',
     vH1: 'Open six days a week', vLead: 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.', vTitle: 'Visit and book', callUs: 'Call',
-    alt: { home: 'A white dental chair with an operating light and instruments, in front of a glowing ring', tray: 'Dental handpieces standing in their tray', smile: 'A close view of a smile', seat: 'A white dental chair and operating light' },
+    alt: { home: 'A navy and white dental chair with its lamp and instruments in a bright room', tray: 'Dental handpieces standing in their tray', smile: 'A close view of a smile', seat: 'A navy and white dental chair seen from behind the shoulder' },
   },
   ml: {
     nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'സന്ദർശനം'], menu: 'പ്രധാന മെനു', home: 'ഹോം',
@@ -60,7 +60,7 @@ export const x = {
     pathH: 'ഒരു ദന്തഡോക്ടർ സ്പെഷ്യലിസ്റ്റ് ആകുന്നത് എങ്ങനെ', path: [['ബി.ഡി.എസ്', 'ബാച്ചിലർ ഓഫ് ഡെന്റൽ സർജറി. ഇന്ത്യയിൽ ദന്തഡോക്ടറാകാനുള്ള അടിസ്ഥാന ബിരുദം.'], ['നീറ്റ് എം.ഡി.എസ്', 'ബിരുദാനന്തര ദന്തപഠനത്തിനുള്ള ദേശീയ പ്രവേശന പരീക്ഷ.'], ['എം.ഡി.എസ്', 'മാസ്റ്റർ ഓഫ് ഡെന്റൽ സർജറി. ഒമ്പത് ശാഖകളിൽ ഒന്നിൽ മൂന്ന് വർഷത്തെ മുഴുവൻ സമയ പരിശീലനം.'], ['രജിസ്ട്രേഷൻ', 'ചികിത്സിക്കാൻ എല്ലാ ദന്തഡോക്ടർമാർക്കും രജിസ്ട്രേഷൻ വേണം. ഞങ്ങളുടെ ഡോക്ടർമാരുടെ നമ്പർ ഈ സൈറ്റിലുണ്ട്.']],
     src: 'ഈ പേജിലുള്ളത് പൊതുവായ വിവരങ്ങളാണ്. ഒമ്പത് ശാഖകളും മൂന്ന് വർഷത്തെ കോഴ്സും ഡെന്റൽ കൗൺസിൽ ഓഫ് ഇന്ത്യയുടെ എം.ഡി.എസ് ചട്ടങ്ങൾ പ്രകാരമാണ്. 2026 മാർച്ചിൽ നാഷണൽ ഡെന്റൽ കമ്മീഷൻ കൗൺസിലിന്റെ ചുമതല ഏറ്റെടുത്തു.', srcA: 'സർക്കാർ അറിയിപ്പ് വായിക്കാം',
     vH1: 'ആഴ്ചയിൽ ആറ് ദിവസവും തുറക്കും', vLead: 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.', vTitle: 'സന്ദർശനവും ബുക്കിംഗും', callUs: 'വിളിക്കാം',
-    alt: { home: 'തിളങ്ങുന്ന വളയത്തിന് മുന്നിൽ ലൈറ്റും ഉപകരണങ്ങളുമുള്ള വെളുത്ത ഡെന്റൽ ചെയർ', tray: 'ട്രേയിൽ നിരത്തിയ ദന്തചികിത്സാ ഉപകരണങ്ങൾ', smile: 'ഒരു പുഞ്ചിരിയുടെ അടുത്ത കാഴ്ച', seat: 'വെളുത്ത ഡെന്റൽ ചെയറും ലൈറ്റും' },
+    alt: { home: 'വെളിച്ചമുള്ള മുറിയിൽ ലൈറ്റും ഉപകരണങ്ങളുമുള്ള നീല ഡെന്റൽ ചെയർ', tray: 'ട്രേയിൽ നിരത്തിയ ദന്തചികിത്സാ ഉപകരണങ്ങൾ', smile: 'ഒരു പുഞ്ചിരിയുടെ അടുത്ത കാഴ്ച', seat: 'നീല ഡെന്റൽ ചെയറും ലൈറ്റും' },
   },
 };
 // photo for each treatment, and for each of the nine branches
