@@ -85,7 +85,7 @@ ${booking}${contact}`,
 <a class="ring" href="tel:+91${c.phone}" aria-label="${t.call}">${icon.tel}<span>${t.call}</span></a></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}</p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav>${key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
-<div class="dock">${bookA('', 'gold', t.bookWa)}</div>
+<a class="chat" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(t.msg.hi)}" target="_blank" rel="noopener" aria-label="${t.chat}" title="${t.chat}">${icon.wa}</a>
 <script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${key === 'treatments' ? '' : `<script type="module" src="${root}assets/${key === 'home' ? 'open' : 'hero'}.js"></script>`}</body></html>`;
 };
 for (const lang of ['en', 'ml']) for (const k in PAGES) {
