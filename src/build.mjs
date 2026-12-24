@@ -1,6 +1,6 @@
 // Builds every page of the site: node src/build.mjs
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { clinic as c, chief, consultants, services, t as T } from './content.mjs';
+import { clinic as c, chief, consultants, allied, services, t as T } from './content.mjs';
 import { specialties, x as X, imageFor, branchImage, needFor } from './specialties.mjs';
 import { emblem, icon, TOOTH } from './art.mjs';
 const out = new URL('../site/', import.meta.url);
@@ -13,6 +13,11 @@ const page = (lang, key) => {
   const root = '../'.repeat((lang === 'ml' ? 1 : 0) + (key === 'home' ? 0 : 1)) || './';
   const to = (k, l = lang) => (root + (l === 'ml' ? 'ml/' : '') + PAGES[k]);
   const photo = (n, alt, w, h, sizes, eager) => `<img src="${root}assets/img/${n}-s.webp" srcset="${root}assets/img/${n}-s.webp 1100w, ${root}assets/img/${n}.webp 2200w" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  const face = (d, sizes) => d.photo ? `<img src="${root}assets/people/${d.photo}-480.webp" srcset="${root}assets/people/${d.photo}-480.webp 480w, ${root}assets/people/${d.photo}-900.webp 900w" sizes="${sizes}" alt="${esc(d[lang][0])}" width="480" height="600" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${d.mono[lang]}</span>`;
+  const person = d => {
+    const s = specialties.find(q => q.who.includes(d.reg)), tag = s ? 'a' : 'div';
+    return `<li><${tag}${s ? ` href="${to('specialists')}#${s.id}"` : ''}><span class="face">${face(d, '(max-width:700px) 46vw, (max-width:1400px) 23vw, 330px')}</span><b>${d[lang][0]}</b><span>${s ? `${t.mds}, ` : ''}${esc(d[lang][1])}</span>${d.reg ? `<small>${t.reg} ${d.reg}</small>` : ''}</${tag}></li>`;
+  };
   const scene = (view, alt) => `<div class="scene"><img class="flatpic" src="${root}assets/3d/${view}.webp" alt="" loading="lazy" width="2400" height="1350"><canvas id="chair" data-view="${view}" role="img" aria-label="${esc(alt)}"></canvas></div>`;
   const light = h => h.replace(/<br>/g, ' ').split(' ').map(w => `<span>${w}</span>`).join(' ');
   const who = s => s.who.length ? s.who.map(n => byReg(n)[lang][0]).join(', ') : t.anyDoc;
@@ -47,8 +52,8 @@ const page = (lang, key) => {
 
 <section class="band over" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary>${esc(s[lang][2])}</summary><div class="ans">${photo(imageFor[s.id], '', 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><p class="who">${esc(who(s))}</p>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
 
-<section class="band blue" id="doctors"><div class="wrap"><h2>${x.docH}</h2><div class="board"><div class="chief"><h3>${t.chief}</h3><p class="big">${chief[lang][0]}</p><p>${chief[lang][1]}<br>${esc(chief[lang][2])}</p><p class="reg">${t.reg} ${chief.reg}</p></div>
-<div><h3>${t.cons}</h3><ul>${consultants.map(d => { const s = specialties.find(q => q.who.includes(d.reg)); return `<li><a href="${to('specialists')}#${s.id}"><b>${d[lang][0]} <i>${t.mds}</i></b><span>${esc(d[lang][1])}${d[lang][2] ? `<em>${d[lang][2]}</em>` : ''}</span><small>${t.reg} ${d.reg}</small></a></li>`; }).join('')}</ul><p class="note">${t.docNote}</p></div></div></div></section>
+<section class="team" id="doctors"><div class="lead"><img src="${root}assets/people/chief-s.webp" srcset="${root}assets/people/chief-s.webp 780w, ${root}assets/people/chief.webp 1300w" sizes="(max-width:700px) 92vw, 52vw" alt="${chief[lang][0]}" width="1300" height="1500" loading="lazy" decoding="async"><div><h2>${x.docH}</h2><p class="big">${chief[lang][0]}</p><p class="post">${t.chief}</p><p>${chief[lang][1]}<br>${esc(chief[lang][2])}</p><p class="reg">${t.reg} ${chief.reg}</p></div></div>
+<div class="wrap"><div class="visiting"><h3>${t.cons}</h3><p>${t.docNote}</p></div><ul class="wall">${[...consultants].sort((p, q) => !p.photo - !q.photo).map(person).join('')}${allied.map(person).join('')}</ul></div></section>
 
 <section class="band nine"><div class="wrap"><h2>${x.nineH.join('<br>')}</h2><a class="btn solid" href="${to('specialists')}">${x.nineA}</a></div><ul class="strip" tabindex="0" aria-label="${esc(x.sH1)}">${specialties.map(s => `<li><a href="${to('specialists')}#${s.id}">${photo(branchImage[s.id], '', 900, 1200, '(max-width:900px) 70vw, 24vw')}<b>${esc(s[lang].plain)}</b><span>${esc(s[lang].official)}</span></a></li>`).join('')}</ul></section>
 ${booking}${contact}`,
@@ -59,7 +64,7 @@ ${booking}${contact}`,
     specialists: () => `<section class="hero tray">${scene('tools', x.alt.tray)}<div class="wrap copy"><h1>${x.sH1}</h1><p>${x.sLead}</p></div></section>
 <nav class="index" aria-label="${esc(x.sH1)}"><ol>${specialties.map(s => `<li><a href="#${s.id}">${esc(s[lang].plain)}<small>${esc(s[lang].official)}</small></a></li>`).join('')}</ol></nav>
 <div class="roles">${specialties.map(s => { const d = s[lang]; return `<section class="role r-${s.id}" id="${s.id}"><div class="shot">${photo(branchImage[s.id], '', 1100, 1400, '(max-width:900px) 100vw, 50vw')}</div><div class="info"><p class="off">${esc(d.official)}</p><h2>${esc(d.plain)}</h2><h3>${x.does}</h3><ul>${d.duties.map(q => `<li>${esc(q)}</li>`).join('')}</ul><h3>${s.who.length ? x.whenL : x.whenAlt}</h3><p>${esc(d.when)}</p>
-<div class="at${s.who.length ? '' : ' no'}">${s.who.length ? `<p><span>${x.here}</span><b>${s.who.map(n => byReg(n)[lang][0]).join('<br>')}</b></p>${bookA(needFor[s.id], 'btn solid', x.bookW)}` : `<p><span>${x.nothere}</span></p>`}</div></div></section>`; }).join('')}</div>
+<div class="at${s.who.length ? '' : ' no'}">${s.who.length ? `<div><span>${x.here}</span>${s.who.map(n => { const d = byReg(n); return `<p class="who2"><span class="face">${face(d.reg === chief.reg ? { ...d, photo: 'rakesh' } : d, '92px')}</span><b>${d[lang][0]}</b></p>`; }).join('')}</div>${bookA(needFor[s.id], 'btn solid', x.bookW)}` : `<p><span>${x.nothere}</span></p>`}</div></div></section>`; }).join('')}</div>
 <section class="band blue"><div class="wrap"><h2>${x.pathH}</h2><ol class="path">${x.path.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="src">${x.src} <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2242888&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">${x.srcA}</a></p></div></section>`,
 
     visit: () => `<section class="hero seat">${scene('seat', x.alt.seat)}<div class="wrap copy"><h1>${x.vH1}</h1><p>${x.vLead}</p><div class="cta">${bookA()}${callA}</div></div><p class="status wrap"><b id="status" hidden></b></p></section>${contact}${booking}`,

@@ -8,15 +8,19 @@ export const clinic = {
 };
 export const chief = { en: ['Dr. Rakesh V.K.P.', 'BDS, MDS', 'Oral Medicine & Radiology'], ml: ['ഡോ. രാകേഷ് വി.കെ.പി.', 'ബി.ഡി.എസ്, എം.ഡി.എസ്', 'ഓറൽ മെഡിസിൻ & റേഡിയോളജി'], reg: 8344 };
 export const consultants = [
-  { reg: 11773, en: ['Dr. Jithin P.M.', 'Pedodontist', "Children’s teeth"], ml: ['ഡോ. ജിതിൻ പി.എം.', 'കുട്ടികളുടെ സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 15754, en: ['Dr. Kavya Maheeshan', 'Endodontist', 'Root canals'], ml: ['ഡോ. കാവ്യാ മഹീശൻ', 'റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 11237, en: ['Dr. Shabeer Ali K.P.', 'Periodontist', 'Gums'], ml: ['ഡോ. ഷബീർ അലി കെ.പി.', 'മോണരോഗ സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 10008, en: ['Dr. Nadeem Abdul Rahman', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നദീം അബ്ദുൾ റഹ്‌മാൻ', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 19025, en: ['Dr. Neethu N.P.', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നീതു എൻ.പി.', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 15755, en: ['Dr. Jyothish K.', 'Oral & Maxillofacial Surgeon', 'Mouth and jaw surgery'], ml: ['ഡോ. ജ്യോതിഷ് കെ.', 'ഓറൽ സർജൻ', ''] },
-  { reg: 16113, en: ['Dr. Arun P.', 'Orthodontist', 'Braces'], ml: ['ഡോ. അരുൺ പി.', 'ദന്തക്രമീകരണ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 11773, mono: { en: 'JP', ml: 'ജി' }, en: ['Dr. Jithin P.M.', 'Pedodontist', "Children’s teeth"], ml: ['ഡോ. ജിതിൻ പി.എം.', 'കുട്ടികളുടെ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 15754, photo: 'kavya', en: ['Dr. Kavya Maheeshan', 'Endodontist', 'Root canals'], ml: ['ഡോ. കാവ്യാ മഹീശൻ', 'റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 11237, photo: 'shabeer', en: ['Dr. Shabeer Ali K.P.', 'Periodontist', 'Gums'], ml: ['ഡോ. ഷബീർ അലി കെ.പി.', 'മോണരോഗ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 10008, photo: 'nadeem', en: ['Dr. Nadeem Abdul Rahman', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നദീം അബ്ദുൾ റഹ്‌മാൻ', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 19025, mono: { en: 'NN', ml: 'നീ' }, en: ['Dr. Neethu N.P.', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നീതു എൻ.പി.', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 15755, photo: 'jyothish', en: ['Dr. Jyothish K.', 'Oral & Maxillofacial Surgeon', 'Mouth and jaw surgery'], ml: ['ഡോ. ജ്യോതിഷ് കെ.', 'ഓറൽ സർജൻ', ''] },
+  { reg: 16113, photo: 'arun', en: ['Dr. Arun P.', 'Orthodontist', 'Braces'], ml: ['ഡോ. അരുൺ പി.', 'ദന്തക്രമീകരണ സ്പെഷ്യലിസ്റ്റ്', ''] },
 ];
 // who = registration numbers of the matching specialists
+// Not a dentist: no registration number, no MDS and no link to a dental branch.
+export const allied = [
+  { photo: 'sumayya', en: ['Sumayya C.P.', 'Consultant Psychologist'], ml: ['സുമയ്യ സി.പി.', 'കൺസൾട്ടന്റ് സൈക്കോളജിസ്റ്റ്'] },
+];
 export const services = [
   { id: 'medicine', who: [8344], en: ['Oral medicine & radiology', 'Tests and treatment for mouth cancer risk and other soft tissue conditions of the mouth, with the X-rays they need.', 'A sore or patch in the mouth'], ml: ['ഓറൽ മെഡിസിൻ & റേഡിയോളജി', 'വായിൽ വരുന്ന അർബുദരോഗ സാധ്യതയും, വായിൽ മറ്റ് മൃദുകോശ രോഗങ്ങൾക്കുള്ള ടെസ്റ്റുകളും, ചികിത്സകളും അതുമായി ബന്ധപ്പെട്ട എക്സറേ പരിശോധനയും.', 'വായിലെ പുണ്ണ് / പാട്'] },
   { id: 'rootcanal', who: [15754], en: ['Root canal treatment', 'Clears the infection from a painful tooth so it can stay in place instead of being pulled out.', 'Toothache'], ml: ['റൂട്ട് കനാൽ ചികിത്സ', 'വേദനയുള്ള പല്ലുകൾ പറിച്ച് മാറ്റാതെ പഴുപ്പ് നീക്കം ചെയ്ത് നിലനിർത്തുന്ന ചികിത്സ.', 'പല്ലുവേദന'] },
