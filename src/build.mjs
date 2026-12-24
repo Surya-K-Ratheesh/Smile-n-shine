@@ -16,7 +16,7 @@ const page = (lang, key) => {
   const face = (d, sizes, named) => d.photo ? `<img src="${root}assets/people/${d.photo}-480.webp" srcset="${root}assets/people/${d.photo}-480.webp 480w, ${root}assets/people/${d.photo}-900.webp 900w" sizes="${sizes}" alt="${named ? '' : esc(d[lang][0])}" width="480" height="600" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${d.mono[lang]}</span>`;
   const person = d => {
     const s = specialties.find(q => q.who.includes(d.reg)), tag = s ? 'a' : 'div';
-    return `<li><${tag}${s ? ` href="${to('specialists')}#${s.id}"` : ''}><span class="face">${face(d, '(max-width:700px) 46vw, (max-width:1199px) 31vw, 270px')}</span><b>${d[lang][0]}</b><span>${s && !d.post ? `${t.mds}, ` : ''}${esc(d[lang][1])}</span>${d.reg ? `<small>${t.reg} ${d.reg}</small>` : ''}</${tag}></li>`;
+    return `<li><${tag}${s ? ` href="${to('specialists')}#${s.id}"` : ''}><span class="face">${face(d, '(max-width:700px) 46vw, (max-width:999px) 31vw, 270px')}</span><b>${d[lang][0]}</b><span>${s && !d.post ? `${t.mds}, ` : ''}${esc(d[lang][1])}</span>${d.reg ? `<small>${t.reg} ${d.reg}</small>` : ''}</${tag}></li>`;
   };
   const scene = (view, alt) => `<div class="scene"><img class="flatpic" src="${root}assets/3d/${view}.webp" alt="" loading="lazy" width="2400" height="1350"><canvas id="chair" data-view="${view}" role="img" aria-label="${esc(alt)}"></canvas></div>`;
   const light = h => h.replace(/<br>/g, ' ').split(' ').map(w => `<span>${w}</span>`).join(' ');

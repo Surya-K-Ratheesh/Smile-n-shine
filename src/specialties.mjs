@@ -7,7 +7,7 @@ export const specialties = [
   { id: 'endo', who: [15754, 14644],
     en: { official: 'Conservative Dentistry and Endodontics', plain: 'The one who saves the tooth you have', duties: ['Removes decay and fills the tooth', 'Does root canal treatment, and redoes ones that failed', 'Rebuilds broken and worn teeth', 'Treats teeth hurt in a fall or accident'], when: 'A tooth aches, reacts to hot or cold, or has broken.' },
     ml: { official: 'കൺസർവേറ്റീവ് ഡെന്റിസ്ട്രി & എൻഡോഡോണ്ടിക്സ്', plain: 'സ്വന്തം പല്ല് നിലനിർത്തിത്തരുന്ന ഡോക്ടർ', duties: ['പല്ലിലെ കേട് നീക്കി അടയ്ക്കുന്നു', 'റൂട്ട് കനാൽ ചികിത്സ ചെയ്യുന്നു, പരാജയപ്പെട്ടവ വീണ്ടും ചെയ്യുന്നു', 'പൊട്ടിയതും തേഞ്ഞതുമായ പല്ലുകൾ പുനർനിർമ്മിക്കുന്നു', 'വീഴ്ചയിലോ അപകടത്തിലോ പരിക്കേറ്റ പല്ലുകൾ ചികിത്സിക്കുന്നു'], when: 'പല്ലുവേദനയോ, ചൂടും തണുപ്പും തട്ടുമ്പോൾ പുളിപ്പോ ഉള്ളപ്പോൾ, അല്ലെങ്കിൽ പല്ല് പൊട്ടിയപ്പോൾ.' } },
-  { id: 'perio', who: [11237],
+  { id: 'perio', who: [11237, 19050],
     en: { official: 'Periodontology', plain: 'The one who looks after what holds your teeth', duties: ['Treats gum disease and the bone loss it causes', 'Cleans deep below the gum line', 'Does gum surgery, including flap surgery and grafts', 'Prepares gum and bone for implants, and places them'], when: 'Your gums bleed, swell or shrink back, or a tooth feels loose.' },
     ml: { official: 'പെരിയോഡോണ്ടോളജി', plain: 'പല്ലിനെ താങ്ങിനിർത്തുന്ന മോണയുടെ ഡോക്ടർ', duties: ['മോണരോഗവും അതുമൂലമുള്ള എല്ല് തേയ്മാനവും ചികിത്സിക്കുന്നു', 'മോണയ്ക്കടിയിൽ ആഴത്തിൽ ക്ലീൻ ചെയ്യുന്നു', 'ഫ്ളാപ്പ് സർജറി, ഗ്രാഫ്റ്റ് തുടങ്ങിയ മോണ ശസ്ത്രക്രിയകൾ ചെയ്യുന്നു', 'ഇംപ്ലാന്റിനായി മോണയും എല്ലും ഒരുക്കുകയും ഇംപ്ലാന്റ് വയ്ക്കുകയും ചെയ്യുന്നു'], when: 'മോണയിൽ നിന്ന് രക്തം വരുമ്പോൾ, മോണ വീങ്ങുകയോ താഴുകയോ ചെയ്യുമ്പോൾ, പല്ലിന് ഇളക്കം തോന്നുമ്പോൾ.' } },
   { id: 'pros', who: [10008, 19025],
@@ -32,7 +32,7 @@ export const specialties = [
 export const x = {
   en: {
     nav: ['Treatments', 'Specialists', 'Contact Us'], menu: 'Main', home: 'Home', short: {},
-    h1: 'Nine dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
+    h1: 'Ten dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
       ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
       ['The right specialist looks at it', 'India trains nine kinds of dental specialist. Seven of them see patients here.', 'See what each one does']],
     stock: 'The portraits are our own team, with a matching background. All other photos are stock images, and the people in them are not our doctors or patients.',
@@ -47,7 +47,7 @@ export const x = {
   },
   ml: {
     nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'ബന്ധപ്പെടുക'], menu: 'പ്രധാന മെനു', home: 'ഹോം', short: { treatments: 'ചികിത്സ', specialists: 'ഡോക്ടർമാർ' }, // shorter menu words for phones
-    h1: 'ഒമ്പത് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
+    h1: 'പത്ത് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
       ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],
       ['ശരിയായ സ്പെഷ്യലിസ്റ്റ് പരിശോധിക്കും', 'ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്. അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.', 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം']],
     stock: 'ഡോക്ടർമാരുടെ വിഭാഗത്തിലുള്ളത് ഞങ്ങളുടെ ടീമിന്റെ ചിത്രങ്ങളാണ്; പശ്ചാത്തലം ഒരുപോലെയാക്കിയിട്ടുണ്ട്. മറ്റു ചിത്രങ്ങൾ മാതൃകയ്ക്ക് മാത്രമാണ്, അവയിലുള്ളവർ ഞങ്ങളുടെ ഡോക്ടർമാരോ രോഗികളോ അല്ല.',
