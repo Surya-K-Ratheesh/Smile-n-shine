@@ -90,6 +90,10 @@ const TALL = [
   ['curl', [0, .232, .515, .25, .5, .5, 0, .515], .44, .46, 1.05], ['room', [.515, .25, 1, .225, 1, .49, .5, .5], .6, .4, 1.25],
   ['aligner', [0, .515, .5, .5, .488, .755, 0, .735], .38, .32, 1.1], ['laugh', [.5, .5, 1, .49, 1, .765, .488, .755], .6, .34, 1.05],
   ['braces', [0, .735, .488, .755, .5, 1, 0, 1], .5, .48, 1], ['grin', [.488, .755, 1, .765, 1, 1, .5, 1], .5, .36, 1.05]];
+// phones: upright photos on a 3 by 3 grid with slightly slanted lines, and the middle left free for the tooth
+const GX = [[0, .34, .67, 1], [0, .325, .68, 1], [0, .34, .665, 1], [0, .325, .675, 1]], GY = [[0, 0, 0, 0], [.325, .336, .322, .335], [.665, .656, .67, .66], [1, 1, 1, 1]];
+const PHONE = [['scarf', 0, 0, .46, .4, 1.25], ['crown', 0, 1, .56, .5, 1.05], ['curl', 0, 2, .5, .47, 1.3], ['aligner', 1, 0, .5, .38, 1.12], ['room', 1, 2, .68, .5, 1.12], ['laugh', 2, 0, .54, .36, 1.75], ['braces', 2, 1, .56, .5, 1.1], ['grin', 2, 2, .47, .42, 1.75]]
+  .map(([n, a, b, ...f]) => [n, [GX[a][b], GY[a][b], GX[a][b + 1], GY[a][b + 1], GX[a + 1][b + 1], GY[a + 1][b + 1], GX[a + 1][b], GY[a + 1][b]], ...f]);
 const order = ['laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin', 'room'];
 
 let L = {}, type = [];
@@ -100,12 +104,13 @@ function layout() {
   if (tall) { const s = Math.min((H - foot - top) * .73 / 3850, W * 1.02 / 2100); L.s0 = s; L.mx = 0; L.my = Math.max(floor(s), H / 2 - foot - 2015 * s + 14); }
   else { const s = Math.min(H * .84, W * .56) / (4000 - HEADTOP); L.s0 = s; L.mx = 0; L.my = H / 2 - 2015 * s + 14; }
   stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = L.my - (MOUTH[1] - HEADTOP) * L.s0;
-  caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0;
-  if (tall) { fw = phone ? Math.min(W - 40, 640) : W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); if (!phone) fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .74, fh * .56); caps[1].style.top = y0 + fh + 20 + 'px'; }
+  caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0; const grid = tall && phone; const small = phone || short; L.edge = small ? 1.5 : 5; L.gap = small ? 1.5 : tall ? 2.5 : 4; L.ring = small ? 2.5 : 5; L.shade = small ? [12, .2] : [24, .34];
+  if (grid) { const room = H - (foot - 64) - top - cap - 46; fw = Math.min(W - 20, 640); fh = Math.min(fw * 1.26, room); const y0 = top + 12 + Math.max(0, (room - fh) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .45, fh * .4); caps[1].style.top = y0 + fh + 16 + 'px'; }
+  else if (tall) { fw = W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .74, fh * .56); caps[1].style.top = y0 + fh + 20 + 'px'; }
   else if (short) { fh = H - foot - top - 26; fw = fh * 1.8; cy = top + 12 + fh / 2 - H / 2; ox = W / 2 - W * .05 - fw / 2; L.tile = fh * .74; caps[1].style.top = top + 30 + 'px'; }
   else { fh = Math.min(H - top - cap - 74, W * .84 / 1.66); fw = fh * 1.66; cy = top + 8 + fh / 2 - H / 2; L.tile = fh * .7; caps[1].style.top = top + 8 + fh + 26 + 'px'; }
-  if (!short) caps[1].style.setProperty('--w', fw + 'px'); L.ox = ox;
-  Object.assign(L, { fw, fh, cy, panels: (tall ? TALL : WIDE).map(([n, c, fx, fy, z]) => {
+  if (!short) caps[1].style.setProperty('--w', (grid ? Math.min(W - 40, fw) : fw) + 'px'); L.ox = ox;
+  Object.assign(L, { fw, fh, cy, panels: (grid ? PHONE : tall ? TALL : WIDE).map(([n, c, fx, fy, z]) => {
     const xs = [c[0], c[2], c[4], c[6]].map(v => (v - .5) * fw + ox), ys = [c[1], c[3], c[5], c[7]].map(v => (v - .5) * fh + cy), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     return { n, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, c: xs.flatMap((v, i) => [v - (x0 + x1) / 2, ys[i] - (y0 + y1) / 2]), fx, fy, z, i: order.indexOf(n) };
   }) });
@@ -143,18 +148,18 @@ function draw() {
       const main = q.n === 'room'; if (dive >= 1 && !main) continue;
       const t = calm ? 1 : span(p, .335 + q.i * .015, .515 + q.i * .012); if (t <= 0) continue; const k = 1 - out(t), a = clamp(t * 5);
       const dx = q.x - L.ox || 1, dy = q.y - L.cy, far = 1 + 1.7 * k, tilt = 1 - dive;
-      let m, c = q.c, bx = q.w / 2 + 40, by = q.h / 2 + 40, edge = 5, gap = tall ? 2.5 : 4, uvw = q.w, uvh = q.h, foc = [q.fx, q.fy], zoom = q.z * (1 + .25 * k);
+      let m, c = q.c, bx = q.w / 2 + 40, by = q.h / 2 + 40, edge = L.edge, gap = L.gap, uvw = q.w, uvh = q.h, foc = [q.fx, q.fy], zoom = q.z * (1 + .25 * k);
       const X = gx(q.x + dx * (far - 1)) + px * (6 + q.i * 1.5) * tilt, Y = gy(q.y + dy * (far - 1)) + py * (4 + q.i) * tilt;
       m = place(X, Y, k * D * .62, (dy / L.fh) * k * 2.2 - py * .05 * tilt, -(dx / L.fw) * k * 2.6 + px * .07 * tilt, (q.i % 2 ? 1 : -1) * k * .5, Z);
-      if (main && dive) { const w = W / 2 / Z + 2, h = H / 2 / Z + 2, r = [-w, -h, w, -h, w, h, -w, h]; c = c.map((v, i) => mix(v, r[i], dive)); bx = w + 40; by = h + 40; edge = mix(5, 0, dive) / Z; gap = mix(gap, -4, dive) / Z; uvw = mix(q.w, 2 * w, dive); uvh = mix(q.h, 2 * h, dive); foc = [mix(q.fx, tall ? .62 : .5, dive), mix(q.fy, .42, dive)]; zoom = mix(q.z, 1.1 - .08 * span(p, .8, 1), dive); }
+      if (main && dive) { const w = W / 2 / Z + 2, h = H / 2 / Z + 2, r = [-w, -h, w, -h, w, h, -w, h]; c = c.map((v, i) => mix(v, r[i], dive)); bx = w + 40; by = h + 40; edge = mix(L.edge, 0, dive) / Z; gap = mix(gap, -4, dive) / Z; uvw = mix(q.w, 2 * w, dive); uvh = mix(q.h, 2 * h, dive); foc = [mix(q.fx, tall ? .62 : .5, dive), mix(q.fy, .42, dive)]; zoom = mix(q.z, 1.1 - .08 * span(p, .8, 1), dive); }
       const tex = T[q.n], box = [-bx, -by, bx, by]; let u;
-      if (dive < .9) { m[13] += 10; u = use('panel', m, box, tex?.t); g.uniform2fv(u.c, c); g.uniform4f(u.uv, 0, 0, 0, 0); g.uniform4f(u.k, gap, 24, -.34 * a * (1 - dive), 0); go(); m[13] -= 10; }
+      if (dive < .9) { m[13] += 10; u = use('panel', m, box, tex?.t); g.uniform2fv(u.c, c); g.uniform4f(u.uv, 0, 0, 0, 0); g.uniform4f(u.k, gap, L.shade[0], -L.shade[1] * a * (1 - dive), 0); go(); m[13] -= 10; }
       u = use('panel', m, box, tex?.t); g.uniform2fv(u.c, c); g.uniform1f(u.ready, tex ? 1 : 0);
       if (tex) { const s = Math.max(uvw / tex.w, uvh / tex.h) * zoom, iw = tex.w * s, ih = tex.h * s, ox = clamp((.5 - foc[0]) * iw, -(iw - uvw) / 2, (iw - uvw) / 2) - px * 5 * tilt, oy = clamp((.5 - foc[1]) * ih, -(ih - uvh) / 2, (ih - uvh) / 2); g.uniform4f(u.uv, ox, oy, 1 / iw, 1 / ih); }
       g.uniform4f(u.k, gap, edge, a, main ? dim * .93 : 0); go();
     }
   }
-  if (open && dive < 1) { const u = use('ring', I, full(), null, true); g.uniform3f(u.k, Math.max(5, tile * .018) * Z, Math.max(1.5, tile * .005) * Z, tile * .09 * Z); go(); }
+  if (open && dive < 1) { const u = use('ring', I, full(), null, true); g.uniform3f(u.k, Math.max(L.ring, tile * .018) * Z, Math.max(L.ring * .3, tile * .005) * Z, tile * .09 * Z); go(); }
   // the lead photo against the morning sky, later seen through the tooth
   if (dive < 1) {
     const z = inout(dolly), face = Math.max(W / 2300, H / 2150), inTooth = tile * .69 / 1980, S = open ? glide(glide(L.s0, face, z), inTooth, soft(close)) * Z : glide(L.s0, face, z);
