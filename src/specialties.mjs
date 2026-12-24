@@ -31,7 +31,7 @@ export const specialties = [
 ];
 export const x = {
   en: {
-    nav: ['Treatments', 'Specialists', 'Visit'], menu: 'Main', home: 'Home',
+    nav: ['Treatments', 'Specialists', 'Visit'], menu: 'Main', home: 'Home', short: {},
     h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll to sit back', film: [
       ['Take your seat', 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.'],
       ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
@@ -47,7 +47,7 @@ export const x = {
     alt: { home: 'A navy and white dental chair with its lamp and instruments in a bright room', tray: 'Dental handpieces standing in their tray', smile: 'A close view of a smile', seat: 'A navy and white dental chair seen from behind the shoulder' },
   },
   ml: {
-    nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'സന്ദർശനം'], menu: 'പ്രധാന മെനു', home: 'ഹോം',
+    nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'സന്ദർശനം'], menu: 'പ്രധാന മെനു', home: 'ഹോം', short: { treatments: 'ചികിത്സ', specialists: 'ഡോക്ടർമാർ', visit: 'സമയം' }, // shorter menu words for phones
     h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കിയാൽ കസേര ചായും', film: [
       ['ഇവിടെ ഇരിക്കാം', 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.'],
       ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],

@@ -122,7 +122,8 @@ function pose(p) {
   const on = key(p, [[0, 0], [.62, 0], [.8, 1], [1, 1]]); M.led.color.setScalar(.62 + .9 * on); lampGlow.intensity = 9 * on; lampGlow.position.copy(G.hd.position); lampGlow.target.position.copy(tgt);
   const tall = W / H < .9, R = tall ? TALL : WIDE, S = STILL && STILL[tall ? 'tall' : 'wide'], a = S ? S.pos : key(p, R.pos), o = S ? S.off : key(p, R.off), fit = !tall ? Math.max(1, 1.62 / (W / H)) : Math.max(1, .5 / (W / H));
   cam.position.copy(B(...a)); tgt.copy(B(...(S ? S.at : key(p, R.at)))); v.copy(cam.position).sub(tgt).multiplyScalar(fit).applyAxisAngle(UP, -sx * .09 - intro * .5).multiplyScalar(1 + intro * .16); v.y += sy * .12 + intro * .35; cam.position.copy(tgt).add(v); cam.lookAt(tgt);
-  cam.fov = S ? S.fov : key(p, R.fov); cam.aspect = W / H; cam.setViewOffset(W, H, -o[0] * W * Math.min(1, 1.78 * H / W), -o[1] * H, W, H);
+  const f = S ? S.fov : key(p, R.fov), z = room ? key(p, room) : 1, oy = z < 1 ? foot - .5 - z * (foot - .5 - o[1]) : o[1];
+  cam.fov = 2 * Math.atan(Math.tan(rad(f) / 2) / z) / rad(1); cam.aspect = W / H; cam.setViewOffset(W, H, -o[0] * W * Math.min(1, 1.78 * H / W), -oy * H, W, H);
 }
 let now = 0, want = 0, busy = false;
 const when = [[-1, -1, .1, .2], [.26, .33, .42, .5], [.58, .65, .74, .82], [.88, .96, 2, 3]];
@@ -144,7 +145,16 @@ function step(t) {
 }
 const wake = () => { if (!busy && ready) { busy = true; frames = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } };
 const read = () => { const w = STILL ? STILL.p : calm ? 0 : clamp(-film.getBoundingClientRect().top / (film.offsetHeight - stage.offsetHeight)); if (w === want && w === now && !intro) return; want = w; wake(); };
-function size() { W = stage.clientWidth; H = stage.clientHeight; posed = -1; full = ratio = Math.min(Math.max(devicePixelRatio, 2), 2.5); gl.setPixelRatio(full); gl.setSize(W, H, false); read(); draw(); }
+// on phones the chair shrinks just enough to stand clear of the words above it
+let room = null, foot = 1;
+function measure() {
+  room = null; if (W / H >= .9 || innerWidth > 900) return;
+  const base = Math.min(H, innerHeight) - 64, z = (text, top) => Math.min(1, Math.max(.5, (base - text - 16) / (base - top * H))); foot = base / H;
+  if (STILL) { const y = stage.getBoundingClientRect().top, els = [...stage.closest('section').querySelectorAll('.copy > *, .status')].filter(e => e.offsetHeight); room = [[0, z(Math.max(...els.map(e => e.getBoundingClientRect().bottom - y)), view === 'tools' ? .5 : .41)], [1, 1]]; if (view === 'tools') room[1][1] = room[0][1]; }
+  else { const end = i => caps[i].offsetTop + caps[i].offsetHeight; room = [[0, z(end(0), .42)], [.33, z(end(1), .36)], [.66, 1], [1, z(end(3), .42)]]; }
+}
+document.fonts?.ready.then(() => ready && size());
+function size() { W = stage.clientWidth; H = stage.clientHeight; posed = -1; full = ratio = Math.min(Math.max(devicePixelRatio, 2), 2.5); gl.setPixelRatio(full); gl.setSize(W, H, false); measure(); read(); draw(); }
 addEventListener('scroll', read, { passive: true }); new ResizeObserver(size).observe(stage);
 if (!calm && matchMedia('(pointer:fine)').matches) stage.addEventListener('pointermove', e => { mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; wake(); });
 

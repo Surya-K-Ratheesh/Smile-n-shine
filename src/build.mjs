@@ -63,7 +63,8 @@ ${booking}${contact}`,
     visit: () => `<section class="hero seat">${scene('seat', x.alt.seat)}<div class="wrap copy"><h1>${x.vH1}</h1><p>${x.vLead}</p><div class="cta">${bookA()}${callA}</div></div><p class="status wrap"><b id="status" hidden></b></p></section>${contact}${booking}`,
   }[key]();
 
-  const nav = [['treatments', x.nav[0]], ['specialists', x.nav[1]], ['visit', x.nav[2]]];
+  const nav = [['home', x.home], ['treatments', x.nav[0]], ['specialists', x.nav[1]], ['visit', x.nav[2]]];
+  const label = (k, l) => x.short[k] ? `<span class="long">${l}</span><span class="short">${x.short[k]}</span>` : l;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#dde2e7">
@@ -72,11 +73,12 @@ ${booking}${contact}`,
  ${key === 'treatments' ? '' : `<link rel="preload" href="${root}assets/3d/chair.glb" as="fetch" crossorigin>`}<link rel="stylesheet" href="${root}assets/style.css"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body class="p-${key}"><a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="brand" href="${to('home')}" aria-label="${esc(t.name)}, ${x.home}">${emblem(t, 'h')}<b>${t.name}</b></a>
-<nav aria-label="${x.menu}">${nav.map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-<a class="lang" id="lang" href="${to(key, other)}" lang="${other}" aria-label="${t.otherLabel}">${t.other}</a></header>
+<nav aria-label="${x.menu}">${nav.map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}</nav>
+<a class="lang" id="lang" href="${to(key, other)}" lang="${other}" aria-label="${t.otherLabel}">${icon.globe}${t.other}</a>
+<a class="ring" href="tel:+91${c.phone}" aria-label="${t.call}">${icon.tel}<span>${t.call}</span></a></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}</p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav>${key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
-<div class="dock"><a href="tel:+91${c.phone}">${icon.tel}${t.call}</a>${bookA('', 'gold', t.book)}</div>
+<div class="dock">${bookA('', 'gold', t.bookWa)}</div>
 <script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${key === 'treatments' ? '' : `<script type="module" src="${root}assets/hero.js"></script>`}</body></html>`;
 };
 for (const lang of ['en', 'ml']) for (const k in PAGES) {
