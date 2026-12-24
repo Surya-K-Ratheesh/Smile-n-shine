@@ -22,8 +22,43 @@
   const top = $('.top'), reel = $('#film'), solid = () => top.classList.toggle('on', reel ? reel.getBoundingClientRect().bottom < 90 : scrollY > 24);
   solid(); addEventListener('scroll', solid, { passive: true });
 
-  // Home: on wide screens one answer always stays open.
-  document.querySelectorAll('.finder summary').forEach(s => s.addEventListener('click', e => { if (s.parentElement.open && innerWidth > 900) e.preventDefault(); }));
+  // "What is bothering you?" On wide screens one answer always stays open beside the list.
+  // On phones the answer opens under the row that was tapped. The row holds its place while the
+  // previous answer closes, and glides up only as far as needed to fit the whole answer on screen.
+  const rows = [...document.querySelectorAll('.finder details')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let settle = null;
+  rows.forEach(d => { d.removeAttribute('name'); d.classList.toggle('on', d.open); });
+  const pick = d => {
+    if (settle) settle();
+    const wide = innerWidth > 900, was = rows.find(r => r.open && r !== d), opening = !d.open;
+    if (wide) { if (opening) { d.open = true; d.classList.add('on'); if (was) { was.open = false; was.classList.remove('on'); } } return; }
+    const row = d.firstElementChild, box = r => r.lastElementChild, from = row.getBoundingClientRect().top;
+    const shut = opening ? was : d, h0 = shut ? box(shut).offsetHeight : 0;
+    if (opening) d.open = true;
+    const h1 = opening ? box(d).offsetHeight : 0, head = top.offsetHeight + 10;
+    const to = opening ? Math.max(head, Math.min(from, innerHeight - 20 - row.offsetHeight - h1)) : from;
+    if (opening) { box(d).style.height = 0; void d.offsetWidth; d.classList.add('on'); }
+    if (shut) shut.classList.remove('on');
+    let hold = true, frame, t0;
+    const free = () => { hold = false; };
+    const at = e => {
+      if (opening) box(d).style.height = h1 * e + 'px';
+      if (shut) box(shut).style.height = h0 * (1 - e) + 'px';
+      if (hold) scrollBy({ top: row.getBoundingClientRect().top - (from + (to - from) * e), behavior: 'instant' });
+    };
+    settle = () => {
+      cancelAnimationFrame(frame); settle = null; at(1);
+      if (opening) box(d).style.height = '';
+      if (shut) { shut.open = false; box(shut).style.height = ''; }
+      ['touchmove', 'wheel'].forEach(k => removeEventListener(k, free));
+    };
+    if (calm.matches) return settle();
+    ['touchmove', 'wheel'].forEach(k => addEventListener(k, free, { passive: true }));
+    at(0);
+    const step = t => { t0 ??= t; const p = Math.min((t - t0) / 460, 1); if (p === 1) settle(); else { at(1 - (1 - p) ** 4); frame = requestAnimationFrame(step); } };
+    frame = requestAnimationFrame(step);
+  };
+  rows.forEach(d => d.firstElementChild.addEventListener('click', e => { e.preventDefault(); pick(d); }));
 
   const NEED = 'sns-need', KEY = 'sns-form', f = $('#form');
   const keep = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} };

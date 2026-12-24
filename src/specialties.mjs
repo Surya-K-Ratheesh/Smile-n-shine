@@ -31,7 +31,7 @@ export const specialties = [
 ];
 export const x = {
   en: {
-    nav: ['Treatments', 'Specialists', 'Visit'], menu: 'Main', home: 'Home', short: {},
+    nav: ['Treatments', 'Specialists', 'Contact Us'], menu: 'Main', home: 'Home', short: {},
     h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
       ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
       ['The right specialist looks at it', 'India trains nine kinds of dental specialist. Seven of them see patients here.', 'See what each one does']],
@@ -42,11 +42,11 @@ export const x = {
     sH1: 'Nine kinds of dental specialist', sLead: 'Every one is a dentist who trained for three more years. Here is who does what.', sTitle: 'Dental specialists and what they do', here: 'At this clinic', nothere: 'Not at this clinic', does: 'What they do', whenL: 'See one when', whenAlt: 'When you would meet one', bookW: 'Book a visit',
     pathH: 'How a dentist becomes a specialist', path: [['BDS', 'Bachelor of Dental Surgery. The basic degree for dentists in India.'], ['NEET MDS', 'The national entrance exam for postgraduate dental seats.'], ['MDS', 'Master of Dental Surgery. Three years of full-time training in one of the nine branches.'], ['Registration', 'Every dentist must be registered to practise. Our doctors’ registration numbers are on this site.']],
     src: 'This page is general information. The nine branches and the three-year course come from the MDS course regulations of the Dental Council of India. The National Dental Commission took over the council’s role in March 2026.', srcA: 'Read the government notice',
-    vH1: 'Open six days a week', vLead: 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.', vTitle: 'Visit and book', callUs: 'Call',
+    vH1: 'Open six days a week', vLead: 'Monday to Saturday, 10 am to 1 pm and 2 pm to 6 pm.', vTitle: 'Contact us',
     alt: { home: 'A laughing man in a navy jumper against a morning sky, then a mosaic of smiling patients and dental work', tray: 'Dental handpieces standing in their tray', smile: 'A close view of a smile', seat: 'A navy and white dental chair seen from behind the shoulder' },
   },
   ml: {
-    nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'സന്ദർശനം'], menu: 'പ്രധാന മെനു', home: 'ഹോം', short: { treatments: 'ചികിത്സ', specialists: 'ഡോക്ടർമാർ', visit: 'സമയം' }, // shorter menu words for phones
+    nav: ['ചികിത്സകൾ', 'സ്പെഷ്യലിസ്റ്റുകൾ', 'ബന്ധപ്പെടുക'], menu: 'പ്രധാന മെനു', home: 'ഹോം', short: { treatments: 'ചികിത്സ', specialists: 'ഡോക്ടർമാർ' }, // shorter menu words for phones
     h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
       ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],
       ['ശരിയായ സ്പെഷ്യലിസ്റ്റ് പരിശോധിക്കും', 'ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്. അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.', 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം']],
@@ -57,7 +57,7 @@ export const x = {
     sH1: 'ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകൾ', sLead: 'ദന്തഡോക്ടറായ ശേഷം മൂന്ന് വർഷം കൂടി പഠിച്ചവരാണ് ഇവർ. ആര് എന്ത് ചെയ്യുന്നുവെന്ന് അറിയാം.', sTitle: 'ദന്ത സ്പെഷ്യലിസ്റ്റുകളും അവരുടെ ജോലിയും', here: 'ഈ ക്ലിനിക്കിൽ', nothere: 'ഈ ക്ലിനിക്കിൽ ഇല്ല', does: 'ചെയ്യുന്ന ജോലികൾ', whenL: 'എപ്പോൾ കാണണം', whenAlt: 'എപ്പോൾ കാണാനിടയാകും', bookW: 'ബുക്ക് ചെയ്യാം',
     pathH: 'ഒരു ദന്തഡോക്ടർ സ്പെഷ്യലിസ്റ്റ് ആകുന്നത് എങ്ങനെ', path: [['ബി.ഡി.എസ്', 'ബാച്ചിലർ ഓഫ് ഡെന്റൽ സർജറി. ഇന്ത്യയിൽ ദന്തഡോക്ടറാകാനുള്ള അടിസ്ഥാന ബിരുദം.'], ['നീറ്റ് എം.ഡി.എസ്', 'ബിരുദാനന്തര ദന്തപഠനത്തിനുള്ള ദേശീയ പ്രവേശന പരീക്ഷ.'], ['എം.ഡി.എസ്', 'മാസ്റ്റർ ഓഫ് ഡെന്റൽ സർജറി. ഒമ്പത് ശാഖകളിൽ ഒന്നിൽ മൂന്ന് വർഷത്തെ മുഴുവൻ സമയ പരിശീലനം.'], ['രജിസ്ട്രേഷൻ', 'ചികിത്സിക്കാൻ എല്ലാ ദന്തഡോക്ടർമാർക്കും രജിസ്ട്രേഷൻ വേണം. ഞങ്ങളുടെ ഡോക്ടർമാരുടെ നമ്പർ ഈ സൈറ്റിലുണ്ട്.']],
     src: 'ഈ പേജിലുള്ളത് പൊതുവായ വിവരങ്ങളാണ്. ഒമ്പത് ശാഖകളും മൂന്ന് വർഷത്തെ കോഴ്സും ഡെന്റൽ കൗൺസിൽ ഓഫ് ഇന്ത്യയുടെ എം.ഡി.എസ് ചട്ടങ്ങൾ പ്രകാരമാണ്. 2026 മാർച്ചിൽ നാഷണൽ ഡെന്റൽ കമ്മീഷൻ കൗൺസിലിന്റെ ചുമതല ഏറ്റെടുത്തു.', srcA: 'സർക്കാർ അറിയിപ്പ് വായിക്കാം',
-    vH1: 'ആഴ്ചയിൽ ആറ് ദിവസവും തുറക്കും', vLead: 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.', vTitle: 'സന്ദർശനവും ബുക്കിംഗും', callUs: 'വിളിക്കാം',
+    vH1: 'ആഴ്ചയിൽ ആറ് ദിവസവും തുറക്കും', vLead: 'തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 10 മുതൽ 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ 6 വരെ.', vTitle: 'ബന്ധപ്പെടുക',
     alt: { home: 'പ്രഭാത ആകാശത്തിനു മുന്നിൽ ചിരിക്കുന്ന ഒരാൾ, തുടർന്ന് ചിരിക്കുന്ന മുഖങ്ങളുടെയും ദന്തചികിത്സയുടെയും ചിത്രങ്ങൾ', tray: 'ട്രേയിൽ നിരത്തിയ ദന്തചികിത്സാ ഉപകരണങ്ങൾ', smile: 'ഒരു പുഞ്ചിരിയുടെ അടുത്ത കാഴ്ച', seat: 'നീല ഡെന്റൽ ചെയറും ലൈറ്റും' },
   },
 };

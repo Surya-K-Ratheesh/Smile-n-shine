@@ -13,7 +13,7 @@ const page = (lang, key) => {
   const root = '../'.repeat((lang === 'ml' ? 1 : 0) + (key === 'home' ? 0 : 1)) || './';
   const to = (k, l = lang) => (root + (l === 'ml' ? 'ml/' : '') + PAGES[k]);
   const photo = (n, alt, w, h, sizes, eager) => `<img src="${root}assets/img/${n}-s.webp" srcset="${root}assets/img/${n}-s.webp 1100w, ${root}assets/img/${n}.webp 2200w" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
-  const face = (d, sizes) => d.photo ? `<img src="${root}assets/people/${d.photo}-480.webp" srcset="${root}assets/people/${d.photo}-480.webp 480w, ${root}assets/people/${d.photo}-900.webp 900w" sizes="${sizes}" alt="${esc(d[lang][0])}" width="480" height="600" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${d.mono[lang]}</span>`;
+  const face = (d, sizes, named) => d.photo ? `<img src="${root}assets/people/${d.photo}-480.webp" srcset="${root}assets/people/${d.photo}-480.webp 480w, ${root}assets/people/${d.photo}-900.webp 900w" sizes="${sizes}" alt="${named ? '' : esc(d[lang][0])}" width="480" height="600" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${d.mono[lang]}</span>`;
   const person = d => {
     const s = specialties.find(q => q.who.includes(d.reg)), tag = s ? 'a' : 'div';
     return `<li><${tag}${s ? ` href="${to('specialists')}#${s.id}"` : ''}><span class="face">${face(d, '(max-width:700px) 46vw, (max-width:1400px) 23vw, 330px')}</span><b>${d[lang][0]}</b><span>${s ? `${t.mds}, ` : ''}${esc(d[lang][1])}</span>${d.reg ? `<small>${t.reg} ${d.reg}</small>` : ''}</${tag}></li>`;
@@ -50,7 +50,7 @@ const page = (lang, key) => {
 <div class="cap c2"><h2 class="lit">${light(x.film[1][0])}</h2><p class="lit">${light(x.film[1][1])}</p><a class="btn pale" href="${to('specialists')}">${x.film[1][2]}</a></div>
 <p class="hint">${x.hint}</p></div></section>
 
-<section class="band over" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary>${esc(s[lang][2])}</summary><div class="ans">${photo(imageFor[s.id], '', 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><p class="who">${esc(who(s))}</p>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
+<section class="band over" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary><span>${esc(s[lang][2])}</span><i class="peek" aria-hidden="true"><img src="${root}assets/img/${imageFor[s.id]}-t.webp" alt="" width="112" height="112" loading="lazy" decoding="async"></i></summary><div class="ans">${photo(imageFor[s.id], '', 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><div class="by">${s.who.map(n => { const d = byReg(n); return `<span class="face">${face(d.reg === chief.reg ? { ...d, photo: 'rakesh' } : d, '48px', true)}</span>`; }).join('')}<p class="who">${esc(who(s))}</p></div>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
 
 <section class="team" id="doctors"><div class="lead"><img src="${root}assets/people/chief-s.webp" srcset="${root}assets/people/chief-s.webp 780w, ${root}assets/people/chief.webp 1300w" sizes="(max-width:700px) 92vw, 52vw" alt="${chief[lang][0]}" width="1300" height="1500" loading="lazy" decoding="async"><div><h2>${x.docH}</h2><p class="big">${chief[lang][0]}</p><p class="post">${t.chief}</p><p>${chief[lang][1]}<br>${esc(chief[lang][2])}</p><p class="reg">${t.reg} ${chief.reg}</p></div></div>
 <div class="wrap"><div class="visiting"><h3>${t.cons}</h3><p>${t.docNote}</p></div><ul class="wall">${[...consultants].sort((p, q) => !p.photo - !q.photo).map(person).join('')}${allied.map(person).join('')}</ul></div></section>
@@ -80,12 +80,12 @@ ${booking}${contact}`,
  ${key === 'treatments' ? '' : key === 'home' ? `<link rel="preload" href="${root}assets/open/man.webp" as="image" type="image/webp" fetchpriority="high">` : `<link rel="preload" href="${root}assets/3d/chair.glb" as="fetch" crossorigin>`}<link rel="stylesheet" href="${root}assets/style.css"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body class="p-${key}"><a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="brand" href="${to('home')}" aria-label="${esc(t.name)}, ${x.home}">${emblem(t, 'h')}<b>${t.name}</b></a>
-<nav aria-label="${x.menu}">${nav.map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}</nav>
+<nav aria-label="${x.menu}">${nav.slice(0, 3).map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}</nav>
 <a class="lang" id="lang" href="${to(key, other)}" lang="${other}" aria-label="${t.otherLabel}">${icon.globe}${t.other}</a>
-<a class="ring" href="tel:+91${c.phone}" aria-label="${t.call}">${icon.tel}<span>${t.call}</span></a></header>
+<a class="contact" href="${to('visit')}"${key === 'visit' ? ' aria-current="page"' : ''}>${x.nav[2]}</a></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}</p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav>${key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
-<a class="chat" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(t.msg.hi)}" target="_blank" rel="noopener" aria-label="${t.chat}" title="${t.chat}">${icon.wa}</a>
+<a class="chat" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(t.msg.hi)}" target="_blank" rel="noopener" aria-label="${t.chat}" title="${t.chat}">${icon.chat}</a>
 <script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${key === 'treatments' ? '' : `<script type="module" src="${root}assets/${key === 'home' ? 'open' : 'hero'}.js"></script>`}</body></html>`;
 };
 for (const lang of ['en', 'ml']) for (const k in PAGES) {
