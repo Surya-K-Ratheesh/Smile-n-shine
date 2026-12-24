@@ -35,7 +35,7 @@ export const x = {
     h1: 'Eight dental specialists under one roof', lead: 'Smile N Shine has cared for teeth in Kannadiparamba, Kannur since 2011.', hint: 'Scroll', words: ['Smile', 'Shine'], film: [
       ['Nine treatments in one place', 'Root canals, braces, implants, gum care, children’s dentistry and more.', 'See all treatments'],
       ['The right specialist looks at it', 'India trains nine kinds of dental specialist. Seven of them see patients here.', 'See what each one does']],
-    stock: 'The portraits are our own team, retouched for a matching background and coat. All other photos are stock images, and the people in them are not our doctors or patients.',
+    stock: 'The portraits are our own team, with a matching background. All other photos are stock images, and the people in them are not our doctors or patients.',
     findH: 'What is bothering you?', docH: 'The people who will treat you',
     nineH: ['India trains nine kinds of dental specialist.', 'Seven of them see patients here.'], nineA: 'See what each one does',
     tH1: 'Nine treatments, explained simply', tLead: 'What each one is for, and who does it here.', tTitle: 'Treatments',
@@ -50,7 +50,7 @@ export const x = {
     h1: 'എട്ട് ദന്തരോഗ വിദഗ്ധർ, ഒരൊറ്റ ക്ലിനിക്കിൽ', lead: '2011 മുതൽ കണ്ണൂർ കണ്ണാടിപ്പറമ്പിൽ സ്മൈൽ എൻ ഷൈൻ.', hint: 'താഴേക്ക് നീക്കൂ', words: ['സ്മൈൽ', 'ഷൈൻ'], film: [
       ['ഒമ്പത് ചികിത്സകൾ ഒരിടത്ത്', 'റൂട്ട് കനാൽ, കമ്പിയിടൽ, ഇംപ്ലാന്റ്, മോണരോഗ ചികിത്സ, കുട്ടികളുടെ ദന്തചികിത്സ തുടങ്ങിയവ.', 'എല്ലാ ചികിത്സകളും കാണാം'],
       ['ശരിയായ സ്പെഷ്യലിസ്റ്റ് പരിശോധിക്കും', 'ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്. അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.', 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം']],
-    stock: 'ഡോക്ടർമാരുടെ വിഭാഗത്തിലുള്ളത് ഞങ്ങളുടെ ടീമിന്റെ ചിത്രങ്ങളാണ്; പശ്ചാത്തലവും കോട്ടും ഒരുപോലെയാക്കിയിട്ടുണ്ട്. മറ്റു ചിത്രങ്ങൾ മാതൃകയ്ക്ക് മാത്രമാണ്, അവയിലുള്ളവർ ഞങ്ങളുടെ ഡോക്ടർമാരോ രോഗികളോ അല്ല.',
+    stock: 'ഡോക്ടർമാരുടെ വിഭാഗത്തിലുള്ളത് ഞങ്ങളുടെ ടീമിന്റെ ചിത്രങ്ങളാണ്; പശ്ചാത്തലം ഒരുപോലെയാക്കിയിട്ടുണ്ട്. മറ്റു ചിത്രങ്ങൾ മാതൃകയ്ക്ക് മാത്രമാണ്, അവയിലുള്ളവർ ഞങ്ങളുടെ ഡോക്ടർമാരോ രോഗികളോ അല്ല.',
     findH: 'എന്താണ് നിങ്ങളുടെ ബുദ്ധിമുട്ട്?', docH: 'നിങ്ങളെ ചികിത്സിക്കുന്നവർ',
     nineH: ['ഇന്ത്യയിൽ ഒമ്പത് തരം ദന്ത സ്പെഷ്യലിസ്റ്റുകളുണ്ട്.', 'അതിൽ ഏഴ് തരക്കാർ ഇവിടെയുണ്ട്.'], nineA: 'ഓരോരുത്തരും എന്ത് ചെയ്യുന്നുവെന്ന് കാണാം',
     tH1: 'ഒമ്പത് ചികിത്സകൾ, ലളിതമായി', tLead: 'ഓരോന്നും എന്തിനാണെന്നും ഇവിടെ ആരാണ് ചെയ്യുന്നതെന്നും അറിയാം.', tTitle: 'ചികിത്സകൾ',

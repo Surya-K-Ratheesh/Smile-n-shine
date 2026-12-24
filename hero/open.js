@@ -78,7 +78,7 @@ function sky(sun, day, windowed) { const u = use('sky', I, full(), null, windowe
 function pic(t, x, y, w, h, a, z = 0, lift = 0, windowed = true) { const m = [w, 0, 0, 0, 0, h, 0, 0, 0, 0, 1, 0, x, y, z, 1], u = use('pic', m, [0, 0, 1, 1], t, windowed); g.uniform1f(u.a, a); g.uniform3f(u.lift, lift, 0, 0); go(); }
 
 // ---- the lead photo, in its own pixels: where its layers sit and where the mouth is
-const MAN = [1011, 105, 5277, 4000], FACE = [1950, 900, 3400, 2850], MOUTH = [2690, 1985], HEADTOP = 150;
+const MAN = [1011, 105, 5277, 6150], FACE = [1950, 900, 3400, 2850], MOUTH = [2690, 1985], HEADTOP = 150;
 // ---- the mosaic: corners on a 0..1 frame, [picture, corners, focus x, focus y, zoom]
 const WIDE = [
   ['scarf', [0, 0, .238, 0, .226, .5, 0, .468], .5, .42, 1.02], ['aligner', [0, .468, .226, .5, .214, 1, 0, 1], .5, .36, 1.25],
@@ -93,10 +93,12 @@ const TALL = [
 const order = ['laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin', 'room'];
 
 let L = {}, type = [];
+// where the mouth sits when the lead photo, drawn at scale s, just runs off the bottom of the screen; below 4000 the sweater was extended so there is always enough of it
+const floor = s => H / 2 + 14 - (MAN[3] - MOUTH[1]) * s;
 function layout() {
   tall = W / H < .9; D = Math.max(W, H) * 1.3; const phone = innerWidth <= 900, foot = phone ? 64 + Math.max(0, H - innerHeight) : 0, short = !tall && H < 560, top = short ? 54 : phone ? 124 : 82;
-  if (tall) { const s = Math.min((H - foot - top) * .73 / 3850, W * 1.02 / 2100), hh = (4000 - HEADTOP) * s; L.s0 = s; L.mx = W * .5 - W / 2; L.my = H - foot - hh + (MOUTH[1] - HEADTOP) * s - H / 2 + 14; }
-  else { const s = Math.min((H - foot) * .84, W * .56) / (4000 - HEADTOP); L.s0 = s; L.mx = 0; L.my = H / 2 - foot - (4000 - MOUTH[1]) * s + 14; }
+  if (tall) { const s = Math.min((H - foot - top) * .73 / 3850, W * 1.02 / 2100); L.s0 = s; L.mx = 0; L.my = Math.max(floor(s), H / 2 - foot - 2015 * s + 14); }
+  else { const s = Math.min(H * .84, W * .56) / (4000 - HEADTOP); L.s0 = s; L.mx = 0; L.my = H / 2 - 2015 * s + 14; }
   stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = L.my - (MOUTH[1] - HEADTOP) * L.s0;
   caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0;
   if (tall) { fw = phone ? Math.min(W - 40, 640) : W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); if (!phone) fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .74, fh * .56); caps[1].style.top = y0 + fh + 20 + 'px'; }
@@ -156,7 +158,7 @@ function draw() {
   // the lead photo against the morning sky, later seen through the tooth
   if (dive < 1) {
     const z = inout(dolly), face = Math.max(W / 2300, H / 2150), inTooth = tile * .69 / 1980, S = open ? glide(glide(L.s0, face, z), inTooth, soft(close)) * Z : glide(L.s0, face, z);
-    const cx = mix(L.mx, 0, soft(dolly)), cy = mix(L.my, H * .06, soft(dolly)), X = open ? mix(cx, hole[0], soft(close)) : cx, Y = open ? mix(cy, hole[1] - tile * Z * .03, soft(close)) : cy;
+    const cx = mix(L.mx, 0, soft(dolly)), cy = Math.max(mix(L.my, H * .06, soft(dolly)), floor(glide(L.s0, face, z))), X = open ? mix(cx, hole[0], soft(close)) : cx, Y = open ? mix(cy, hole[1] - tile * Z * .03, soft(close)) : cy;
     const up = (1 - e) * H * .12, r = big * mix(.12, .2, e) * mix(1, 1.9, z); sky([mix(L.mx + 1150 * L.s0, X, z * .8) + px * 8, mix(L.head + 500 * L.s0, Y - 500 * S, z) + (1 - e) * H * .3 + py * 6, r, 1], 0, true);
     type.forEach((t, i) => { const dir = i ? 1 : -1, q = span(p, 0, .24), a = (1 - span(p, .14, .24)) * clamp(e * 1.6 - i * .25); if (a <= 0) return; const s = glide(1, 3.4, q ** 1.35), x = t.x + dir * (W * .62 * q ** 1.5 + (1 - e) * W * .06) + px * -10, y = t.y + (tall ? -H * .25 * q ** 1.4 : -H * .02 * q) + py * -6; pic(t.t, x + t.bx * s, y + t.by * s, t.w * s, t.h * s, a); });
     const ox = px * 14 * (1 - close), oy = py * 8 * (1 - close) + up; const lay = (n, b) => T[n] && pic(T[n].t, X + (b[0] - MOUTH[0]) * S + ox, Y + (b[1] - MOUTH[1]) * S + oy, (b[2] - b[0]) * S, (b[3] - b[1]) * S, 1);
