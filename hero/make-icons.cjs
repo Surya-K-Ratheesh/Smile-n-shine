@@ -1,0 +1,15 @@
+// Makes the share pictures and the icon set: node hero/make-icons.cjs (needs Playwright; the site must be running on port 8127)
+const { chromium } = require('playwright'), fs = require('fs'), A = __dirname + '/../site/assets/', B = 'http://localhost:8127/';
+(async () => {
+  const L = (await import('./logo.mjs')).default, { e } = await import('../src/extra.mjs'), { t } = await import('../src/content.mjs'), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  await p.goto(B + '404.html');
+  for (const l of ['en', 'ml']) {
+    const [a, c, d] = e[l].og;
+    await p.setContent(`<html lang="${l}"><base href="${B}"><link rel="stylesheet" href="assets/style.css"><style>body{width:1200px;height:630px;overflow:hidden;position:relative;background:linear-gradient(#5c99e6,#a9cff7 45%,#ffd5ba)}i{position:absolute;left:690px;top:70px;width:470px;height:470px;border-radius:50%;background:linear-gradient(#ffcc8f,#ffa077)}.m{position:absolute;left:560px;top:52px;width:640px;max-width:none}.d{position:absolute;left:60px;top:52px;width:236px;height:236px;border-radius:50%;background:#fff;box-shadow:0 14px 40px #0d153340}.t{position:absolute;left:60px;top:322px;width:660px;color:#111a38;font-weight:600;letter-spacing:-.025em;font-size:${l === 'ml' ? 44 : 60}px;line-height:${l === 'ml' ? 1.45 : 1.08}}.w{position:absolute;left:62px;bottom:44px;color:#111a38;font-weight:500;font-size:27px;line-height:1.5}</style><i></i><img class="m" src="assets/open/man.webp"><svg class="d" viewBox="-23 -23 446 446"><path d="${L.tooth}" fill="#b3c2e7"/><path d="${L.lines}" fill="none" stroke="#121d44" stroke-width="4"/><path fill="#121d44" d="${L.ring}${L.word}${L.est}"/></svg><div class="t">${a}<br>${c}</div><div class="w">${t[l].name}<br>${d}</div>`);
+    await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())])); await p.waitForTimeout(300); await p.screenshot({ path: `${A}share-${l}.jpg`, type: 'jpeg', quality: 86 });
+  }
+  const svg = fs.readFileSync(A + 'icon.svg', 'utf8'), square = svg.replace('rx="14" ', ''), pic = async (s, n) => { await p.setViewportSize({ width: n, height: n }); await p.setContent(`<style>*{margin:0}svg{display:block;width:${n}px;height:${n}px}</style>${s}`); return p.screenshot({ omitBackground: true }); };
+  fs.writeFileSync(A + 'apple-touch-icon.png', await pic(square, 180)); for (const n of [192, 512]) fs.writeFileSync(A + `icon-${n}.png`, await pic(square, n));
+  const one = await Promise.resolve(pic(svg, 32)), two = await pic(svg, 16), head = Buffer.alloc(6 + 32); head.writeUInt16LE(1, 2); head.writeUInt16LE(2, 4); let at = 38; [[one, 32], [two, 16]].forEach(([d, n], i) => { const o = 6 + i * 16; head[o] = head[o + 1] = n; head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(d.length, o + 8); head.writeUInt32LE(at, o + 12); at += d.length; });
+  fs.writeFileSync(A + '../favicon.ico', Buffer.concat([head, one, two])); await b.close();
+})();

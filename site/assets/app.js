@@ -60,10 +60,30 @@
   };
   rows.forEach(d => d.firstElementChild.addEventListener('click', e => { e.preventDefault(); pick(d); }));
 
-  const NEED = 'sns-need', KEY = 'sns-form', f = $('#form');
+  // pictures that are still on their way shimmer until they arrive
+  document.querySelectorAll('img[loading=lazy]').forEach(i => { if (i.complete) return; i.classList.add('wait'); ['load', 'error'].forEach(k => i.addEventListener(k, () => i.classList.remove('wait'), { once: true })); });
+
+  // Visitor counts: nothing is loaded until the visitor says yes, and the answer can be changed from the footer.
+  const ask = $('#ask'), again = $('#choice'), COUNT = 'sns-count', live = /\.vercel\.app$/.test(location.hostname) || !/^(localhost|127\.|\[)/.test(location.hostname);
+  let answer; try { answer = localStorage.getItem(COUNT); } catch {}
+  const count = () => { if (!live || $('#va')) return; window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; const s = document.createElement('script'); s.id = 'va'; s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.append(s); };
+  const show = on => { ask.hidden = !on; document.body.classList.toggle('asking', on); if (on) document.body.style.setProperty('--ask', ask.offsetHeight + 'px'); };
+  if (answer === 'yes') count();
+  else if (answer !== 'no') {
+    // on phones the question waits until the opening is over, so it does not cover the title and the booking button
+    const due = () => { if (reel && innerWidth <= 900 && reel.nextElementSibling.getBoundingClientRect().top > innerHeight * .5) return; removeEventListener('scroll', due); show(true); };
+    addEventListener('scroll', due, { passive: true }); setTimeout(due, 1200);
+  }
+  addEventListener('resize', () => { if (!ask.hidden) show(true); });
+  ask.addEventListener('click', v => { const b = v.target.closest('[data-count]'); if (!b) return; try { localStorage.setItem(COUNT, b.dataset.count); } catch {} show(false); if (b.dataset.count === 'yes') count(); });
+  again.hidden = false; again.addEventListener('click', () => { show(true); ask.querySelector('button').focus({ preventScroll: true }); });
+
+  const NEED = 'sns-need', KEY = 'sns-form', SENT = 'sns-sent', f = $('#form');
   const keep = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const take = k => { try { const v = JSON.parse(sessionStorage.getItem(k)); sessionStorage.removeItem(k); return v; } catch {} };
   let leaving = () => {};
+  // the thank-you page repeats the message that was just written
+  if ($('#sent')) { let m; try { m = JSON.parse(sessionStorage.getItem(SENT)); } catch {} if (m) { $('#sent').textContent = m.text; $('#again').href = m.href; $('#change').addEventListener('click', () => keep(KEY, m.form)); } }
   if (f) {
   // the next six open days
   const fmt = new Intl.DateTimeFormat(D.lang === 'ml' ? 'ml-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -89,13 +109,25 @@
     $('#send').href = `https://wa.me/${D.phone}?text=${encodeURIComponent(text)}`;
   };
   const choose = (name, v) => { const el = [...f.querySelectorAll(`[name=${name}]`)].find(r => r.value === v); if (el) el.checked = true; };
-  f.addEventListener('input', update);
+  const name = $('#name'), state = () => ({ need: f.need.value, day: f.day.value, ses: f.ses.value, name: name.value });
+  const wrong = (el, box, text) => { $(box).textContent = text; if (el) el.toggleAttribute('aria-invalid', !!text); if (el && text) el.setAttribute('aria-invalid', 'true'); return !!text; };
+  const nameError = () => { const v = name.value.trim(); return !v ? D.err.name : /\p{L}/u.test(v) ? '' : D.err.letters; };
+  f.addEventListener('input', () => { update(); if (name.hasAttribute('aria-invalid')) wrong(name, '#nameerr', nameError()); wrong(null, '#senderr', ''); });
   f.addEventListener('submit', e => { e.preventDefault(); $('#send').click(); });
+  $('#send').addEventListener('click', e => {
+    const b = e.currentTarget, label = b.querySelector('span'), was = label.textContent;
+    if (b.hasAttribute('aria-busy')) return e.preventDefault();
+    if (wrong(name, '#nameerr', nameError())) { e.preventDefault(); name.focus(); return; }
+    if (wrong(null, '#senderr', navigator.onLine === false ? D.err.offline : '')) return e.preventDefault();
+    keep(SENT, { text: $('#bubble').textContent, href: b.href, form: state() });
+    // WhatsApp opens in its own tab or app; this page moves on to the thank-you page
+    b.setAttribute('aria-busy', 'true'); label.textContent = D.opening; setTimeout(() => { b.removeAttribute('aria-busy'); label.textContent = was; location.href = D.thanks; }, 900);
+  });
   document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { choose('need', a.dataset.need); update(); }));
   const s = take(KEY), n = take(NEED);
   if (s) { ['need', 'day', 'ses'].forEach(k => choose(k, s[k])); $('#name').value = s.name; }
   if (n) choose('need', n);
-  leaving = () => keep(KEY, { need: f.need.value, day: f.day.value, ses: f.ses.value, name: $('#name').value });
+  leaving = () => keep(KEY, state());
   update();
 
   } else document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => keep(NEED, a.dataset.need)));
