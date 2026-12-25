@@ -234,3 +234,4 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media(max-aspect-ratio:9/10) and (max-height:700px){:lang(ml) .go[data-tab] .say h2{font-size:18px}:lang(ml) .go[data-tab] .foot .btn{min-height:42px}}
 .full .foot{gap:10px 14px}.full .foot .who{font-size:15px}
 .still .side{margin-top:20px}.still .foot{flex-wrap:wrap}
+.seal{position:fixed;left:0;top:0;z-index:12;visibility:hidden;pointer-events:none;will-change:transform}.seal i{position:absolute;inset:-.6%;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0d17380d,0 calc(var(--lift,18px)) 60px #0d17386b}.seal svg{position:absolute;inset:0;width:100%;height:100%}

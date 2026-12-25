@@ -152,6 +152,20 @@ function setType() {
   });
 }
 
+// the logo's way home: it lifts off the mosaic as the camera moves in, and flies up into its place in the menu bar.
+// It is drawn once at its largest size and only ever made smaller, so it stays sharp all the way.
+const seal = document.createElement('div'), badge = top.querySelector('.brand .emblem'); let sealSize = 0, fly = 0; const flown = () => !calm && now > .682 ? 1 : 0; // the flight plays in time, so a stopped scroll never leaves the logo hanging halfway
+seal.className = 'seal'; seal.setAttribute('aria-hidden', 'true');
+seal.innerHTML = `<i></i><svg viewBox="${200 - DISC / 2} ${200 - DISC / 2} ${DISC} ${DISC}"><path d="${LOGO.tooth}" fill="#b3c1e7"/><path d="${LOGO.lines}" fill="none" stroke="#121d44" stroke-width="4"/><path d="${LOGO.ring}${LOGO.word}${LOGO.est}" fill="#121d44"/></svg>`;
+if (!calm) document.body.append(seal);
+function home(x, y, d, t) { // x, y, d: where it rests in the mosaic; t: 0 there, 1 in the menu bar
+  const away = t > 0 && t < 1; seal.style.visibility = away ? 'visible' : 'hidden'; if (!away) return;
+  if (Math.abs(sealSize - d) > .5) { sealSize = d; seal.style.width = seal.style.height = d + 'px'; }
+  const b = badge.getBoundingClientRect(), u = inout(t), s = glide(1, b.width * DISC / 400 / d, u), side = inout(clamp(t * 1.22)), up = inout(clamp((t - .1) / .9));
+  const X = mix(x + W / 2, b.left + b.width / 2, side), Y = mix(y + H / 2, b.top + b.height / 2, up);
+  seal.style.transform = `translate3d(${X - d / 2}px,${Y - d / 2}px,0) scale(${s})`; seal.style.opacity = 1 - span(t, .93, 1);
+}
+
 // ---- one frame
 const lit = caps[2].querySelectorAll('.lit span'); let now = 0, want = 0, end = 0, wantEnd = 0, intro = calm ? 0 : 1, sx = 0, sy = 0, mx = 0, my = 0;
 function draw() {
@@ -163,7 +177,8 @@ function draw() {
   const hx = L.ox * settle, hy = mix(tall ? L.cy * .4 : H * .03, L.cy, settle);
   // diving into the room: everything in the mosaic grows about that panel
   const room = L.panels.find(q => q.n === 'room'), Z = glide(1, Math.max(W / room.w, H / room.h) * 1.02, dive), fx = room.x * (1 - dive), fy = room.y * (1 - dive), gx = x => (x - room.x) * Z + fx, gy = y => (y - room.y) * Z + fy;
-  hole = [gx(hx) + (dive ? 0 : px * -6 * settle), gy(hy) + (dive ? 0 : py * -4 * settle), tile * Z, 0];
+  const leave = fly, still = hx + px * -6 * settle, level = hy + py * -4 * settle; hole = [still, level, tile, 0]; home(still, level, tile, leave);
+  if (!calm) badge.style.opacity = leave ? span(leave, .88, .97) : 1 - soft(span(p, .16, .26));
   const open = tile > 0;
   // surroundings and the mosaic
   if (open && dive < 1) sky([W * .32, -H * .5, big * .1, .0], 1, false);
@@ -184,7 +199,7 @@ function draw() {
       g.uniform4f(u.k, gap, edge, a, main ? dim * .93 : 0); go();
     }
   }
-  if (open && dive < 1) { const u = use('ring', I, full(), null, true); g.uniform2f(u.k, tile * .006 * Z, tile * .13 * Z); go(); }
+  if (open && !leave) { const u = use('ring', I, full(), null, true); g.uniform2f(u.k, tile * .006, tile * .13); go(); }
   // the lead photo against the morning sky
   const lead = () => {
     const z = inout(dolly), face = Math.max(W / 2300, H / 2150), S = glide(L.s0, face, z);
@@ -194,7 +209,7 @@ function draw() {
     const ox = px * 14, oy = py * 8 + up; const lay = (n, b) => T[n] && pic(T[n].t, X + (b[0] - MOUTH[0]) * S + ox, Y + (b[1] - MOUTH[1]) * S + oy, (b[2] - b[0]) * S, (b[3] - b[1]) * S, 1, 0, 0, false);
     lay('man', MAN); if (S * R > .5) lay('face', FACE);
   };
-  if (dive < 1) {
+  if (!leave && dive < 1) {
     const cover = soft(clamp(haze * 6)); if (cover < 1) lead();
     if (cover > 0) {
       if (frost < 1) {
@@ -205,7 +220,7 @@ function draw() {
       const u = use('fog', I, full(), small[0].t, true); g.uniform2f(u.k, cover, frost); go();
     }
     const drawn = [soft(span(p, .2, .345)), soft(span(p, .235, .335)), out(span(p, .175, .29)), span(p, .31, .35)];
-    if (drawn[2] > 0) { const u = use('logo', I, full(), T.logo.t, false); g.uniform3f(u.pos, open ? hole[0] : hx, open ? hole[1] : hy, size * Z * UNITS / DISC); g.uniform4f(u.k, ...(calm ? [1, 1, 1, 1] : drawn)); go(); }
+    if (drawn[2] > 0) { const u = use('logo', I, full(), T.logo.t, false); g.uniform3f(u.pos, open ? hole[0] : hx, open ? hole[1] : hy, size * UNITS / DISC); g.uniform4f(u.k, ...(calm ? [1, 1, 1, 1] : drawn)); go(); }
   }
   top.classList.toggle('glass', p > (tall ? .035 : .1) || end > 0);
   // words
@@ -228,8 +243,9 @@ function pace(raw) {
 }
 function step(t) {
   const raw = t - t0 || 16, dt = Math.min(50, raw); t0 = t; pace(raw);
-  const k = 1 - Math.exp(-dt / 95), k2 = 1 - Math.exp(-dt / 240); now += (want - now) * k; end += (wantEnd - end) * k; sx += (mx - sx) * k2; sy += (my - sy) * k2; intro = Math.max(0, intro - dt / 1500);
-  const rest = !intro && Math.abs(want - now) < 2e-5 && Math.abs(wantEnd - end) < 1e-3 && Math.abs(mx - sx) + Math.abs(my - sy) < 2e-3; if (rest) { now = want; end = wantEnd; res(fullR); } draw(); if (rest) busy = false; else requestAnimationFrame(step);
+  const k = 1 - Math.exp(-dt / 95), k2 = 1 - Math.exp(-dt / 240); now += (want - now) * k; end += (wantEnd - end) * k; sx += (mx - sx) * k2; sy += (my - sy) * k2; intro = Math.max(0, intro - dt / 1500); const beat = Math.min(120, raw); fly = flown() ? Math.min(1, fly + beat / 1050) : now < .6 ? 0 : Math.max(0, fly - beat / 850);
+  if (wantEnd >= 1) { now = want; end = wantEnd; fly = flown(); } // out of sight: nothing left to play
+  const rest = !intro && fly === flown() && Math.abs(want - now) < 2e-5 && Math.abs(wantEnd - end) < 1e-3 && Math.abs(mx - sx) + Math.abs(my - sy) < 2e-3; if (rest) { now = want; end = wantEnd; res(fullR); } draw(); if (rest) busy = false; else requestAnimationFrame(step);
 }
 function wake() { if (!busy && ready) { busy = true; frames = trial = 0; slow = 17; t0 = performance.now(); requestAnimationFrame(step); } }
 function read() { if (calm) return; const y = -film.getBoundingClientRect().top, run = film.offsetHeight - 2 * stage.offsetHeight; const w = clamp(y / run), v = clamp((y - run) / stage.offsetHeight); if (w === want && v === wantEnd) return; want = w; wantEnd = v; wake(); }
@@ -240,7 +256,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classLi
 
 (async () => {
   await Promise.all([load('man', matchMedia('(max-width:600px)').matches ? 'man-s.webp' : 'man.webp'), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
-  logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; if (now > .05) intro = 0; stage.classList.add('live'); wake();
+  logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; fly = flown(); if (now > .05) intro = 0; stage.classList.add('live'); wake();
   await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin'].map(n => load(n)));
-  window.__hero = { set(p, q = 0) { now = want = p; end = wantEnd = q; intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
+  window.__hero = { set(p, q = 0, f) { now = want = p; end = wantEnd = q; fly = f ?? flown(); intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
 })().catch(e => { console.error(e); stage.classList.add('flat'); });
