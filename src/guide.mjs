@@ -7,6 +7,7 @@ export const sources = [
   ['Cochrane', 'https://www.cochrane.org/evidence/CD003452_orthodontic-treatment-prominent-upper-front-teeth-children'],
   ['Bupa', 'https://www.bupa.co.uk/dental/dental-care/news/what-happens-if-missing-tooth-not-replaced'],
   ['WHO', 'https://www.who.int/News-Room/Fact-Sheets/detail/Oral-Health'],
+  ['Guy’s and St Thomas’', 'https://guysandstthomas.nhs.uk/health-information/intravenous-sedation-dental-treatment'],
   ['NHS', 'https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/'],
 ];
 export const guide = {
@@ -18,7 +19,7 @@ export const guide = {
     forH: 'Care that fits who you are',
     kinds: [
       { pic: 'grin', tag: 'Children', h: 'Come before the first birthday.', p: 'The first visit can be as early as the first tooth. It gets a child used to the dentist, and small problems are spotted early.', rows: [['Children’s dentistry', 'treatments#children'], ['Thumb sucking and other habits', 'treatments#habit'], ['Early braces explained', '#early']] },
-      { pic: 'screen', tag: 'Nervous patients', h: 'Tell us, and we will explain first.', p: 'Say so when you book. Ask what will happen, how it will feel and how long it will take before anything begins.', rows: [['Is a root canal painful?', '#myths'], ['Each treatment, step by step', 'treatments'], ['Common questions', '#faq']] },
+      { pic: 'screen', tag: 'Nervous patients', h: 'Tell us, and we will explain first.', p: 'Say so when you book. Ask what will happen, how it will feel and how long it will take. If you are very anxious, conscious sedation is available here.', rows: [['Conscious sedation', '#sedation'], ['Is a root canal painful?', '#myths'], ['Each treatment, step by step', 'treatments']] },
       { pic: 'desk', tag: 'Busy adults', h: 'Book in a minute, on WhatsApp.', p: 'Pick what you need, a day and a time, and the message writes itself. We are open six days a week.', rows: [['Cleaning and gum care', 'treatments#gums'], ['Opening hours', 'visit#hours'], ['Book a visit', 'visit#book']] },
       { pic: 'elder', tag: 'Older adults', h: 'Eat well and smile, at any age.', p: 'Gaps, loose teeth and shrinking gums can all be looked at. Bring a list of the medicines you take.', rows: [['Crown and bridge', 'treatments#bridge'], ['Dental implant', 'treatments#implant'], ['Why replace a lost tooth', '#missing']] },
     ],
@@ -57,11 +58,14 @@ export const guide = {
     faq: [
       ['How do I book a visit?', 'Use the booking form on the Contact Us page. It writes a WhatsApp message for you to send. You can also call 98956 36317. Your visit is fixed once the clinic replies.'],
       ['Which doctor will I see?', 'It depends on what you need. Our specialists are visiting consultants, so ask which day yours is at the clinic before you come.'],
+      ['Who do I call in an emergency?', 'Call Dr. Rakesh on <a href="tel:+918893321195">88933 21195</a>. For a normal visit, please use the clinic number or WhatsApp.', 'emergency'],
+      ['Is there parking?', 'Yes, parking is available at the clinic.', 'parking'],
+      ['What is conscious sedation?', 'It is medicine that helps you relax during treatment. You stay awake and can still talk to the dentist, and the area is numbed as usual. It is not a general anaesthetic. The dentist first checks your health and your medicines. Bring an adult who can take you home, and ask how long you should not drive.', 'sedation'],
       ['How often should I have a check-up?', 'It depends on your teeth and gums. Your dentist will tell you when to come next. Even with no pain, do not go more than two years without one, or more than a year for a child.'],
       ['Does cleaning loosen or damage the teeth?', 'No. Cleaning takes away the hard deposit that harms gums. Teeth can feel a little different or sensitive for a few days, because the deposit is gone.'],
       ['Do milk teeth need treatment if they will fall out?', 'Often, yes. A bad milk tooth can hurt and become infected. Milk teeth also keep the space for the adult teeth under them.'],
       ['Implant or bridge: which is better?', 'Both can work well. An implant stands in the bone and leaves the neighbours alone, but needs enough bone and more time. A bridge is held by the teeth beside the gap. The dentist checks and helps you choose.'],
-      ['An adult tooth has been knocked out. What do I do?', 'Hold it by the white part, not the root. If it is dirty, rinse it gently in milk. Try to put it back and bite on a clean cloth. If you cannot, keep it in milk. See a dentist as fast as you can. Never put a milk tooth back.'],
+      ['An adult tooth has been knocked out. What do I do?', 'Hold it by the white part, not the root. If it is dirty, rinse it gently in milk. Try to put it back and bite on a clean cloth. If you cannot, keep it in milk. See a dentist as fast as you can; our emergency number is 88933 21195. Never put a milk tooth back.'],
     ],
     endH: 'Still wondering about something?', endP: 'Ask us on WhatsApp, or come in and we will take a look.',
     src: 'This page is general information and does not replace a visit. Facts checked against:',
@@ -74,7 +78,7 @@ export const guide = {
     forH: 'ഓരോരുത്തർക്കും വേണ്ട പരിചരണം',
     kinds: [
       { pic: 'grin', tag: 'കുട്ടികൾ', h: 'ഒന്നാം പിറന്നാളിന് മുമ്പ് വരാം.', p: 'ആദ്യത്തെ പല്ല് വരുമ്പോൾ തന്നെ ആദ്യ സന്ദർശനമാകാം. കുട്ടിക്ക് ദന്തഡോക്ടറെ പരിചയമാകും, ചെറിയ പ്രശ്നങ്ങൾ നേരത്തെ കണ്ടെത്താം.', rows: [['കുട്ടികളുടെ ദന്തചികിത്സ', 'treatments#children'], ['വിരൽ കുടിക്കൽ പോലുള്ള ശീലങ്ങൾ', 'treatments#habit'], ['നേരത്തെയുള്ള ചികിത്സ', '#early']] },
-      { pic: 'screen', tag: 'പേടിയുള്ളവർ', h: 'പറഞ്ഞാൽ മതി, ആദ്യം വിശദീകരിക്കാം.', p: 'ബുക്ക് ചെയ്യുമ്പോൾ തന്നെ പേടിയുണ്ടെന്ന് പറയാം. എന്താണ് ചെയ്യുന്നത്, എങ്ങനെ തോന്നും, എത്ര സമയം എടുക്കും എന്ന് ആദ്യമേ ചോദിക്കാം.', rows: [['റൂട്ട് കനാൽ വേദനിക്കുമോ?', '#myths'], ['ഓരോ ചികിത്സയും ഘട്ടം ഘട്ടമായി', 'treatments'], ['സാധാരണ ചോദ്യങ്ങൾ', '#faq']] },
+      { pic: 'screen', tag: 'പേടിയുള്ളവർ', h: 'പറഞ്ഞാൽ മതി, ആദ്യം വിശദീകരിക്കാം.', p: 'ബുക്ക് ചെയ്യുമ്പോൾ തന്നെ പേടിയുണ്ടെന്ന് പറയാം. എന്താണ് ചെയ്യുന്നത്, എങ്ങനെ തോന്നും, എത്ര സമയം എടുക്കും എന്ന് ആദ്യമേ ചോദിക്കാം. പേടി കൂടുതലാണെങ്കിൽ കോൺഷ്യസ് സെഡേഷൻ ഇവിടെ ലഭ്യമാണ്.', rows: [['കോൺഷ്യസ് സെഡേഷൻ', '#sedation'], ['റൂട്ട് കനാൽ വേദനിക്കുമോ?', '#myths'], ['ഓരോ ചികിത്സയും ഘട്ടം ഘട്ടമായി', 'treatments']] },
       { pic: 'desk', tag: 'തിരക്കുള്ളവർ', h: 'ഒരു മിനിറ്റിൽ വാട്സാപ്പിൽ ബുക്ക് ചെയ്യാം.', p: 'ആവശ്യവും ദിവസവും സമയവും തിരഞ്ഞെടുത്താൽ മെസേജ് തനിയെ തയ്യാറാകും. ആഴ്ചയിൽ ആറ് ദിവസവും ക്ലിനിക്ക് തുറക്കും.', rows: [['ക്ലീനിംഗും മോണ പരിചരണവും', 'treatments#gums'], ['പരിശോധന സമയം', 'visit#hours'], ['ബുക്ക് ചെയ്യാം', 'visit#book']] },
       { pic: 'elder', tag: 'മുതിർന്നവർ', h: 'ഏത് പ്രായത്തിലും നന്നായി കഴിക്കാം, ചിരിക്കാം.', p: 'പല്ലുകൾക്കിടയിലെ വിടവ്, ഇളകുന്ന പല്ല്, താഴുന്ന മോണ എന്നിവ പരിശോധിക്കാം. കഴിക്കുന്ന മരുന്നുകളുടെ പട്ടിക കൊണ്ടുവരിക.', rows: [['ക്രൗൺ & ബ്രിഡ്ജ്', 'treatments#bridge'], ['ഡെന്റൽ ഇംപ്ലാന്റ്', 'treatments#implant'], ['പകരം പല്ല് എന്തിന്', '#missing']] },
     ],
@@ -113,11 +117,14 @@ export const guide = {
     faq: [
       ['എങ്ങനെ ബുക്ക് ചെയ്യാം?', '‘ബന്ധപ്പെടുക’ പേജിലെ ഫോം ഉപയോഗിക്കാം. നിങ്ങൾക്ക് അയക്കാനുള്ള വാട്സാപ്പ് മെസേജ് അത് തയ്യാറാക്കും. 98956 36317 എന്ന നമ്പറിൽ വിളിക്കുകയും ചെയ്യാം. ക്ലിനിക്കിൽ നിന്ന് മറുപടി ലഭിക്കുമ്പോൾ സമയം ഉറപ്പാകും.'],
       ['ഏത് ഡോക്ടറെയാണ് കാണുക?', 'നിങ്ങളുടെ ആവശ്യം അനുസരിച്ചാണ്. സ്പെഷ്യലിസ്റ്റുകൾ വിസിറ്റിംഗ് കൺസൾട്ടന്റുമാരാണ്. അവർ വരുന്ന ദിവസം മുൻകൂട്ടി ക്ലിനിക്കിൽ ചോദിച്ചറിയുക.'],
+      ['അടിയന്തര ഘട്ടത്തിൽ ആരെ വിളിക്കണം?', 'ഡോ. രാകേഷിനെ <a href="tel:+918893321195">88933 21195</a> എന്ന നമ്പറിൽ വിളിക്കുക. സാധാരണ സന്ദർശനത്തിന് ക്ലിനിക്കിന്റെ നമ്പറോ വാട്സാപ്പോ ഉപയോഗിക്കുക.', 'emergency'],
+      ['പാർക്കിംഗ് സൗകര്യമുണ്ടോ?', 'ഉണ്ട്, ക്ലിനിക്കിൽ പാർക്കിംഗ് സൗകര്യമുണ്ട്.', 'parking'],
+      ['എന്താണ് കോൺഷ്യസ് സെഡേഷൻ?', 'ചികിത്സയ്ക്കിടെ ശാന്തമായിരിക്കാൻ സഹായിക്കുന്ന മരുന്നാണിത്. നിങ്ങൾ ഉണർന്നിരിക്കും, ഡോക്ടറോട് സംസാരിക്കാനും കഴിയും. ചികിത്സിക്കുന്ന ഭാഗം പതിവുപോലെ മരവിപ്പിക്കും. ഇത് പൂർണ്ണമായി മയക്കുന്ന അനസ്തേഷ്യയല്ല. ഡോക്ടർ ആദ്യം നിങ്ങളുടെ ആരോഗ്യവും കഴിക്കുന്ന മരുന്നുകളും പരിശോധിക്കും. വീട്ടിലേക്ക് കൂടെ വരാൻ മുതിർന്ന ഒരാളെ കൂട്ടുക, എത്ര സമയം വാഹനം ഓടിക്കരുതെന്ന് ചോദിക്കുക.', 'sedation'],
       ['എത്ര കാലം കൂടുമ്പോൾ പരിശോധന വേണം?', 'അത് നിങ്ങളുടെ പല്ലിന്റെയും മോണയുടെയും അവസ്ഥ അനുസരിച്ചാണ്. അടുത്ത തവണ എപ്പോൾ വരണമെന്ന് ഡോക്ടർ പറയും. വേദനയില്ലെങ്കിലും മുതിർന്നവർ രണ്ട് വർഷത്തിലും കുട്ടികൾ ഒരു വർഷത്തിലും കൂടുതൽ വൈകരുത്.'],
       ['ക്ലീൻ ചെയ്താൽ പല്ല് ഇളകുകയോ കേടാവുകയോ ചെയ്യുമോ?', 'ഇല്ല. മോണയ്ക്ക് ദോഷം ചെയ്യുന്ന കട്ടിയായ അഴുക്കാണ് നീക്കുന്നത്. അത് പോയതുകൊണ്ട് കുറച്ച് ദിവസം പല്ലിന് ചെറിയ വ്യത്യാസമോ പുളിപ്പോ തോന്നാം.'],
       ['കൊഴിഞ്ഞുപോകുന്ന പാൽപ്പല്ലിന് ചികിത്സ വേണോ?', 'മിക്കപ്പോഴും വേണം. കേടായ പാൽപ്പല്ലിന് വേദനയും അണുബാധയും വരാം. താഴെയുള്ള സ്ഥിരം പല്ലിന് സ്ഥലം കാത്തുവെക്കുന്നതും പാൽപ്പല്ലാണ്.'],
       ['ഇംപ്ലാന്റോ ബ്രിഡ്ജോ, ഏതാണ് നല്ലത്?', 'രണ്ടും നല്ലതാണ്. ഇംപ്ലാന്റ് എല്ലിൽ ഉറപ്പിക്കുന്നു, അടുത്ത പല്ലുകളെ തൊടുന്നില്ല; പക്ഷേ ആവശ്യത്തിന് എല്ലും കൂടുതൽ സമയവും വേണം. ബ്രിഡ്ജിനെ താങ്ങുന്നത് വിടവിന് അടുത്തുള്ള പല്ലുകളാണ്. ഡോക്ടർ പരിശോധിച്ച് തിരഞ്ഞെടുക്കാൻ സഹായിക്കും.'],
-      ['സ്ഥിരം പല്ല് തെറിച്ചുപോയാൽ എന്ത് ചെയ്യണം?', 'വേരിൽ തൊടാതെ വെളുത്ത ഭാഗത്ത് പിടിക്കുക. അഴുക്കുണ്ടെങ്കിൽ പാലിൽ മൃദുവായി കഴുകുക. തിരികെ വെച്ച് വൃത്തിയുള്ള തുണി കടിച്ചുപിടിക്കാൻ ശ്രമിക്കുക. കഴിയില്ലെങ്കിൽ പല്ല് പാലിൽ ഇട്ടുവെക്കുക. എത്രയും വേഗം ദന്തഡോക്ടറെ കാണുക. പാൽപ്പല്ല് ഒരിക്കലും തിരികെ വെക്കരുത്.'],
+      ['സ്ഥിരം പല്ല് തെറിച്ചുപോയാൽ എന്ത് ചെയ്യണം?', 'വേരിൽ തൊടാതെ വെളുത്ത ഭാഗത്ത് പിടിക്കുക. അഴുക്കുണ്ടെങ്കിൽ പാലിൽ മൃദുവായി കഴുകുക. തിരികെ വെച്ച് വൃത്തിയുള്ള തുണി കടിച്ചുപിടിക്കാൻ ശ്രമിക്കുക. കഴിയില്ലെങ്കിൽ പല്ല് പാലിൽ ഇട്ടുവെക്കുക. എത്രയും വേഗം ദന്തഡോക്ടറെ കാണുക; ഞങ്ങളുടെ അടിയന്തര നമ്പർ 88933 21195. പാൽപ്പല്ല് ഒരിക്കലും തിരികെ വെക്കരുത്.'],
     ],
     endH: 'ഇനിയും സംശയമുണ്ടോ?', endP: 'വാട്സാപ്പിൽ ചോദിക്കാം, അല്ലെങ്കിൽ നേരിട്ട് വന്ന് പരിശോധിപ്പിക്കാം.',
     src: 'ഈ പേജിലുള്ളത് പൊതുവായ വിവരങ്ങളാണ്, നേരിട്ടുള്ള പരിശോധനയ്ക്ക് പകരമല്ല. വിവരങ്ങൾ ഒത്തുനോക്കിയത്:',

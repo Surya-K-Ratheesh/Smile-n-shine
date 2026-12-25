@@ -5,16 +5,17 @@
 @font-face{font-family:NotoMl;src:url(fonts/noto-serif-malayalam-malayalam-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Page to page: the new page slides over the old one, in the direction of the menu, while the menu bar stays put. */
 .top{view-transition-name:top}.ask{view-transition-name:ask}.chat{view-transition-name:chat}
-::view-transition-image-pair(root){isolation:auto}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.65,0,.15,1)}
-::view-transition-old(root),::view-transition-new(root){animation:.6s cubic-bezier(.65,0,.15,1) both}
-::view-transition-new(root){box-shadow:0 0 90px #0d153359}
+/* Only movement and transparency are animated, so the graphics card does all the work and nothing is repainted on the way. */
+::view-transition{background:#0d1534}::view-transition-image-pair(root){isolation:auto}
+::view-transition-group(*){animation-duration:.72s;animation-timing-function:cubic-bezier(.32,.72,0,1)}::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:.72s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal;will-change:transform}
 [data-turn=next]::view-transition-new(root){animation-name:from-right}[data-turn=next]::view-transition-old(root){animation-name:to-left}
 [data-turn=back]::view-transition-new(root){animation-name:from-left}[data-turn=back]::view-transition-old(root){animation-name:to-right}
 [data-turn=rise]::view-transition-new(root){animation-name:from-below}[data-turn=rise]::view-transition-old(root){animation-name:to-back}
-[data-turn=lang]::view-transition-new(root){animation:.4s ease both fade-in;box-shadow:none}[data-turn=lang]::view-transition-old(root){animation:none}[data-turn=lang]::view-transition-group(*){animation-duration:.4s}
-@keyframes from-right{from{transform:translateX(100%);border-radius:28px 0 0 28px}}@keyframes from-left{from{transform:translateX(-100%);border-radius:0 28px 28px 0}}@keyframes from-below{from{transform:translateY(100%);border-radius:28px 28px 0 0}}
-@keyframes to-left{to{transform:translateX(-26%);filter:brightness(.72)}}@keyframes to-right{to{transform:translateX(26%);filter:brightness(.72)}}@keyframes to-back{to{transform:scale(.94);filter:brightness(.72)}}@keyframes fade-in{from{opacity:0}}
+[data-turn=lang]::view-transition-new(root){animation:.4s ease both fade-in}[data-turn=lang]::view-transition-old(root){animation:none}[data-turn=lang]::view-transition-group(*){animation-duration:.4s}
+[data-turn] :is(.load,.wait){animation-play-state:paused}
+@keyframes from-right{from{transform:translate3d(100%,0,0)}}@keyframes from-left{from{transform:translate3d(-100%,0,0)}}@keyframes from-below{from{transform:translate3d(0,100%,0)}}
+@keyframes to-left{to{transform:translate3d(-24%,0,0);opacity:.72}}@keyframes to-right{to{transform:translate3d(24%,0,0);opacity:.72}}@keyframes to-back{to{transform:scale(.95);opacity:.72}}@keyframes fade-in{from{opacity:0}}
 :root{color-scheme:light;--blue:#121d44;--lit:#2747c7;--night:#0d1534;--studio:#dde2e7;--white:#fdfeff;--ice:#e9edf1;--ink:#111a38;--text:#434c66;--teal:#2747c7;--mist:#f3f5f8;--mask:#000;--veil:#121d4422;--off:#6a7389;--offbg:#dfe4ea;--col:clamp(32px,6vw,104px);--pale:#b9c4e0;--line:#d3d9e1;--red:#a92f36;--green:#0a6b43;
 --sans:Anek,"Noto Sans Malayalam",system-ui,sans-serif;--gut:max(5vw,20px);--r:14px}
 *{box-sizing:border-box;min-width:0}
@@ -277,3 +278,5 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media(max-width:400px){.top,.top.on{padding-inline:14px;gap:0 6px}.top nav{margin-left:-6px}.top nav a{font-size:13px;padding:8px 6px}.contact{font-size:13px;padding-inline:9px}:lang(ml) .top nav a{font-size:12px;padding-inline:5px}:lang(ml) .contact{font-size:11.5px;padding-inline:8px}}
 @media(max-width:350px){.top nav a{font-size:11.5px;padding-inline:5px}.contact{font-size:11.5px}:lang(ml) .top nav a{font-size:10.5px;padding-inline:4px}:lang(ml) .contact{font-size:10.5px;padding-inline:7px}}
 .know .learn{min-height:0;margin-top:8px;padding:5px 0;font-size:16.5px}@media(max-height:700px){.go .know .learn{display:none}}
+.park{display:flex;align-items:center;gap:12px;margin:-8px 0 24px;color:var(--ink);font-weight:500}.park i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--lit);color:#fff;font-style:normal;font-weight:700;font-size:19px;line-height:1}
+.faq p a{color:var(--lit);font-weight:600}.faq details{scroll-margin-top:110px}@media(max-width:900px){.faq details{scroll-margin-top:140px}}

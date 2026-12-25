@@ -129,7 +129,7 @@
   let answer; try { answer = localStorage.getItem(COUNT); } catch {}
   const count = () => { if (!live || $('#va')) return; window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; const s = document.createElement('script'); s.id = 'va'; s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.append(s); };
   const show = on => { ask.hidden = !on; document.body.classList.toggle('asking', on); if (on) document.body.style.setProperty('--ask', ask.offsetHeight + 'px'); };
-  if (answer === 'yes') count();
+  if (answer === 'yes') document.prerendering ? document.addEventListener('prerenderingchange', count, { once: true }) : count(); // a page made ready in advance is not a visit
   else if (answer !== 'no') {
     // on phones the question waits until the opening is over, so it does not cover the title and the booking button
     const due = () => { if (reel && innerWidth <= 900 && reel.nextElementSibling.getBoundingClientRect().top > innerHeight * .5) return; removeEventListener('scroll', due); show(true); };
@@ -214,6 +214,10 @@
     here.style.setProperty('--x', a.getBoundingClientRect().left - here.getBoundingClientRect().left + 'px'); here.style.setProperty('--w', a.offsetWidth + 'px');
   }));
   addEventListener('pageshow', home);
+
+  // a link to one question opens it
+  const open = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.matches('.faq details')) d.open = true; };
+  open(); addEventListener('hashchange', open);
 
   // Dental Guide: the myths are crossed out as they are read, and the drawing shows what happens after a tooth is lost.
   const jaw = $('#jaw');

@@ -1,6 +1,6 @@
 // All clinic facts and wording live here. Edit, then run: node src/build.mjs
 export const clinic = {
-  phone: '9895636317', landline: '0497 2796195', landlineIntl: '+914972796195',
+  phone: '9895636317', emergency: '8893321195', landline: '0497 2796195', landlineIntl: '+914972796195',
   email: 'smilenshinekannur@gmail.com', since: 2011,
   map: 'https://www.google.com/maps/search/?api=1&query=Smile+N+Shine+Dental+Clinic+Fathima+Complex+Kannadiparamba+Kannur',
   // minutes from midnight, India time. Sunday (0) is closed.
@@ -49,7 +49,7 @@ export const t = {
     f: { need: 'What do you need?', general: 'Check-up', day: 'Which day?', time: 'What time?', name: 'Your name', nameOpt: 'optional', send: 'Open in WhatsApp', note: 'This is a request. Your visit is fixed once the clinic replies.', prev: 'Your message', noTime: 'any time' },
     ses: ['Morning, 10 to 1', 'Afternoon, 2 to 6'], sesMsg: ['morning (10 am to 1 pm)', 'afternoon (2 pm to 6 pm)'],
     visitH: 'Hours and location', days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], closed: 'Closed', today: 'Today', tomorrow: 'Tomorrow', am: '10 am to 1 pm', pm: '2 pm to 6 pm',
-    directions: 'Find us on Google Maps', wa: 'WhatsApp and mobile', land: 'Landline', mail: 'Email', addr: 'Address',
+    directions: 'Find us on Google Maps', wa: 'WhatsApp and mobile', land: 'Landline', urgent: 'Emergency, Dr. Rakesh', parking: 'Parking available', mail: 'Email', addr: 'Address',
     st: { until: 'Open now, until {t}', later: 'Closed now, opens at {t}', next: 'Closed now, opens {d} at {t}' }, clock: { 600: '10 am', 780: '1 pm', 840: '2 pm', 1080: '6 pm' },
     msg: { hi: 'Hello Smile N Shine, I would like to book a visit.', need: 'For', day: 'Day', time: 'Time', name: 'Name' }, est: 'Est. 2011',
   },
@@ -67,7 +67,7 @@ export const t = {
     f: { need: 'എന്തിനാണ് വരുന്നത്?', general: 'പരിശോധന', day: 'ഏത് ദിവസം?', time: 'ഏത് സമയം?', name: 'പേര്', nameOpt: 'നിർബന്ധമില്ല', send: 'വാട്സാപ്പ് തുറക്കാം', note: 'ഇത് ഒരു അപേക്ഷ മാത്രമാണ്. ക്ലിനിക്കിൽ നിന്ന് മറുപടി ലഭിക്കുമ്പോൾ മാത്രമേ സമയം ഉറപ്പാകൂ.', prev: 'നിങ്ങളുടെ മെസേജ്', noTime: 'ഏത് സമയവും' },
     ses: ['രാവിലെ 10 – 1', 'ഉച്ചയ്ക്ക് 2 – 6'], sesMsg: ['രാവിലെ (10 – 1)', 'ഉച്ചയ്ക്ക് ശേഷം (2 – 6)'],
     visitH: 'പരിശോധന സമയവും സ്ഥലവും', days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'], closed: 'അവധി', today: 'ഇന്ന്', tomorrow: 'നാളെ', am: 'രാവിലെ 10 – 1', pm: 'ഉച്ചയ്ക്ക് 2 – 6',
-    directions: 'ഗൂഗിൾ മാപ്പിൽ കാണാം', wa: 'വാട്സാപ്പ്, മൊബൈൽ', land: 'ലാൻഡ്‌ലൈൻ', mail: 'ഇ-മെയിൽ', addr: 'വിലാസം',
+    directions: 'ഗൂഗിൾ മാപ്പിൽ കാണാം', wa: 'വാട്സാപ്പ്, മൊബൈൽ', land: 'ലാൻഡ്‌ലൈൻ', urgent: 'അടിയന്തര ആവശ്യങ്ങൾക്ക്, ഡോ. രാകേഷ്', parking: 'പാർക്കിംഗ് സൗകര്യമുണ്ട്', mail: 'ഇ-മെയിൽ', addr: 'വിലാസം',
     st: { until: 'ഇപ്പോൾ തുറന്നിരിക്കുന്നു, {t} വരെ', later: 'ഇപ്പോൾ അടച്ചിരിക്കുന്നു, {t}ക്ക് തുറക്കും', next: 'ഇപ്പോൾ അടച്ചിരിക്കുന്നു, {d} {t}ക്ക് തുറക്കും' }, clock: { 600: 'രാവിലെ 10 മണി', 780: '1 മണി', 840: '2 മണി', 1080: '6 മണി' },
     msg: { hi: 'നമസ്കാരം, സ്മൈൽ എൻ ഷൈനിൽ ഒരു അപ്പോയിന്റ്മെന്റ് വേണം.', need: 'ആവശ്യം', day: 'ദിവസം', time: 'സമയം', name: 'പേര്' }, est: 'EST. 2011',
   },
