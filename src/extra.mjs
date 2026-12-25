@@ -65,6 +65,9 @@ export const e = {
 };
 // what each stock photo shows
 export const alts = {
+  smile: ['A close view of a smile', 'ഒരു പുഞ്ചിരിയുടെ അടുത്ത കാഴ്ച'],
+  elder: ['An older woman in a sari and glasses, smiling', 'സാരിയും കണ്ണടയും ധരിച്ച് ചിരിക്കുന്ന പ്രായമായ സ്ത്രീ'],
+  desk: ['A woman smiling at her office desk', 'ഓഫീസിലെ മേശയ്ക്കരികിൽ ചിരിക്കുന്ന സ്ത്രീ'],
   xray: ['A dentist studying X-rays of teeth on a light panel', 'പല്ലിന്റെ എക്സ്റേ പരിശോധിക്കുന്ന ഡോക്ടർ'],
   endo: ['A dentist in a mask treating a patient', 'മാസ്ക് ധരിച്ച ഡോക്ടർ രോഗിയെ ചികിത്സിക്കുന്നു'],
   braces: ['Two models of teeth, one of them with braces', 'പല്ലുകളുടെ രണ്ട് മാതൃകകൾ, ഒന്നിൽ കമ്പിയിട്ടിരിക്കുന്നു'],

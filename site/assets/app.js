@@ -198,4 +198,35 @@
     const show = document.querySelector('.acts.go'), here = show && show.getBoundingClientRect().bottom > innerHeight * 1.5 ? show.querySelector('.now') : [...document.querySelectorAll('section[id],article[id]')].filter(s => !s.closest('.acts.go') && s.getBoundingClientRect().top < innerHeight / 2).pop();
     a.hash = here ? here.id : ''; leaving();
   }));
+
+  // The menu's highlight. It follows the pointer, and starts towards the page you pick at once, without waiting for that page to arrive.
+  const bar = $('.top nav'), ghost = $('.ghost'), links = [...bar.querySelectorAll('a')], here = $('.top [aria-current]');
+  const home = () => { if (here) { here.style.removeProperty('--x'); here.style.removeProperty('--w'); } };
+  if (matchMedia('(hover:hover)').matches) {
+    links.forEach(a => a.addEventListener('pointerenter', () => {
+      if (ghost.style.opacity !== '1') { ghost.style.transition = 'opacity .2s'; }
+      ghost.style.transform = `translateX(${a.offsetLeft}px)`; ghost.style.width = a.offsetWidth + 'px'; void ghost.offsetWidth; ghost.style.transition = ''; ghost.style.opacity = 1;
+    }));
+    bar.addEventListener('pointerleave', () => { ghost.style.opacity = 0; });
+  }
+  [...links, $('.contact')].forEach(a => a.addEventListener('click', ev => {
+    if (!here || a === here || here.parentElement !== bar || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    here.style.setProperty('--x', a.getBoundingClientRect().left - here.getBoundingClientRect().left + 'px'); here.style.setProperty('--w', a.offsetWidth + 'px');
+  }));
+  addEventListener('pageshow', home);
+
+  // Dental Guide: the myths are crossed out as they are read, and the drawing shows what happens after a tooth is lost.
+  const jaw = $('#jaw');
+  if (jaw) {
+    const lines = [...document.querySelectorAll('.myths li')], keys = [...jaw.querySelectorAll('button')], tell = jaw.querySelectorAll('.tell p');
+    const set = n => { jaw.dataset.at = n; jaw.style.setProperty('--at', n); keys.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); tell.forEach((p, i) => p.classList.toggle('on', i === n)); };
+    let own = false; keys.forEach((b, i) => b.addEventListener('click', () => { own = true; set(i); }));
+    if (!calm.matches && 'IntersectionObserver' in window) {
+      lines.forEach(l => l.classList.add('wait'));
+      const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); eye.unobserve(e.target); } }), { rootMargin: '0px 0px -28% 0px' });
+      lines.forEach(l => eye.observe(l));
+      const look = new IntersectionObserver(es => { if (es[0].isIntersecting) { look.disconnect(); setTimeout(() => { if (!own) set(1); }, 1100); } }, { threshold: .6 });
+      look.observe(jaw.querySelector('svg'));
+    }
+  }
 }

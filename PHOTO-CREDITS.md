@@ -21,6 +21,8 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `camp.webp` | Navy Medicine | https://images.unsplash.com/photo-1758205308172-fc864545dcf7 |
 | `lab.webp` | Chidera Faustina Okeke | https://images.unsplash.com/photo-1766297246931-7b861269dab0 |
 | `smile.webp` | Kamal Hoseinianzade | https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed |
+| `elder.webp` | Richard Saunders | https://images.unsplash.com/photo-1560885673-4e2f056f6e2a |
+| `desk.webp` | EqualStock | https://images.unsplash.com/photo-1741707040272-2f11cea5ff4c |
 
 ## Home page opening (`site/assets/open/`)
 
