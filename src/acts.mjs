@@ -18,7 +18,7 @@ export const acts = {
   lips: { size: [1829, 1742], fit: [2.95, 0.22, 1.62], shape: 'round' },
   mirror: { size: [992, 2036], fit: [1.6, -0.02, 1.95] },
   nadeem: { size: [1302, 1647], fit: [2.1, 0, 1.32] },
-  neethu: { size: [1271, 1851], fit: [2.05, 0.05, 1.65] },
+  neethu: { size: [1271, 1853], fit: [2.05, 0.05, 1.65] },
   rakesh: { size: [1581, 1581], fit: [2.55, 0.15, 1.21] },
   shabeer: { size: [1333, 1566], fit: [2.15, 0, 1.19] },
 };

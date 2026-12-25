@@ -23,11 +23,11 @@
       a.port.style.visibility = twin && i > k && t < 1 ? 'hidden' : '';
       a.img.style.transform = `translate3d(0,${((1 - q) * a.drop).toFixed(1)}px,0)`; if (a.free) a.img.style.opacity = q;
       a.word.style.transform = `translate3d(${((i === k ? -slide : 1 - slide) * W * 1.04).toFixed(1)}px,0,0)`;
-      if (a.tag) a.tag.style.opacity = i === k ? clamp(1 - t * 5) : clamp(t * 5 - 4);
+      if (a.tag) a.tag.style.opacity = i === k ? clamp(1 - t * 14) : clamp(t * 14 - 13);
     });
     if (still) return;
     show(first, clamp(1 - y / H * 3), 0);
-    says.forEach((el, n) => { const v = (y - tops[n]) / H, end = (n === arts.length - 1 ? 9 : (tops[n + 1] - tops[n]) / H) - 1; el.style.opacity = v < 0 ? clamp((v + .34) / .26) : clamp((end + .36 - v) / .22); });
+    says.forEach((el, n) => { const v = (y - tops[n]) / H, end = (n === arts.length - 1 ? 9 : (tops[n + 1] - tops[n]) / H) - 1; el.style.opacity = v < 0 ? clamp((v + .34) / .26) : clamp((end + (tall ? .2 : .36) - v) / (tall ? .14 : .22)); if (tall) { const box = arts[n].getBoundingClientRect(), lost = Math.max(0, -(box.bottom - el.offsetHeight)); el.style.transform = v > 0 && lost ? `translateY(${lost}px)` : ''; } });
     const c = (k + slide) % 3; noon.style.opacity = clamp(1 - Math.abs(c - 1)); dusk.style.opacity = clamp(1 - Math.abs(c - 2));
   };
   const frame = () => {
@@ -67,7 +67,8 @@
 
   // a link from another page lands on its treatment or specialty at once instead of flying past all the others
   arts.forEach((a, n) => a.addEventListener('focusin', e => { if (!still && e.target.matches(':focus-visible')) scrollTo({ top: film.getBoundingClientRect().top + scrollY + tops[n], behavior: 'instant' }); }));
-  const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!to) return; if (to.matches('details') && !to.open) to.firstElementChild.click(); to.scrollIntoView({ behavior: 'instant' }); };
+  const land = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!to) return; if (to.matches('details') && !to.open) to.firstElementChild.click(); (innerWidth > 900 && to.closest('.care') || to).scrollIntoView({ behavior: 'instant' }); };
+  addEventListener('hashchange', land);
   let moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(k => addEventListener(k, () => { moved = true; }, { once: true, passive: true }));
   land(); addEventListener('load', () => { if (!moved) land(); }); document.fonts?.ready.then(() => requestAnimationFrame(() => { if (!moved) land(); }));
 }
