@@ -11,12 +11,14 @@ export const acts = {
   film: { size: [1705, 1229], fit: [2.75, 0, 0.72], shape: 'free' },
   grin: { size: [1271, 1522], fit: [2.05, -0.03, 1.15] },
   hand: { size: [1116, 1903], fit: [1.8, -0.05, 1.73] },
+  jithin: { size: [1395, 1674], fit: [2.25, 0.12, 1.36] },
   jyothish: { size: [1271, 1713], fit: [2.05, 0, 1.42] },
   kavya: { size: [1209, 1827], fit: [1.95, 0, 1.61] },
   lakshmi: { size: [1519, 1519], fit: [2.45, -0.1, 1.11] },
   lips: { size: [1829, 1742], fit: [2.95, 0.22, 1.62], shape: 'round' },
   mirror: { size: [992, 2036], fit: [1.6, -0.02, 1.95] },
   nadeem: { size: [1302, 1647], fit: [2.1, 0, 1.32] },
+  neethu: { size: [1271, 1851], fit: [2.05, 0.05, 1.65] },
   rakesh: { size: [1581, 1581], fit: [2.55, 0.15, 1.21] },
   shabeer: { size: [1333, 1566], fit: [2.15, 0, 1.19] },
 };
@@ -35,8 +37,8 @@ export const treat = {
 // one entry for each clinic specialist, in the order the page shows them: their own photo and first name
 export const people = {
   8344: { act: 'rakesh', en: 'Rakesh', ml: 'രാകേഷ്' }, 15754: { act: 'kavya', en: 'Kavya', ml: 'കാവ്യ' }, 14644: { act: 'anjali', en: 'Anjali', ml: 'അഞ്ജലി' },
-  11237: { act: 'shabeer', en: 'Shabeer', ml: 'ഷബീർ' }, 19050: { act: 'lakshmi', en: 'Lakshmi', ml: 'ലക്ഷ്മി' }, 10008: { act: 'nadeem', en: 'Nadeem', ml: 'നദീം' },
-  15755: { act: 'jyothish', en: 'Jyothish', ml: 'ജ്യോതിഷ്' }, 16113: { act: 'arun', en: 'Arun', ml: 'അരുൺ' },
+  11237: { act: 'shabeer', en: 'Shabeer', ml: 'ഷബീർ' }, 19050: { act: 'lakshmi', en: 'Lakshmi', ml: 'ലക്ഷ്മി' }, 10008: { act: 'nadeem', en: 'Nadeem', ml: 'നദീം' }, 19025: { act: 'neethu', en: 'Neethu', ml: 'നീതു' },
+  15755: { act: 'jyothish', en: 'Jyothish', ml: 'ജ്യോതിഷ്' }, 16113: { act: 'arun', en: 'Arun', ml: 'അരുൺ' }, 11773: { act: 'jithin', en: 'Jithin', ml: 'ജിതിൻ' },
 };
-// Dr. Jithin has no photo yet, so his specialty shows a stock picture and its own word instead of his name
-export const noPhoto = { pedo: { act: 'grin', en: 'Children', ml: 'കുട്ടികൾ' } };
+// a specialty whose doctor has no photo yet shows a stock picture and its own word: { pedo: { act: 'grin', en: 'Children', ml: 'കുട്ടികൾ' } }
+export const noPhoto = {};

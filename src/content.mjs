@@ -9,13 +9,13 @@ export const clinic = {
 export const chief = { en: ['Dr. Rakesh V.K.P.', 'BDS, MDS', 'Oral Medicine & Radiology'], ml: ['ഡോ. രാകേഷ് വി.കെ.പി.', 'ബി.ഡി.എസ്, എം.ഡി.എസ്', 'ഓറൽ മെഡിസിൻ & റേഡിയോളജി'], reg: 8344 };
 // post: true shows the title exactly as given, without adding MDS in front
 export const consultants = [
-  { reg: 11773, mono: { en: 'JP', ml: 'ജി' }, en: ['Dr. Jithin P.M.', 'Pedodontist', "Children’s teeth"], ml: ['ഡോ. ജിതിൻ പി.എം.', 'കുട്ടികളുടെ സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 11773, photo: 'jithin', en: ['Dr. Jithin P.M.', 'Pedodontist', "Children’s teeth"], ml: ['ഡോ. ജിതിൻ പി.എം.', 'കുട്ടികളുടെ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 15754, photo: 'kavya', en: ['Dr. Kavya Maheeshan', 'Endodontist', 'Root canals'], ml: ['ഡോ. കാവ്യാ മഹീശൻ', 'റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 14644, photo: 'anjali', post: true, en: ['Dr. Anjali C.V.', 'Consultant Endodontist', 'Root canals'], ml: ['ഡോ. അഞ്ജലി സി.വി.', 'കൺസൾട്ടന്റ് റൂട്ട്കനാൽ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 11237, photo: 'shabeer', en: ['Dr. Shabeer Ali K.P.', 'Periodontist', 'Gums'], ml: ['ഡോ. ഷബീർ അലി കെ.പി.', 'മോണരോഗ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 19050, photo: 'lakshmi', en: ['Dr. Lakshmi Damodaran', 'Periodontist', 'Gums'], ml: ['ഡോ. ലക്ഷ്മി ദാമോദരൻ', 'മോണരോഗ സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 10008, photo: 'nadeem', en: ['Dr. Nadeem Abdul Rahman', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നദീം അബ്ദുൾ റഹ്‌മാൻ', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
-  { reg: 19025, mono: { en: 'NN', ml: 'നീ' }, en: ['Dr. Neethu N.P.', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നീതു എൻ.പി.', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
+  { reg: 19025, photo: 'neethu', en: ['Dr. Neethu N.P.', 'Prosthodontist', 'Replacement teeth'], ml: ['ഡോ. നീതു എൻ.പി.', 'കൃത്രിമ പല്ല് സ്പെഷ്യലിസ്റ്റ്', ''] },
   { reg: 15755, photo: 'jyothish', en: ['Dr. Jyothish K.', 'Oral & Maxillofacial Surgeon', 'Mouth and jaw surgery'], ml: ['ഡോ. ജ്യോതിഷ് കെ.', 'ഓറൽ സർജൻ', ''] },
   { reg: 16113, photo: 'arun', en: ['Dr. Arun P.', 'Orthodontist', 'Braces'], ml: ['ഡോ. അരുൺ പി.', 'ദന്തക്രമീകരണ സ്പെഷ്യലിസ്റ്റ്', ''] },
 ];
