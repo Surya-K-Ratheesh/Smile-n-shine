@@ -19,7 +19,7 @@
   };
   status(); setInterval(status, 30000);
 
-  const top = $('.top'), reel = $('#film'), sheet = $('.show + .over'), solid = () => top.classList.toggle('on', sheet ? (reel.classList.contains('still') ? reel.firstElementChild.getBoundingClientRect().bottom : sheet.getBoundingClientRect().top) < 60 : reel ? reel.getBoundingClientRect().bottom < 90 : scrollY > 24);
+  const top = $('.top'), reel = $('#film'), sheet = $('.show + .over'), solid = () => top.classList.toggle('on', sheet ? (reel.classList.contains('still') ? reel.querySelector('.sky').getBoundingClientRect().bottom : sheet.getBoundingClientRect().top) < 60 : reel ? reel.getBoundingClientRect().bottom < 90 : scrollY > 24);
   solid(); addEventListener('scroll', solid, { passive: true });
 
   // "What is bothering you?" On wide screens one answer always stays open beside the list.
@@ -195,7 +195,7 @@
 
   // Switching language keeps your place and whatever you had picked.
   document.querySelectorAll('a[lang]').forEach(a => a.addEventListener('click', () => {
-    const here = [...document.querySelectorAll('section[id],article[id]')].filter(s => s.getBoundingClientRect().top < innerHeight / 2).pop();
+    const show = document.querySelector('.acts.go'), here = show && show.getBoundingClientRect().bottom > innerHeight * 1.5 ? show.querySelector('.now') : [...document.querySelectorAll('section[id],article[id]')].filter(s => !s.closest('.acts.go') && s.getBoundingClientRect().top < innerHeight / 2).pop();
     a.hash = here ? here.id : ''; leaving();
   }));
 }
