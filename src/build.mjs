@@ -1,17 +1,22 @@
 // Builds every page of the site: node src/build.mjs
-import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { clinic as c, chief, consultants, allied, services, t as T } from './content.mjs';
 import { details, labels } from './details.mjs';
 import { specialties, x as X, imageFor, branchImage, needFor } from './specialties.mjs';
 import { site, updated, e as E, alts } from './extra.mjs';
 import { acts, treat, people, noPhoto } from './acts.mjs';
 import { emblem, icon, TOOTH } from './art.mjs';
+import { createHash } from 'node:crypto';
 import { guide, sources } from './guide.mjs';
+import { firstCss, firstLook, firstPut } from './first.mjs';
 const out = new URL('../site/', import.meta.url);
 // a real photo of the whole team, taken at the clinic, appears on Specialists as soon as this file exists (2400 px wide or more)
 const TEAM = existsSync(new URL('assets/people/team.webp', out));
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 const all = [chief, ...consultants], byReg = n => all.find(d => d.reg === n);
+// Every picture, style and script is asked for with a mark made from its contents, so browsers can keep it for good and still get a new one at once (vercel.json)
+const marks = {}, mark = f => marks[f] ??= createHash('md5').update(f === 'open' ? Buffer.concat(readdirSync(new URL('assets/open/', out)).sort().map(n => readFileSync(new URL('assets/open/' + n, out)))) : readFileSync(new URL('assets/' + f, out))).digest('hex').slice(0, 8);
+const marked = html => html.replace(/(["'(\s,|])((?:\.\.?\/)+|\/)assets\/([\w./-]+\.(?:webp|js|css))/g, (m, a, r, f) => `${a}${r}assets/${f}?v=${mark(f.startsWith('open/') ? 'open' : f)}`);
 const PAGES = { home: '', treatments: 'treatments/', specialists: 'specialists/', guide: 'guide/', visit: 'visit/', thanks: 'thanks/', privacy: 'privacy/', terms: 'terms/' };
 const INDEXED = Object.keys(PAGES).filter(k => k !== 'thanks');
 
@@ -22,10 +27,11 @@ const ahead = JSON.stringify({ prerender: [{ where: { href_matches: light3 }, ea
 // picture. The browser moves it, so it always ends exactly behind its word; only its colour is set here.
 const slide = `(place,lang)=>{
 const K='sns-from',NAME='::view-transition-group(mark)',root=document.documentElement;let store;try{store=sessionStorage}catch{return}
+if(store.getItem(K)||document.referrer.startsWith(location.origin+'/'))root.classList.add('inside');
 const pill=()=>{const a=document.querySelector('.top nav .sel');if(!a)return null;const s=getComputedStyle(a,'::before');return{backgroundColor:s.backgroundColor,boxShadow:s.boxShadow}};
 const hush=v=>v&&[v.ready,v.finished,v.updateCallbackDone].forEach(p=>p?.catch(()=>{}));
 addEventListener('pageswap',e=>{hush(e.viewTransition);try{store.setItem(K,JSON.stringify({place,lang,pill:pill()}))}catch{}});
-addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;hush(v);
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;hush(v);if(scrollY>innerHeight*.3)root.classList.remove('inside');
 let was={};try{was=JSON.parse(store.getItem(K))||{}}catch{}
 root.dataset.turn=was.lang&&(was.lang!==lang||was.place===place&&place>=0)?'lang':!was.lang||was.place<0||place<0?'rise':was.place<place?'next':'back';
 root.style.setProperty('--bar',innerWidth-root.clientWidth+'px');
@@ -80,11 +86,11 @@ const page = (lang, key) => {
 <dl><dt>${t.wa}</dt><dd><a href="tel:+91${c.phone}">98956 36317</a></dd><dt>${t.urgent}</dt><dd><a href="tel:+91${c.emergency}">88933 21195</a></dd><dt>${t.land}</dt><dd><a href="tel:${c.landlineIntl}">${c.landline}</a></dd><dt>${t.mail}</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd></dl></div></div></section>`;
 
   const body = {
-    home: () => `<section class="film" id="film"><div class="stage"><div class="scene"><img class="flatpic" src="${root}assets/open/still.webp" alt="" loading="lazy" width="2400" height="1350"><canvas id="open" data-words="${esc(JSON.stringify(x.words))}" role="img" aria-label="${esc(x.alt.home)}"></canvas>${load}</div>
+    home: () => `<section class="film" id="film"><div class="stage"><div class="scene"><img class="flatpic" src="${root}assets/open/still.webp" alt="" loading="lazy" width="2400" height="1350">${firstLook(x.words, root)}<canvas id="open" data-v="${mark('open')}" data-words="${esc(JSON.stringify(x.words))}" role="img" aria-label="${esc(x.alt.home)}"></canvas>${load}</div>
 <div class="cap c0"><h1>${x.h1}</h1><p>${x.lead}</p><div class="cta">${bookA()}${callA}</div><p class="status"><b id="status" hidden></b></p></div>
 <div class="cap c1"><div><h2>${x.film[0][0].replace(/<br>/g, ' ')}</h2><p>${x.film[0][1]}</p></div><a class="btn solid" href="${to('treatments')}">${x.film[0][2]}</a></div>
 <div class="cap c2"><h2 class="lit">${light(x.film[1][0])}</h2><p class="lit">${light(x.film[1][1])}</p><a class="btn pale" href="${to('specialists')}">${x.film[1][2]}</a></div>
-<p class="hint">${x.hint}</p></div></section>
+<p class="hint">${x.hint}</p></div></section>${firstPut(lang)}
 
 <section class="band over" id="find"><div class="wrap"><h2>${x.findH}</h2><div class="finder">${services.map((s, i) => `<details name="find"${i === 1 ? ' open' : ''}><summary><span>${esc(s[lang][2])}</span><i class="peek" aria-hidden="true"><img src="${root}assets/img/${imageFor[s.id]}-t.webp" alt="" width="112" height="112" loading="lazy" decoding="async"></i></summary><div class="ans">${photo(imageFor[s.id], seen(imageFor[s.id]), 1000, 1000, '(max-width:900px) 92vw, 54vw')}<div><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p><div class="by">${s.who.map(n => `<span class="face">${portrait(byReg(n), '48px', true)}</span>`).join('')}<p class="who">${esc(who(s))}</p></div>${bookA(s.id, 'btn solid', t.ask)}</div></div></details>`).join('')}</div></div></section>
 
@@ -159,16 +165,16 @@ ${small && !INDEXED.includes(key) ? '<meta name="robots" content="noindex">' : `
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}<br><a href="tel:+91${c.phone}">98956 36317</a><br><a href="mailto:${c.email}">${c.email}</a></p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav><p class="small"><a href="${to('privacy')}">${e.legal.privacy}</a><a href="${to('terms')}">${e.legal.terms}</a><button type="button" id="choice" hidden>${e.legal.choice}</button></p>${small || key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
 <a class="chat" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(t.msg.hi)}" target="_blank" rel="noopener" aria-label="${t.chat}" title="${t.chat}">${icon.chat}</a>
 <section class="ask" id="ask" aria-labelledby="askh" hidden><h2 id="askh">${e.ask.h}</h2><p>${e.ask.p} <a href="${to('privacy')}">${e.ask.more}</a></p><div><button type="button" class="btn" data-count="no">${e.ask.no}</button><button type="button" class="btn" data-count="yes">${e.ask.yes}</button></div></section>
-<script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${small || key === 'home' || key === 'guide' ? '' : `<script src="${root}assets/stage.js"></script>`}${key === 'home' || key === 'visit' ? `<link rel="modulepreload" href="${root}assets/${key === 'home' ? 'open' : 'hero'}.js"><script type="module">/* the heavy drawing waits until the page has finished sliding in */requestAnimationFrame(()=>{const go=()=>import('${root}assets/${key === 'home' ? 'open' : 'hero'}.js');document.documentElement.dataset.turn?addEventListener('settled',go,{once:true}):go()})</script>` : ''}</body></html>`;
+<script type="application/json" id="data">${JSON.stringify(client).replace(/</g, '\\u003c')}</script><script src="${root}assets/app.js"></script>${small || key === 'home' || key === 'guide' ? '' : `<script src="${root}assets/stage.js"></script>`}${key === 'home' || key === 'visit' ? `<link rel="modulepreload" href="${root}assets/${key === 'home' ? 'open' : 'hero'}.js"><script type="module">/* the heavy drawing waits until the page has finished sliding in */requestAnimationFrame(()=>{const go=()=>import('${root}assets/${key === 'home' ? 'open' : 'hero'}.js');document.documentElement.dataset.turn?addEventListener('settled',go,{once:true}):go()})</script>` : ''}${key === 'home' ? '' : `<script>/* Home's opening is fetched while you read, so it is there when you go to it */addEventListener('load',()=>setTimeout(()=>{if(navigator.connection?.saveData)return;for(const h of['${root}assets/open/man-s.webp',...matchMedia('(max-width:600px)').matches?[]:['${root}assets/open/man.webp'],'${root}assets/open.js']){const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.append(l)}},1200))</script>`}</body></html>`;
 };
+for (const f of ['app.js', 'stage.js']) writeFileSync(new URL('assets/' + f, out), readFileSync(new URL(f, import.meta.url)));
+writeFileSync(new URL('assets/style.css', out), ['menu-font.css', 'style.css'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('') + firstCss);
 for (const lang of ['en', 'ml']) for (const k in PAGES) {
   const dir = new URL((lang === 'ml' ? 'ml/' : '') + PAGES[k], out);
-  mkdirSync(dir, { recursive: true }); writeFileSync(new URL('index.html', dir), page(lang, k));
+  mkdirSync(dir, { recursive: true }); writeFileSync(new URL('index.html', dir), marked(page(lang, k)));
 }
 writeFileSync(new URL('assets/icon.svg', out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#121d44"/><path fill="#fff" transform="translate(7 -1) scale(.25)" d="${TOOTH}"/></svg>`);
-for (const f of ['app.js', 'stage.js']) writeFileSync(new URL('assets/' + f, out), readFileSync(new URL(f, import.meta.url)));
-writeFileSync(new URL('assets/style.css', out), ['menu-font.css', 'style.css'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join(''));
-writeFileSync(new URL('404.html', out), page('en', 'lost'));
+writeFileSync(new URL('404.html', out), marked(page('en', 'lost')));
 // Search engines may read robots.txt and the sitemap, but vercel.json still asks them not to list anything until the clinic has approved the site.
 writeFileSync(new URL('robots.txt', out), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 const at = (k, l) => `${site}/${l === 'ml' ? 'ml/' : ''}${PAGES[k]}`;

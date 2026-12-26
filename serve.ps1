@@ -18,7 +18,7 @@ while ($listener.IsListening) {
       $type = $types[[IO.Path]::GetExtension($file).ToLower()]
       if (-not $type) { $type = 'application/octet-stream' }
       $ctx.Response.ContentType = $type
-      $ctx.Response.Headers.Add('Cache-Control', 'no-cache')
+      $ctx.Response.Headers.Add('Cache-Control', $(if ($ctx.Request.Url.Query -like '*v=*' -or $path -like 'assets/fonts/*') { 'public, max-age=31536000, immutable' } else { 'no-cache' }))
       $ctx.Response.ContentLength64 = $bytes.Length
       if ($ctx.Request.HttpMethod -ne 'HEAD') { $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length) }
     } else {

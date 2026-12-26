@@ -1,9 +1,10 @@
 // The home page opening: one camera move, drawn with WebGL2 and driven by the scroll.
 import LOGO from './logo.mjs';
+import { pose, names } from './pose.mjs';
 const film = document.querySelector('.film'), stage = film.querySelector('.stage'), cv = document.querySelector('#open'), next = film.nextElementSibling;
 const top = document.querySelector('.top'), caps = [...film.querySelectorAll('.cap')], hint = film.querySelector('.hint'), words = JSON.parse(cv.dataset.words);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (calm) film.classList.add('still');
-const url = f => new URL('./open/' + f, import.meta.url).href;
+const url = f => new URL(`./open/${f}?v=${cv.dataset.v}`, import.meta.url).href;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, glide = (a, b, t) => a * (b / a) ** t; // glide: even-feeling zoom
 const span = (p, a, b) => clamp((p - a) / (b - a)), soft = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3, inout = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
 
@@ -102,7 +103,7 @@ function sky(sun, day, windowed) { const u = use('sky', I, full(), null, windowe
 function pic(t, x, y, w, h, a, z = 0, lift = 0, windowed = true) { const m = [w, 0, 0, 0, 0, h, 0, 0, 0, 0, 1, 0, x, y, z, 1], u = use('pic', m, [0, 0, 1, 1], t, windowed); g.uniform1f(u.a, a); g.uniform3f(u.lift, lift, 0, 0); go(); }
 
 // ---- the lead photo, in its own pixels: where its layers sit and where the mouth is
-const MAN = [1011, 105, 5277, 6150], FACE = [1950, 900, 3400, 2850], MOUTH = [2690, 1985], HEADTOP = 150;
+const MAN = [1011, 105, 5277, 6150], FACE = [1950, 900, 3400, 2850], MOUTH = [2690, 1985];
 // ---- the mosaic: corners on a 0..1 frame, [picture, corners, focus x, focus y, zoom]
 const WIDE = [
   ['scarf', [0, 0, .238, 0, .226, .5, 0, .468], .5, .42, 1.02], ['aligner', [0, .468, .226, .5, .214, 1, 0, 1], .5, .36, 1.25],
@@ -123,10 +124,8 @@ let L = {}, type = [];
 // where the mouth sits when the lead photo, drawn at scale s, just runs off the bottom of the screen; below 4000 the sweater was extended so there is always enough of it
 const floor = s => H / 2 + 14 - (MAN[3] - MOUTH[1]) * s;
 function layout() {
-  tall = W / H < .9; D = Math.max(W, H) * 1.3; const phone = innerWidth <= 900, foot = phone ? 64 + Math.max(0, H - innerHeight) : 0, short = !tall && H < 560, top = short ? 54 : phone ? 124 : 82;
-  if (tall) { const s = Math.min((H - foot - top) * .73 / 3850, W * 1.02 / 2100); L.s0 = s; L.mx = 0; L.my = Math.max(floor(s), H / 2 - foot - 2015 * s + 14); }
-  else { const s = Math.min(H * .84, W * .56) / (4000 - HEADTOP); L.s0 = s; L.mx = 0; L.my = H / 2 - 2015 * s + 14; }
-  stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = L.my - (MOUTH[1] - HEADTOP) * L.s0;
+  D = Math.max(W, H) * 1.3; const at = pose(W, H, innerWidth, innerHeight), { phone, foot, top, short } = at; tall = at.tall; L.at = at; L.s0 = at.s; L.mx = 0; L.my = at.my;
+  stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = at.head;
   caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0; const grid = tall && phone; const tiny = phone || short; L.edge = tiny ? 1.5 : 5; L.gap = tiny ? 1.5 : tall ? 2.5 : 4; L.shade = tiny ? [10, .16, 3] : [24, .3, 6];
   if (grid) { const room = H - (foot - 64) - top - cap - 46; fw = Math.min(W - 20, 640); fh = Math.min(fw * 1.42, room); const y0 = top + 12 + Math.max(0, (room - fh) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 16 + 'px'; }
   else if (tall) { fw = W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 20 + 'px'; }
@@ -142,12 +141,11 @@ function layout() {
 function setType() {
   type.forEach(t => g.deleteTexture(t.t)); const c = document.createElement('canvas'), x = c.getContext('2d'), fam = getComputedStyle(document.body).fontFamily, ml = document.documentElement.lang === 'ml', wt = 680;
   const probe = words.map(w => { x.font = `${wt} 100px ${fam}`; if ('letterSpacing' in x) x.letterSpacing = ml ? '0px' : '-5px'; return x.measureText(w).width / 100; });
-  const left = W / 2 - 900 * L.s0 - W * .035, size = tall ? Math.min((W - 36) / Math.max(...probe), (ml ? .125 : .17) * H) : Math.min(left * 1.06 / Math.max(...probe), H * .32);
+  const where = names(W, H, L.at, caps[0].offsetTop, probe, ml);
   type = words.map((w, i) => {
+    const { size, tw, x: cx, base } = where[i];
     const over = Math.min(1.5, 3600 / (size * R * probe[i])), px = size * R * over; x.font = `${wt} ${px}px ${fam}`; const cw = Math.ceil(probe[i] * px + px * .3), ch = Math.ceil(px * 1.6); c.width = cw; c.height = ch;
-    x.font = `${wt} ${px}px ${fam}`; if ('letterSpacing' in x) x.letterSpacing = ml ? '0px' : -.05 * px + 'px'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.fillText(w, px * .15, px * 1.1); const k = 1 / (R * over), tw = probe[i] * size;
-    const cx = tall ? (i ? W / 2 - 18 - tw / 2 : -W / 2 + 18 + tw / 2) : (i ? 1 : -1) * (W * .465 - tw / 2);
-    const roof = caps[0].offsetTop - H / 2 - size * (ml ? .32 : .16) - 14, base = tall ? -H / 2 + 124 + size * (ml ? .95 : .8) + i * size * (ml ? 1.12 : .8) : Math.min(roof, Math.max(L.head + size * (ml ? 1.05 : .95), -H / 2 + (H < 560 ? 60 : 96) + size * .8));
+    x.font = `${wt} ${px}px ${fam}`; if ('letterSpacing' in x) x.letterSpacing = ml ? '0px' : -.05 * px + 'px'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.fillText(w, px * .15, px * 1.1); const k = 1 / (R * over);
     return { t: texture(c), w: cw * k, h: ch * k, x: cx, y: base - size * .3, bx: -tw / 2 - size * .15, by: -size * .8 };
   });
 }
@@ -256,7 +254,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classLi
 
 (async () => {
   await Promise.all([load('man', matchMedia('(max-width:600px)').matches ? 'man-s.webp' : 'man.webp'), document.fonts.load(`680 100px Anek`, words.join('')).catch(() => {})]);
-  logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; fly = flown(); if (now > .05) intro = 0; stage.classList.add('live'); wake();
+  logo(); ready = true; new ResizeObserver(size).observe(stage); size(); now = want; end = wantEnd; fly = flown(); if (now > .05 || document.documentElement.classList.contains('inside')) intro = 0; /* the picture that is already there (first.mjs) is this one */ stage.classList.add('live'); wake();
   await Promise.all(['face', 'room', 'laugh', 'crown', 'scarf', 'braces', 'curl', 'aligner', 'grin'].map(n => load(n)));
   window.__hero = { set(p, q = 0, f) { now = want = p; end = wantEnd = q; fly = f ?? flown(); intro = sx = sy = mx = my = 0; res(fullR); draw(); }, time(n = 60) { const a = performance.now(); for (let i = 0; i < n; i++) { now = i / n; draw(); g.finish(); } return (performance.now() - a) / n; } };
 })().catch(e => { console.error(e); stage.classList.add('flat'); });
