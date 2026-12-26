@@ -22,12 +22,13 @@ const ahead = JSON.stringify({ prerender: [{ where: { href_matches: light3 }, ea
 // width and colour; left to itself the browser would stretch a picture of it, which makes it swell on the way.
 const slide = `(place,lang)=>{
 const K='sns-from',NAME='::view-transition-group(mark)',root=document.documentElement;let store;try{store=sessionStorage}catch{return}
-const pill=()=>{const a=document.querySelector('.top [aria-current]');if(!a)return null;const s=getComputedStyle(a,'::before');return{backgroundColor:s.backgroundColor,boxShadow:s.boxShadow}};
-addEventListener('pageswap',()=>{try{store.setItem(K,JSON.stringify({place,lang,pill:pill()}))}catch{}});
-addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;
+const pill=()=>{const a=document.querySelector('.top nav .sel');if(!a)return null;const s=getComputedStyle(a,'::before');return{backgroundColor:s.backgroundColor,boxShadow:s.boxShadow}};
+const hush=v=>v&&[v.ready,v.finished,v.updateCallbackDone].forEach(p=>p?.catch(()=>{}));
+addEventListener('pageswap',e=>{hush(e.viewTransition);try{store.setItem(K,JSON.stringify({place,lang,pill:pill()}))}catch{}});
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;hush(v);
 let was={};try{was=JSON.parse(store.getItem(K))||{}}catch{}
-root.dataset.turn=was.lang&&was.lang!==lang?'lang':!was.lang||was.place<0||place<0||was.place===place?'rise':was.place<place?'next':'back';
-v.ready.then(()=>{const now=pill(),old=was.pill,own=document.getAnimations().find(a=>a.effect.pseudoElement===NAME),t={duration:root.dataset.turn==='lang'?400:720,easing:'cubic-bezier(.45,.05,.1,1)',fill:'both',pseudoElement:NAME};
+root.dataset.turn=was.lang&&(was.lang!==lang||was.place===place&&place>=0)?'lang':!was.lang||was.place<0||place<0?'rise':was.place<place?'next':'back';
+v.ready.then(()=>{const now=pill(),old=was.pill,own=document.getAnimations().find(a=>a.effect.pseudoElement===NAME),t={duration:root.dataset.turn==='lang'?400:640,easing:'cubic-bezier(.45,.05,.1,1)',fill:'both',pseudoElement:NAME};
 if(!own||!now||!old){const one=now||old;if(one)root.animate([{...one,opacity:now?0:1},{...one,opacity:now?1:0}],{...t,duration:300});return}
 const f=own.effect.getKeyframes()[0],from={transform:f.transform,width:f.width,height:f.height};own.cancel();const c=getComputedStyle(root,NAME),to={transform:c.transform,width:c.width,height:c.height};
 root.animate([{transform:from.transform},{transform:to.transform}],t);root.animate([{width:from.width,height:from.height,...old},{width:to.width,height:to.height,...now}],t)},()=>{});
@@ -151,9 +152,9 @@ ${small && !INDEXED.includes(key) ? '<meta name="robots" content="noindex">' : `
  ${key === 'home' ? `<link rel="preload" href="${root}assets/open/man.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width:600.02px)"><link rel="preload" href="${root}assets/open/man-s.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width:600px)">` : key !== 'visit' ? '' : `<link rel="preload" href="${root}assets/3d/chair.glb" as="fetch" crossorigin>`}<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>${turn(place, lang)}</script><link rel="stylesheet" href="${root}assets/style.css"><script type="speculationrules">${ahead}</script><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body class="p-${key}${small ? ' p-small' : ' see'}"><a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="brand" href="${to('home')}" aria-label="${esc(t.name)}, ${x.home}">${emblem(t, 'h')}<b>${t.name}</b></a>
-<nav aria-label="${x.menu}">${nav.slice(0, 4).map(([k, l]) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}<i class="ghost" aria-hidden="true"></i></nav>
+<nav aria-label="${x.menu}">${nav.slice(0, 4).map(([k, l]) => `<a href="${to(k)}"${k === key ? ' class="sel" aria-current="page"' : ''}>${label(k, l)}</a>`).join('')}<i class="ghost" aria-hidden="true"></i><i class="rail" aria-hidden="true"><i></i></i></nav>
 <a class="lang" id="lang" href="${to(key, other)}" lang="${other}" aria-label="${t.otherLabel}">${icon.globe}${t.other}</a>
-<a class="contact" href="${to('visit')}"${key === 'visit' ? ' aria-current="page"' : ''}>${label('visit', x.nav[2])}</a></header>
+<a class="contact${key === 'visit' ? ' sel' : ''}" href="${to('visit')}"${key === 'visit' ? ' aria-current="page"' : ''}>${label('visit', x.nav[2])}</a></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="fb">${emblem(t, 'f')}<p><b>${t.name}</b><br>${t.kind}<br>${t.address.join(', ')}<br><a href="tel:+91${c.phone}">98956 36317</a><br><a href="mailto:${c.email}">${c.email}</a></p></div><nav aria-label="${t.name}">${nav.map(([k, l]) => `<a href="${to(k)}">${l}</a>`).join('')}<a href="${to(key, other)}" lang="${other}">${t.other}</a></nav><p class="small"><a href="${to('privacy')}">${e.legal.privacy}</a><a href="${to('terms')}">${e.legal.terms}</a><button type="button" id="choice" hidden>${e.legal.choice}</button></p>${small || key === 'visit' ? '' : `<p class="stock">${x.stock}</p>`}</div></footer>
 <a class="chat" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(t.msg.hi)}" target="_blank" rel="noopener" aria-label="${t.chat}" title="${t.chat}">${icon.chat}</a>

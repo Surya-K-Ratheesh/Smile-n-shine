@@ -199,15 +199,49 @@
     a.hash = here ? here.id : ''; leaving();
   }));
 
-  // The menu's highlight. A faint one follows the pointer.
-  const bar = $('.top nav'), ghost = $('.ghost'), links = [...bar.querySelectorAll('a')];
+  // The menu's highlight. It leaves for the page you pick the moment you pick it, and the page changes once it has arrived,
+  // so nothing that loads can disturb it. Its front edge leads by a few pixels and its back edge follows. A faint one follows the pointer.
+  const bar = $('.top nav'), ghost = $('.ghost'), rail = $('.rail i'), links = [...bar.querySelectorAll('a')], contact = $('.contact'), page = document.documentElement;
+  const chosen = () => $('.top .sel'), mark = a => { document.querySelectorAll('.top .sel').forEach(x => x.classList.remove('sel')); a?.classList.add('sel'); };
+  const edges = a => { const x = a.getBoundingClientRect(), y = rail.getBoundingClientRect(), more = parseFloat(getComputedStyle(bar).getPropertyValue('--ix')); const snap = v => Math.round(v * devicePixelRatio) / devicePixelRatio; return { l: snap(x.left - more) - y.left, r: y.right - snap(x.right + more) }; }, shape = e => `inset(0 ${e.r.toFixed(2)}px 0 ${e.l.toFixed(2)}px round 99px)`;
+  const spring = t => t <= 0 ? 0 : t >= 1 ? 1 : (1 - (1 + 7.2 * t) * Math.exp(-7.2 * t)) / (1 - 8.2 * Math.exp(-7.2)); // starts from rest, settles without a bounce
+  let trip = null, leave = 0, out = null;
+  const rest = () => { trip?.run.cancel(); trip?.fade?.cancel(); trip = null; page.classList.remove('moving'); }; // from here the chosen link draws it
+  const where = () => { const t = (performance.now() - trip.start) / trip.ms; return trip.at(Math.min(1, t)); };
+  const glide = to => { // to = the link it travels to. Returns how long that takes.
+    const old = trip ? where() : chosen() && chosen() !== contact ? edges(chosen()) : null, end = edges(to);
+    const from = old || { l: end.l + 14, r: end.r + 14 }, far = Math.abs(end.l - from.l), ms = Math.round(Math.min(380, 270 + far * .25)), right = end.l > from.l;
+    const lag = old ? Math.min(.06, 6 / (far + 1)) : 0;
+    const at = t => { const lead = spring(t / (1 - lag)), tail = spring((t - lag) / (1 - lag)); return { l: from.l + (end.l - from.l) * (right ? tail : lead), r: from.r + (end.r - from.r) * (right ? lead : tail) }; };
+    trip?.run.cancel(); trip?.fade?.cancel(); out?.cancel(); out = null;
+    const steps = Math.ceil(ms / 8), run = rail.animate(Array.from({ length: steps + 1 }, (_, i) => ({ clipPath: shape(at(i / steps)) })), { duration: ms, fill: 'both' });
+    const fade = old ? null : rail.animate({ opacity: [0, 1] }, { duration: 180, easing: 'ease-out' });
+    trip = { start: performance.now(), ms, at, run, fade }; const mine = trip;
+    page.classList.add('moving'); mark(to);
+    run.onfinish = () => { if (trip === mine) rest(); };
+    return ms;
+  };
   if (matchMedia('(hover:hover)').matches) {
     links.forEach(a => a.addEventListener('pointerenter', () => {
-      if (ghost.style.opacity !== '1') { ghost.style.transition = 'opacity .2s'; }
+      if (leave || a.classList.contains('sel')) { ghost.style.opacity = 0; return; }
+      if (ghost.style.opacity !== '1') ghost.style.transition = 'opacity .2s';
       ghost.style.transform = `translateX(${a.offsetLeft}px)`; ghost.style.width = a.offsetWidth + 'px'; void ghost.offsetWidth; ghost.style.transition = ''; ghost.style.opacity = 1;
     }));
     bar.addEventListener('pointerleave', () => { ghost.style.opacity = 0; });
   }
+  [...links, contact].forEach(a => a.addEventListener('click', ev => {
+    if (calm.matches || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button || a.classList.contains('sel') && !leave) return;
+    ev.preventDefault(); if (a.classList.contains('sel')) return;
+    clearTimeout(leave); ghost.style.opacity = 0;
+    let ms = 200;
+    if (a === contact) { // the button lights up, and the highlight fades where it stands
+      const now = chosen(); rest(); contact.classList.add('sel');
+      out = now?.animate({ opacity: [1, 0] }, { duration: 180, easing: 'ease-out', fill: 'both', pseudoElement: '::before' });
+    } else ms = glide(a);
+    leave = setTimeout(() => { rest(); mark(a); out?.cancel(); if (a.href === location.href.split('#')[0]) leave = 0; else location.href = a.href; }, ms); // back to this page after a change of mind: nothing to load
+  }));
+  // coming back with the browser's Back button: the page is shown again as it was left, so the highlight goes back to this page's link
+  addEventListener('pageshow', ev => { if (!ev.persisted) return; clearTimeout(leave); leave = 0; rest(); mark($('.top [aria-current]')); });
 
   // a link to one question opens it
   const open = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.matches('.faq details')) d.open = true; };
