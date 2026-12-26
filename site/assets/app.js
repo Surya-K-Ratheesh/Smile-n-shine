@@ -8,13 +8,13 @@
 
   const status = () => {
     const n = nowIST(), m = mins(n), day = n.getUTCDay(), el = $('#status');
-    let s = '';
+    let s = '', open = null;
     if (day) {
-      const open = D.sessions.find(([a, b]) => m >= a && m < b), later = D.sessions.find(([a]) => m < a);
+      open = D.sessions.find(([a, b]) => m >= a && m < b); const later = D.sessions.find(([a]) => m < a);
       s = open ? fill(D.st.until, { t: D.clock[open[1]] }) : later ? fill(D.st.later, { t: D.clock[later[0]] }) : '';
     }
     if (!s) s = fill(D.st.next, { d: day === 6 ? D.days[1] : D.tomorrow.toLowerCase(), t: D.clock[D.sessions[0][0]] });
-    if (el) { el.textContent = s; el.hidden = false; }
+    if (el) { el.textContent = s; el.classList.toggle('shut', !open); el.hidden = false; }
     document.querySelectorAll('tr[data-d]').forEach(r => r.classList.toggle('now', +r.dataset.d === day));
   };
   status(); setInterval(status, 30000);

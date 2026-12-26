@@ -150,7 +150,7 @@ ${here.map(s => `<article id="${s.id}" data-acts="${Math.max(1, s.who.filter(n =
   const place = nav.findIndex(([k]) => k === key);
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#dde2e7">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${small ? '#fdfeff' : '#5c99e6'}">
 ${small && !INDEXED.includes(key) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${full(key)}"><link rel="alternate" hreflang="en" href="${full(key, 'en')}"><link rel="alternate" hreflang="ml" href="${full(key, 'ml')}"><link rel="alternate" hreflang="x-default" href="${full(key, 'en')}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(t.name)}"><meta property="og:locale" content="${lang === 'ml' ? 'ml_IN' : 'en_IN'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${lost ? '' : `<meta property="og:url" content="${full(key)}">`}<meta property="og:image" content="${site}/assets/share-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(t.name + ', ' + e.og.join(' '))}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}favicon.ico" sizes="32x32"><link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png"><link rel="manifest" href="${root}site.webmanifest">
