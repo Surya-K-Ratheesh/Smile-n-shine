@@ -199,7 +199,7 @@
   const take = k => { try { const v = JSON.parse(sessionStorage.getItem(k)); sessionStorage.removeItem(k); return v; } catch {} };
   let leaving = () => {};
   // the thank-you page repeats the message that was just written
-  if ($('#sent')) { let m; try { m = JSON.parse(sessionStorage.getItem(SENT)); } catch {} if (m) { $('#sent').textContent = m.text; $('#again').href = m.href; $('#change').addEventListener('click', () => keep(KEY, m.form)); } }
+  if ($('#sent')) { let m; try { m = JSON.parse(sessionStorage.getItem(SENT)); } catch {} if (m) { $('#sent').textContent = m.text; if (/^https:\/\/wa\.me\/\d+\?text=/.test(m.href)) $('#again').href = m.href; $('#change').addEventListener('click', () => keep(KEY, m.form)); } }
   if (f) {
   // the next six open days
   const fmt = new Intl.DateTimeFormat(D.lang === 'ml' ? 'ml-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -216,10 +216,12 @@
   });
   $('#dayset').hidden = false;
 
-    const update = () => {
+  // Line breaks, control characters and marks that turn text around can't get into the message. Joiners stay: Malayalam needs them.
+  const clean = v => v.replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069\ufeff]+/g, ' ').trim().slice(0, 80);
+  const update = () => {
     const day = days[+f.day.value], m = mins(nowIST());
     f.querySelectorAll('[name=ses]').forEach(r => { r.disabled = day.today && m >= D.sessions[+r.value][1] - 30; if (r.disabled) r.checked = false; });
-    const ses = f.ses.value, who = $('#name').value.trim(), M = D.msg;
+    const ses = f.ses.value, who = clean($('#name').value), M = D.msg;
     const text = [M.hi, '', `${M.need}: ${D.needs[f.need.value] || D.general}`, `${M.day}: ${day.full}`, `${M.time}: ${ses === '' ? D.noTime : D.sesMsg[+ses]}`, who && `${M.name}: ${who}`].filter((x, i) => x || i === 1).join('\n');
     $('#bubble').textContent = text;
     $('#send').href = `https://wa.me/${D.phone}?text=${encodeURIComponent(text)}`;
@@ -227,7 +229,7 @@
   const choose = (name, v) => { const el = [...f.querySelectorAll(`[name=${name}]`)].find(r => r.value === v); if (el) el.checked = true; };
   const name = $('#name'), state = () => ({ need: f.need.value, day: f.day.value, ses: f.ses.value, name: name.value });
   const wrong = (el, box, text) => { $(box).textContent = text; if (el) el.toggleAttribute('aria-invalid', !!text); if (el && text) el.setAttribute('aria-invalid', 'true'); return !!text; };
-  const nameError = () => { const v = name.value.trim(); return !v ? D.err.name : /\p{L}/u.test(v) ? '' : D.err.letters; };
+  const nameError = () => { const v = clean(name.value); return !v ? D.err.name : /\p{L}/u.test(v) ? '' : D.err.letters; };
   f.addEventListener('input', () => { update(); if (name.hasAttribute('aria-invalid')) wrong(name, '#nameerr', nameError()); wrong(null, '#senderr', ''); });
   f.addEventListener('submit', e => { e.preventDefault(); $('#send').click(); });
   $('#send').addEventListener('click', e => {
@@ -241,7 +243,7 @@
   });
   document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { choose('need', a.dataset.need); update(); }));
   const s = take(KEY), n = take(NEED);
-  if (s) { ['need', 'day', 'ses'].forEach(k => choose(k, s[k])); $('#name').value = s.name; }
+  if (s) { ['need', 'day', 'ses'].forEach(k => choose(k, s[k])); $('#name').value = clean(String(s.name || '')); }
   if (n) choose('need', n);
   leaving = () => keep(KEY, state());
   update();

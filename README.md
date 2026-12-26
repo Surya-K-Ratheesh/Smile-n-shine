@@ -17,3 +17,4 @@
 ## Real team photo
 
 Save one wide photo of the whole team, taken at the clinic (2400 px wide or more), as `site/assets/people/team.webp` and run `node src/build.mjs`. The Specialists page then shows it across the full width.
+- **Security:** every page is sent with browser security rules (Content-Security-Policy and others) from `vercel.json`. The build works them out, so run it after changing any script and commit `vercel.json` too. A script, font, map or video from another website stays blocked until it is added to `policy` in `src/build.mjs`. Check the libraries with `npm audit` in `hero/`. Never put passwords or keys in this repository: it is public.

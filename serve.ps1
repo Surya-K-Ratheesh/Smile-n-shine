@@ -3,6 +3,8 @@ param([int]$Port = 8080)
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'site')) + [IO.Path]::DirectorySeparatorChar
 $types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.svg'='image/svg+xml'; '.woff2'='font/woff2'; '.webp'='image/webp'; '.png'='image/png'; '.jpg'='image/jpeg'; '.ico'='image/x-icon'; '.xml'='application/xml'; '.txt'='text/plain; charset=utf-8'; '.webmanifest'='application/manifest+json' }
+# the same browser security rules as on the live site
+$rules = @((Get-Content (Join-Path $PSScriptRoot 'vercel.json') -Raw -Encoding UTF8 | ConvertFrom-Json).headers | Where-Object { $_.source -eq '/(.*)' } | ForEach-Object { $_.headers })
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
@@ -10,6 +12,7 @@ Write-Host "Smile N Shine is running at http://localhost:$Port/  (close this win
 while ($listener.IsListening) {
   $ctx = $listener.GetContext()
   try {
+    foreach ($r in $rules) { $ctx.Response.Headers.Add($r.key, $r.value) }
     $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
     if ($path -eq '' -or $path.EndsWith('/')) { $path += 'index.html' }
     $file = [IO.Path]::GetFullPath((Join-Path $root $path))

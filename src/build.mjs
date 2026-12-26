@@ -180,4 +180,19 @@ writeFileSync(new URL('robots.txt', out), `User-agent: *\nAllow: /\n\nSitemap: $
 const at = (k, l) => `${site}/${l === 'ml' ? 'ml/' : ''}${PAGES[k]}`;
 writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${INDEXED.flatMap(k => ['en', 'ml'].map(l => `<url><loc>${at(k, l)}</loc>${['en', 'ml'].map(o => `<xhtml:link rel="alternate" hreflang="${o}" href="${at(k, o)}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
 writeFileSync(new URL('site.webmanifest', out), JSON.stringify({ name: 'Smile N Shine Dental Clinic', short_name: 'Smile N Shine', start_url: '/', display: 'browser', background_color: '#fdfeff', theme_color: '#121d44', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+// Browser security rules, sent with every page. Only the site's own files and the exact inline scripts written above may run, so
+// injected code does nothing. vercel.json is read by Vercel and by serve.ps1; run the build after any change to an inline script.
+const written = [...Object.keys(PAGES).flatMap(k => ['', 'ml/'].map(l => l + PAGES[k] + 'index.html')), '404.html'].map(f => readFileSync(new URL(f, out), 'utf8'));
+const inline = new Set(written.flatMap(h => [...h.matchAll(/<script(?![^>]*(?: src=|\/json|ld\+json))[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)));
+const policy = Object.entries({
+  'default-src': "'self'", 'object-src': "'none'", 'frame-src': "'none'", 'script-src': `'self' 'wasm-unsafe-eval' ${[...inline].sort().join(' ')}`, // wasm: unpacks the 3D chair
+  'style-src': "'self' 'unsafe-inline'", 'img-src': "'self' data: blob:", 'font-src': "'self' data:", 'connect-src': "'self' blob: data:",
+  'manifest-src': "'self'", 'form-action': "'self'", 'base-uri': "'none'", 'frame-ancestors': "'none'",
+}).map(e => e.join(' ')).join('; ');
+const rules = { 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': policy, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': ['accelerometer', 'camera', 'display-capture', 'geolocation', 'gyroscope', 'magnetometer', 'microphone', 'midi', 'payment', 'usb', 'browsing-topics'].map(f => f + '=()').join(', '),
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups' };
+const hosting = new URL('../vercel.json', import.meta.url), host = JSON.parse(readFileSync(hosting, 'utf8'));
+host.headers.find(h => h.source === '/(.*)').headers = Object.entries(rules).map(([key, value]) => ({ key, value }));
+writeFileSync(hosting, JSON.stringify(host, null, 2) + '\n');
 console.log(`Built ${Object.keys(PAGES).length * 2 + 1} pages`);

@@ -12,12 +12,41 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-0/nkWymTWHRc3Mdd4GugUrnyMg2ai3a/38xj9PYyuVo=' 'sha256-5Os/OKAAPYtVF1t0b0Ymm0sN8WkOmP0eHFJ1zX8tqPw=' 'sha256-AZxYjpqoPi5VgkiMzq8jwS20+o7fIrQkY23eu+o5nng=' 'sha256-GpmGsTv8d7Gm2C3zCuetZ8GEmraL228Z5I/t+t96NjE=' 'sha256-Ix46XgIBv95Scb4g+Cnq2b1pq9Lu/Fc9EO/pD5fMEvE=' 'sha256-J2maYXl/v42kxz97g+ZO7lSpwP5M3f/CGlgTSMsoWdc=' 'sha256-J5UvU41PTL4iWDx4iMnVnAO5gIs5qWayqVoouEr9bQM=' 'sha256-MjlhpolVZfUYCDI8jr+qv156uNOZiNkbb6BfjvPCIGc=' 'sha256-Mm8Xy/7ib8i9K/1plXQkCdc+dew5vwl4VjjrbtnJg/Y=' 'sha256-Tm2Diac2A2blbO8aKaZ0iMZtCzZNEpwteOsxJE8pSvg=' 'sha256-VCB1dFXqkccCelSIe18HeckF4ddHZ/vBmHzV08rwxNA=' 'sha256-Xc2kfNd5RsOlioOuqblZvaMq9kQFWXTpIDBcmv5YGFI=' 'sha256-cfqhIww/7rGaeHcQAMmrlbtJoWysDJi3jPCicvfBlvU=' 'sha256-fLjn0B7wCoArPcVdQKWrylKaYVGT88k3PDxPV88Ykus=' 'sha256-iE9a+dr2rIg0W+ryKlBVKNklmCIfkzTPoCEBHYzyRuo=' 'sha256-jJVux6Aw1ShnydiAmOudYTRJdPUeF+9NduASsycHblw=' 'sha256-lyL6zMum7XD5T9K3kxNZYsKRTEG4vcTTaSAwnwwrhPg=' 'sha256-sI9l7i4fcx7RCw1cRRW2sThj6lbio7EUTgZSlY1oLWI=' 'sha256-uw5RZWwq1+faE5w6TC18fZdHBpBqx50Mtm4KKXj98TA=' 'sha256-vO/TN/K91lSZ8bd+sNbRL4ecyqRIljG4J04K0ULbm7Y=' 'sha256-xFLw+VBUGx75TiBo9dPjRqSGTdUnZo3D2RHpnGq+IFM=' 'sha256-z+kvAd8LgOXvqRozVHIvzVbwp8mR/DaQoX6RIvWyKIg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
         }
       ]
     },
     {
       "source": "/assets/(.*)",
-      "has": [{ "type": "query", "key": "v" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
       "headers": [
         {
           "key": "Cache-Control",
