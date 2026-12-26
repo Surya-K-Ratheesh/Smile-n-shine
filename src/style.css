@@ -295,3 +295,10 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media(max-width:350px){:is(.thanks,.ans) .btn{padding-inline:14px;font-size:15px;gap:8px}}
 /* room for the tallest answer beside the list, so nothing below it moves or comes too close */
 @media(min-width:901px){:lang(ml) .finder{min-height:725px}.finder.kinds{min-height:785px}:lang(ml) .finder.kinds{min-height:865px}}@media(min-width:901px) and (max-width:1000px){:lang(ml) .finder.kinds{min-height:920px}}
+/* the list beside its photo: a gliding marker, and words that follow the photo in */
+.hand summary:focus-visible{outline:0}
+@media(min-width:901px){.finder summary{padding-right:28px}.finder summary>span{display:block;transition:transform .5s cubic-bezier(.3,.7,.1,1)}.finder summary:hover{text-decoration:none}.live :not(.sel)>summary:hover>span{transform:translateX(8px)}.finder summary{transition:color .3s}
+.live [open]>summary{font-weight:450;color:var(--ink)}.live .sel>summary,.live summary:hover{color:var(--lit)}
+.live:has(.sel)::before{content:"";position:absolute;left:-20px;top:0;width:4px;height:calc(var(--h) - 28px);border-radius:4px;background:var(--lit);transform:translateY(calc(var(--y) + 14px));transition:transform .6s cubic-bezier(.3,.7,.1,1),height .6s cubic-bezier(.3,.7,.1,1)}
+.live details:not(.on)>.ans{pointer-events:none}.live .ans>div>*{opacity:0;transform:translateY(18px);transition:opacity .16s,transform 0s .16s}.live .on>.ans>div>*{opacity:1;transform:none;transition:opacity .45s var(--in),transform .7s cubic-bezier(.2,.7,.1,1) var(--in);--in:.2s}.live .on>.ans>div>:nth-child(2){--in:.26s}.live .on>.ans>div>:nth-child(3){--in:.32s}.live .on>.ans>div>:nth-child(n+4){--in:.38s}}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.finder summary>span,.live::before,.live .ans>div>*,.live .on>.ans>div>*{transition:none!important}}

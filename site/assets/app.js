@@ -28,10 +28,58 @@
   const rows = [...document.querySelectorAll('.finder details')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   let settle = null;
   rows.forEach(d => { d.removeAttribute('name'); d.classList.toggle('on', d.open); });
+  // Beside the list, the new photo slides over the last one from the side of the list it sits on, its words follow, and a
+  // marker glides to the chosen name. Changing your mind halfway turns the photos around from where they are.
+  const finder = $('.finder'), slides = new Map(), photoOf = r => r.lastElementChild.firstElementChild, level = r => +r.lastElementChild.style.zIndex;
+  let picked = rows.find(r => r.open), asked = 0, layer = 0;
+  const point = () => {
+    rows.forEach(r => r.classList.toggle('sel', r === picked));
+    if (picked) { const s = picked.firstElementChild; finder.style.setProperty('--y', s.offsetTop + 'px'); finder.style.setProperty('--h', s.offsetHeight + 'px'); }
+  };
+  const close = r => { slides.get(r)?.cancel(); slides.delete(r); r.open = false; r.classList.remove('on'); };
+  const turn = (slide, rate) => { slide.updatePlaybackRate(rate); slide.play(); };
+  const swap = async d => {
+    if (d === picked) return;
+    const down = !picked || rows.indexOf(d) > rows.indexOf(picked), mine = ++asked, photo = photoOf(d);
+    picked = d; point();
+    if (!d.open && !photo.complete) {
+      photo.loading = 'eager';
+      await Promise.race([photo.decode().catch(() => {}), new Promise(r => setTimeout(r, 600))]);
+      if (mine !== asked) return;
+    }
+    if (d.open) rows.forEach(r => { const slide = slides.get(r); if (slide && level(r) >= level(d)) turn(slide, r === d ? 1 : -1); });
+    else {
+      d.open = true; d.lastElementChild.style.zIndex = ++layer; void d.offsetWidth;
+      if (!calm.matches) {
+        const h = photo.offsetHeight, s = h * .18, r = getComputedStyle(photo).borderRadius;
+        const slide = photo.animate([
+          { transform: `translateY(${down ? s : -s}px)`, clipPath: down ? `inset(${h - s}px 0 ${s}px round ${r})` : `inset(${s}px 0 ${h - s}px round ${r})` },
+          { transform: 'none', clipPath: `inset(0px 0 0px round ${r})` },
+        ], { duration: 760, easing: 'cubic-bezier(.45,.05,.1,1)', fill: 'backwards' });
+        slides.set(d, slide);
+        slide.onfinish = () => {
+          if (slide.playbackRate < 0) return close(d);
+          slides.delete(d); rows.forEach(r => { if (r !== d && r.open && level(r) < level(d)) close(r); });
+        };
+      }
+    }
+    rows.forEach(r => r.classList.toggle('on', r === d));
+    if (calm.matches) rows.forEach(r => { if (r !== d) close(r); });
+  };
+  if (finder) {
+    const wide = matchMedia('(min-width:901px)');
+    finder.classList.add('live');
+    new ResizeObserver(() => { if (wide.matches && !slides.size) picked = rows.find(r => r.classList.contains('on')); point(); }).observe(finder);
+    // The photos are fetched just before the list comes into view, so none of them arrives late.
+    new IntersectionObserver((es, io) => { if (wide.matches && es.some(e => e.isIntersecting)) { io.disconnect(); rows.forEach(r => { photoOf(r).loading = 'eager'; }); } }, { rootMargin: '600px' }).observe(finder);
+    // The keyboard outline belongs to the keyboard: a click, even followed by a shortcut key, doesn't draw it.
+    finder.addEventListener('pointerdown', () => finder.classList.add('hand'));
+    addEventListener('keydown', e => { if (['Tab', 'Enter', ' '].includes(e.key)) finder.classList.remove('hand'); });
+  }
   const pick = d => {
     if (settle) settle();
-    const wide = innerWidth > 900, was = rows.find(r => r.open && r !== d), opening = !d.open;
-    if (wide) { if (opening) { d.open = true; d.classList.add('on'); if (was) { was.open = false; was.classList.remove('on'); } } return; }
+    if (innerWidth > 900) return swap(d);
+    const was = rows.find(r => r.open && r !== d), opening = !d.open;
     const row = d.firstElementChild, box = r => r.lastElementChild, from = row.getBoundingClientRect().top;
     const shut = opening ? was : d, h0 = shut ? box(shut).offsetHeight : 0;
     if (opening) d.open = true;
