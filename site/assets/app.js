@@ -172,6 +172,13 @@
   // pictures that are still on their way shimmer until they arrive
   document.querySelectorAll('img[loading=lazy]').forEach(i => { if (i.complete) return; i.classList.add('wait'); ['load', 'error'].forEach(k => i.addEventListener(k, () => i.classList.remove('wait'), { once: true })); });
 
+  // On Home the round WhatsApp button comes in once the opening's own "Book on WhatsApp" has faded or scrolled away.
+  const round = $('.chat.wait'), words = $('.c0');
+  if (round) {
+    const book = words.querySelector('.btn'), look = () => { const r = book.getBoundingClientRect(); round.classList.toggle('wait', r.height > 0 && r.bottom > 0 && (words.style.opacity || 1) > .02); };
+    new MutationObserver(look).observe(words, { attributes: true, attributeFilter: ['style'] }); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
+  }
+
   // Visitor counts: nothing is loaded until the visitor says yes, and the answer can be changed from the footer.
   const ask = $('#ask'), again = $('#choice'), COUNT = 'sns-count', live = /\.vercel\.app$/.test(location.hostname) || !/^(localhost|127\.|\[)/.test(location.hostname);
   let answer; try { answer = localStorage.getItem(COUNT); } catch {}
