@@ -18,6 +18,7 @@ All photos are from Unsplash, under the Unsplash License (https://unsplash.com/l
 | `crown.webp` | Elena Mozhvilo | https://images.unsplash.com/photo-1590424693420-634a0b0b782c |
 | `child.webp` | Nate Johnston | https://images.unsplash.com/photo-1631051103633-24959376b92d |
 | `grin.webp` | Nandu Vasudevan | https://images.unsplash.com/photo-1634364120933-83f88b2d2e04 |
+| `acts/happy.webp` | Christian Agbede | https://images.unsplash.com/photo-1777421025415-d5203e684dbf |
 | `camp.webp` | Navy Medicine | https://images.unsplash.com/photo-1758205308172-fc864545dcf7 |
 | `lab.webp` | Chidera Faustina Okeke | https://images.unsplash.com/photo-1766297246931-7b861269dab0 |
 | `smile.webp` | Kamal Hoseinianzade | https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed |

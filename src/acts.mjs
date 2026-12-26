@@ -9,7 +9,7 @@ export const acts = {
   child: { size: [1085, 1421], fit: [1.75, 0, 0.99] },
   dentist: { size: [1426, 1251], fit: [2.3, 0.0, 1.02] },
   film: { size: [1705, 1229], fit: [2.75, 0, 0.72], shape: 'free' },
-  grin: { size: [1674, 1267], fit: [2.7, -0.12, 1.02] },
+  grin: { size: [1271, 1522], fit: [2.05, -0.03, 1.15] },
   hand: { size: [1116, 1903], fit: [1.8, -0.05, 1.73] },
   jithin: { size: [1395, 1674], fit: [2.25, 0.12, 1.36] },
   jyothish: { size: [1271, 1713], fit: [2.05, 0, 1.42] },
