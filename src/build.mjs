@@ -18,8 +18,22 @@ const INDEXED = Object.keys(PAGES).filter(k => k !== 'thanks');
 // Pages are made ready while the pointer rests on their link. The three light ones are fully drawn in advance; the two with heavy drawing are only fetched.
 const light3 = ['treatments', 'specialists', 'guide'].map(k => `/*${PAGES[k]}*`);
 const ahead = JSON.stringify({ prerender: [{ where: { href_matches: light3 }, eagerness: 'moderate' }], prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/assets/*', ...light3] } }] }, eagerness: 'moderate' }] });
+// Runs in the head of every page, before anything is drawn. The menu's highlight is drawn as a real shape that moves and changes
+// width and colour; left to itself the browser would stretch a picture of it, which makes it swell on the way.
+const slide = `(place,lang)=>{
+const K='sns-from',NAME='::view-transition-group(mark)',root=document.documentElement;let store;try{store=sessionStorage}catch{return}
+const pill=()=>{const a=document.querySelector('.top [aria-current]');if(!a)return null;const s=getComputedStyle(a,'::before');return{backgroundColor:s.backgroundColor,boxShadow:s.boxShadow}};
+addEventListener('pageswap',()=>{try{store.setItem(K,JSON.stringify({place,lang,pill:pill()}))}catch{}});
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;
+let was={};try{was=JSON.parse(store.getItem(K))||{}}catch{}
+root.dataset.turn=was.lang&&was.lang!==lang?'lang':!was.lang||was.place<0||place<0||was.place===place?'rise':was.place<place?'next':'back';
+v.ready.then(()=>{const now=pill(),old=was.pill,own=document.getAnimations().find(a=>a.effect.pseudoElement===NAME),t={duration:root.dataset.turn==='lang'?400:720,easing:'cubic-bezier(.45,.05,.1,1)',fill:'both',pseudoElement:NAME};
+if(!own||!now||!old){const one=now||old;if(one)root.animate([{...one,opacity:now?0:1},{...one,opacity:now?1:0}],{...t,duration:300});return}
+const f=own.effect.getKeyframes()[0],from={transform:f.transform,width:f.width,height:f.height};own.cancel();const c=getComputedStyle(root,NAME),to={transform:c.transform,width:c.width,height:c.height};
+root.animate([{transform:from.transform},{transform:to.transform}],t);root.animate([{width:from.width,height:from.height,...old},{width:to.width,height:to.height,...now}],t)},()=>{});
+const end=()=>{delete root.dataset.turn;dispatchEvent(new Event('settled'))};v.finished.then(end,end)})}`;
 // Which way the next page slides in: it follows the menu. The page being left notes its place, and the new page reads it.
-const turn = (place, lang) => `(()=>{const me='${place},${lang}',K='sns-from';let s;try{s=sessionStorage}catch{return}addEventListener('pageswap',()=>{try{s.setItem(K,me)}catch{}});addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;const [p,l]=(s.getItem(K)||'').split(','),h=document.documentElement;h.dataset.turn=l&&l!=='${lang}'?'lang':+p<0||${place}<0||+p===${place}||!l?'rise':+p<${place}?'next':'back';v.ready.then(()=>{const a=document.getAnimations().find(a=>a.effect.pseudoElement==='::view-transition-group(mark)');if(!a)return;const f=a.effect.getKeyframes(),o={...a.effect.getTiming(),pseudoElement:'::view-transition-group(mark)'},r=document.documentElement;if(f.length<2||!f[0].transform)return;const z=f[f.length-1];r.animate([{transform:f[0].transform},{transform:z.transform==='none'||!z.transform?getComputedStyle(r,o.pseudoElement).transform:z.transform}],o);r.animate([{width:f[0].width},{width:z.width||getComputedStyle(r,o.pseudoElement).width}],o);a.cancel()},()=>{});const end=()=>{delete h.dataset.turn;dispatchEvent(new Event('settled'))};v.ready.catch(()=>{});v.finished.then(end,end)})})()`;
+const turn = (place, lang) => `(${slide})(${place},'${lang}')`;
 const page = (lang, key) => {
   const t = T[lang], x = X[lang], e = E[lang], g = guide[lang], lost = key === 'lost', small = lost || ['thanks', 'privacy', 'terms'].includes(key), other = lang === 'ml' ? 'en' : 'ml';
   const root = lost ? '/' : '../'.repeat((lang === 'ml' ? 1 : 0) + (key === 'home' ? 0 : 1)) || './';

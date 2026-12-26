@@ -199,9 +199,8 @@
     a.hash = here ? here.id : ''; leaving();
   }));
 
-  // The menu's highlight. It follows the pointer, and starts towards the page you pick at once, without waiting for that page to arrive.
-  const bar = $('.top nav'), ghost = $('.ghost'), links = [...bar.querySelectorAll('a')], here = $('.top [aria-current]');
-  const home = () => { if (here) { here.style.removeProperty('--x'); here.style.removeProperty('--w'); } };
+  // The menu's highlight. A faint one follows the pointer.
+  const bar = $('.top nav'), ghost = $('.ghost'), links = [...bar.querySelectorAll('a')];
   if (matchMedia('(hover:hover)').matches) {
     links.forEach(a => a.addEventListener('pointerenter', () => {
       if (ghost.style.opacity !== '1') { ghost.style.transition = 'opacity .2s'; }
@@ -209,11 +208,6 @@
     }));
     bar.addEventListener('pointerleave', () => { ghost.style.opacity = 0; });
   }
-  [...links, $('.contact')].forEach(a => a.addEventListener('click', ev => {
-    if (!here || a === here || here.parentElement !== bar || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
-    here.style.setProperty('--x', a.getBoundingClientRect().left - here.getBoundingClientRect().left + 'px'); here.style.setProperty('--w', a.offsetWidth + 'px');
-  }));
-  addEventListener('pageshow', home);
 
   // a link to one question opens it
   const open = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.matches('.faq details')) d.open = true; };
