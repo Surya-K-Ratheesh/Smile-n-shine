@@ -225,7 +225,7 @@ function draw() {
   top.classList.toggle('glass', p > (tall ? .035 : .1) || end > 0);
   // words
   const when = [[-1, -1, .035, .1], [.52, .57, .675, .71], [.885, .9, 2, 3]];
-  caps.forEach((c, i) => { const [a, b, d, f] = when[i], o = Math.min(i ? span(p, a, b) : 1, 1 - span(p, d, f)) * (i ? 1 : clamp(e * 2 - .8)); c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden'; c.style.setProperty('--y', `${((p < d ? 1 - o : o - 1) * 36).toFixed(1)}px`); });
+  caps.forEach((c, i) => { const [a, b, d, f] = when[i], o = Math.min(i ? span(p, a, b) : 1, 1 - span(p, d, f)); /* the first words are there before the drawing, and stay */ c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden'; c.style.setProperty('--y', `${((p < d ? 1 - o : o - 1) * 36).toFixed(1)}px`); });
   lit.forEach((s, i) => { s.style.opacity = calm ? 1 : mix(.16, 1, span(p, .895 + i / lit.length * .075, .915 + i / lit.length * .075)); });
   if (hint) hint.style.opacity = 1 - span(p, 0, .04);
   stage.style.transform = end > .001 ? `scale(${1 - .06 * end})` : ''; stage.style.borderRadius = end > .001 ? `${28 * end}px` : '';

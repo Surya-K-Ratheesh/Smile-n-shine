@@ -18,8 +18,8 @@ const INDEXED = Object.keys(PAGES).filter(k => k !== 'thanks');
 // Pages are made ready while the pointer rests on their link. The three light ones are fully drawn in advance; the two with heavy drawing are only fetched.
 const light3 = ['treatments', 'specialists', 'guide'].map(k => `/*${PAGES[k]}*`);
 const ahead = JSON.stringify({ prerender: [{ where: { href_matches: light3 }, eagerness: 'moderate' }], prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/assets/*', ...light3] } }] }, eagerness: 'moderate' }] });
-// Runs in the head of every page, before anything is drawn. The menu's highlight is drawn as a real shape that moves and changes
-// width and colour; left to itself the browser would stretch a picture of it, which makes it swell on the way.
+// Runs in the head of every page, before anything is drawn. The menu's highlight is a real shape (see style.css), not a stretched
+// picture. The browser moves it, so it always ends exactly behind its word; only its colour is set here.
 const slide = `(place,lang)=>{
 const K='sns-from',NAME='::view-transition-group(mark)',root=document.documentElement;let store;try{store=sessionStorage}catch{return}
 const pill=()=>{const a=document.querySelector('.top nav .sel');if(!a)return null;const s=getComputedStyle(a,'::before');return{backgroundColor:s.backgroundColor,boxShadow:s.boxShadow}};
@@ -28,11 +28,11 @@ addEventListener('pageswap',e=>{hush(e.viewTransition);try{store.setItem(K,JSON.
 addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;hush(v);
 let was={};try{was=JSON.parse(store.getItem(K))||{}}catch{}
 root.dataset.turn=was.lang&&(was.lang!==lang||was.place===place&&place>=0)?'lang':!was.lang||was.place<0||place<0?'rise':was.place<place?'next':'back';
+root.style.setProperty('--bar',innerWidth-root.clientWidth+'px');
 v.ready.then(()=>{const now=pill(),old=was.pill,own=document.getAnimations().find(a=>a.effect.pseudoElement===NAME),t={duration:root.dataset.turn==='lang'?400:640,easing:'cubic-bezier(.45,.05,.1,1)',fill:'both',pseudoElement:NAME};
 if(!own||!now||!old){const one=now||old;if(one)root.animate([{...one,opacity:now?0:1},{...one,opacity:now?1:0}],{...t,duration:300});return}
-const f=own.effect.getKeyframes()[0],from={transform:f.transform,width:f.width,height:f.height};own.cancel();const c=getComputedStyle(root,NAME),to={transform:c.transform,width:c.width,height:c.height};
-root.animate([{transform:from.transform},{transform:to.transform}],t);root.animate([{width:from.width,height:from.height,...old},{width:to.width,height:to.height,...now}],t)},()=>{});
-const end=()=>{delete root.dataset.turn;dispatchEvent(new Event('settled'))};v.finished.then(end,end)})}`;
+root.animate([old,now],t)},()=>{});
+const end=()=>{delete root.dataset.turn;root.style.removeProperty('--bar');dispatchEvent(new Event('settled'))};v.finished.then(end,end)})}`;
 // Which way the next page slides in: it follows the menu. The page being left notes its place, and the new page reads it.
 const turn = (place, lang) => `(${slide})(${place},'${lang}')`;
 const page = (lang, key) => {
@@ -166,7 +166,8 @@ for (const lang of ['en', 'ml']) for (const k in PAGES) {
   mkdirSync(dir, { recursive: true }); writeFileSync(new URL('index.html', dir), page(lang, k));
 }
 writeFileSync(new URL('assets/icon.svg', out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#121d44"/><path fill="#fff" transform="translate(7 -1) scale(.25)" d="${TOOTH}"/></svg>`);
-for (const f of ['style.css', 'app.js', 'stage.js']) writeFileSync(new URL('assets/' + f, out), readFileSync(new URL(f, import.meta.url)));
+for (const f of ['app.js', 'stage.js']) writeFileSync(new URL('assets/' + f, out), readFileSync(new URL(f, import.meta.url)));
+writeFileSync(new URL('assets/style.css', out), ['menu-font.css', 'style.css'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join(''));
 writeFileSync(new URL('404.html', out), page('en', 'lost'));
 // Search engines may read robots.txt and the sitemap, but vercel.json still asks them not to list anything until the clinic has approved the site.
 writeFileSync(new URL('robots.txt', out), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);

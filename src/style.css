@@ -8,7 +8,7 @@
 /* Only movement and transparency are animated, so the graphics card does all the work and nothing is repainted on the way. */
 ::view-transition{background:#0d1534}::view-transition-image-pair(root){isolation:auto}
 ::view-transition-group(*){animation-duration:.64s;animation-timing-function:cubic-bezier(.32,.72,0,1)}::view-transition-group(root){animation:none}
-::view-transition-group(mark){border-radius:999px;background:#fff}::view-transition-old(mark),::view-transition-new(mark){display:none}
+::view-transition-new(root),::view-transition-old(root){clip-path:inset(0 var(--bar,0px) 0 0)}::view-transition-group(mark){border-radius:999px;background:#fff}::view-transition-old(mark),::view-transition-new(mark){display:none}
 /* always beneath the words and the Contact Us button, whichever way it travels */
 ::view-transition-group(contact){z-index:1}::view-transition-group(t-home),::view-transition-group(t-treatments),::view-transition-group(t-specialists),::view-transition-group(t-guide),::view-transition-group(t-visit),::view-transition-group(lang){z-index:2}::view-transition-group(ask),::view-transition-group(chat){z-index:3}
 ::view-transition-old(root),::view-transition-new(root){animation:.64s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal;will-change:transform}
@@ -286,3 +286,4 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .park{display:flex;align-items:center;gap:12px;margin:-8px 0 24px;color:var(--ink);font-weight:500}.park i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--lit);color:#fff;font-style:normal;font-weight:700;font-size:19px;line-height:1}
 .faq p a{color:var(--lit);font-weight:600}.faq details{scroll-margin-top:110px}@media(max-width:900px){.faq details{scroll-margin-top:140px}}
 @media(max-width:900px){.top nav{--iy:4px;--ix:2px}.ghost{display:none}}@media(max-width:400px){.top nav{--iy:5px}}
+.top{font-family:AnekMenu,var(--sans)}
