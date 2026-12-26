@@ -180,7 +180,7 @@
   if (answer === 'yes') document.prerendering ? document.addEventListener('prerenderingchange', count, { once: true }) : count(); // a page made ready in advance is not a visit
   else if (answer !== 'no') {
     // on phones the question waits until the opening is over, so it does not cover the title and the booking button
-    const due = () => { if (reel && innerWidth <= 900 && reel.nextElementSibling.getBoundingClientRect().top > innerHeight * .5) return; removeEventListener('scroll', due); show(true); };
+    const due = () => { if (reel && innerWidth <= 900 && $('.over').getBoundingClientRect().top > innerHeight * .5) return; removeEventListener('scroll', due); show(true); };
     addEventListener('scroll', due, { passive: true }); setTimeout(due, 1200);
   }
   addEventListener('resize', () => { if (!ask.hidden) show(true); });

@@ -15,7 +15,7 @@ const wide = { en: [2.172864, 2.196998], ml: [4.635495, 3.760996] }; // width of
 const put = `(probe,ml)=>{const pose=${pose},names=${names};
 const el=document.querySelector('.first-look'),stage=document.querySelector('.stage'),cap=document.querySelector('.c0'),img=el.querySelector('img'),text=el.querySelectorAll('text');
 if(document.documentElement.classList.contains('inside'))img.src=img.dataset.src;
-const set=()=>{if(stage.classList.contains('live'))return;const W=stage.clientWidth,H=stage.clientHeight,p=pose(W,H,innerWidth,innerHeight),r=Math.max(W,H)*.2;stage.style.setProperty('--foot',p.foot+20+'px');
+const set=()=>{if(stage.classList.contains('live'))return;const W=stage.clientWidth,H=stage.clientHeight,r=Math.max(W,H)*.2;stage.style.setProperty('--foot',pose(W,H,innerWidth,innerHeight).foot+20+'px');const p=pose(W,H,innerWidth,innerHeight,cap.offsetTop,probe,ml);
 for(const[k,v]of[['--sx',W/2+1150*p.s],['--sy',H/2+p.head+500*p.s],['--r',r]])el.style.setProperty(k,v+'px');
 names(W,H,p,cap.offsetTop,probe,ml).forEach((n,i)=>{const t=text[i];t.setAttribute('x',W/2+n.x-n.tw/2);t.setAttribute('y',H/2+n.base);t.style.fontSize=n.size+'px';t.style.letterSpacing=ml?0:-.05*n.size+'px'});
 img.style.width=4266*p.s+'px';img.style.height=6045*p.s+'px';img.style.transform='translate('+(W/2-1679*p.s)+'px,'+(H/2+p.my-1880*p.s)+'px)'};

@@ -124,8 +124,9 @@ let L = {}, type = [];
 // where the mouth sits when the lead photo, drawn at scale s, just runs off the bottom of the screen; below 4000 the sweater was extended so there is always enough of it
 const floor = s => H / 2 + 14 - (MAN[3] - MOUTH[1]) * s;
 function layout() {
-  D = Math.max(W, H) * 1.3; const at = pose(W, H, innerWidth, innerHeight), { phone, foot, top, short } = at; tall = at.tall; L.at = at; L.s0 = at.s; L.mx = 0; L.my = at.my;
-  stage.style.setProperty('--foot', foot + 20 + 'px'); L.head = at.head;
+  D = Math.max(W, H) * 1.3; stage.style.setProperty('--foot', pose(W, H, innerWidth, innerHeight).foot + 20 + 'px');
+  const at = pose(W, H, innerWidth, innerHeight, caps[0].offsetTop, letters(), ml), { phone, foot, top, short } = at; tall = at.tall; L.at = at; L.s0 = at.s; L.mx = 0; L.my = at.my;
+  L.head = at.head;
   caps[1].style.setProperty('--w', tall ? Math.min(W * .9, 900) + 'px' : W * .7 + 'px'); const cap = caps[1].offsetHeight; let fw, fh, cy, ox = 0; const grid = tall && phone; const tiny = phone || short; L.edge = tiny ? 1.5 : 5; L.gap = tiny ? 1.5 : tall ? 2.5 : 4; L.shade = tiny ? [10, .16, 3] : [24, .3, 6];
   if (grid) { const room = H - (foot - 64) - top - cap - 46; fw = Math.min(W - 20, 640); fh = Math.min(fw * 1.42, room); const y0 = top + 12 + Math.max(0, (room - fh) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 16 + 'px'; }
   else if (tall) { fw = W * .84; fh = Math.min(fw * 1.42, H - foot - top - cap - 62); fw = Math.min(fw, fh / 1.2); const y0 = top + 18 + Math.max(0, (H - foot - top - fh - cap - 62) * .4); cy = y0 + fh / 2 - H / 2; L.tile = Math.min(fw * .5, fh * .4); caps[1].style.top = y0 + fh + 20 + 'px'; }
@@ -138,9 +139,13 @@ function layout() {
   }) });
 }
 // the clinic's name, set in the site's own type, standing behind the lead photo
+const ml = document.documentElement.lang === 'ml', wt = 680;
+function letters(x = document.createElement('canvas').getContext('2d')) { // width of each word at size 1
+  const fam = getComputedStyle(document.body).fontFamily; x.font = `${wt} 100px ${fam}`; if ('letterSpacing' in x) x.letterSpacing = ml ? '0px' : '-5px'; return words.map(w => x.measureText(w).width / 100);
+}
 function setType() {
-  type.forEach(t => g.deleteTexture(t.t)); const c = document.createElement('canvas'), x = c.getContext('2d'), fam = getComputedStyle(document.body).fontFamily, ml = document.documentElement.lang === 'ml', wt = 680;
-  const probe = words.map(w => { x.font = `${wt} 100px ${fam}`; if ('letterSpacing' in x) x.letterSpacing = ml ? '0px' : '-5px'; return x.measureText(w).width / 100; });
+  type.forEach(t => g.deleteTexture(t.t)); const c = document.createElement('canvas'), x = c.getContext('2d'), fam = getComputedStyle(document.body).fontFamily;
+  const probe = letters(x);
   const where = names(W, H, L.at, caps[0].offsetTop, probe, ml);
   type = words.map((w, i) => {
     const { size, tw, x: cx, base } = where[i];
